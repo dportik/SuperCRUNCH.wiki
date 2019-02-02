@@ -4,7 +4,7 @@
 
 # Analysis Overview
 
-**SuperCRUNCH** is a python toolkit for extracting, filtering, and manipulating nucleotide data. It is modular in design, and there are many ways to perform analyses to meet specific research goals. This page provides an overview of the major topics involved in a full **SuperCRUNCH** analysis. Complete instructions for performing each step are provided in the individual wiki pages for each topic. These can be reached by clicking on the relevant link below or to the right on the wiki toolbar. The topics and scripts are listed in the approximate order in which they should be used. Besides using the wiki pages, helpful information can always be displayed for all scripts on the command line by running them using only the -h flag. 
+**SuperCRUNCH** is a python toolkit for extracting, filtering, and manipulating nucleotide data. It is modular in design, and there are many ways to perform analyses to meet specific research goals. This page provides an overview of the major topics involved in a full **SuperCRUNCH** analysis. The topics and scripts are listed in the approximate order in which they should be used. Complete instructions for performing each step are provided in the individual wiki pages for each topic. These can be reached by clicking on the relevant link below or to the right on the wiki toolbar. **Helpful information can always be displayed on the command line by running any script using the -h flag.** 
 
 ### [Starting Materials](https://github.com/dportik/SuperCRUNCH/wiki/2:-Starting-Materials)
 
