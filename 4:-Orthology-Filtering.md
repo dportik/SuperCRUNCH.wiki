@@ -1,4 +1,4 @@
-## Orthology Filtering - Detailed Instructions
+# Orthology Filtering
 
 + [Overview](#OF)
 + [Cluster_Blast_Extract.py](#CBE)
