@@ -1,4 +1,4 @@
-## Post-Alignment Tasks - Detailed Instructions
+# Post-Alignment Tasks
 
 + [Overview](#FFT)
 + [Relabel_Fasta.py](#RF)
