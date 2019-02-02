@@ -1,4 +1,4 @@
-## Starting Materials - Detailed Instructions
+# Starting Materials
 
 + [Overview](#GSM)
 + [Obtaining Sequence Data](#OSD)
