@@ -1,4 +1,4 @@
-## Sequence Quality Filtering and Selection - Detailed Instructions
+# Sequence Quality Filtering and Selection
 
 + [Overview](#SQFS)
 + [Filter_Seqs_and_Species.py](#FSS)
