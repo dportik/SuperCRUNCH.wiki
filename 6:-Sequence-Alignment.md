@@ -7,7 +7,7 @@
 
 ---------------
 
-## **Sequence Alignment** <a name="SA"></a>
+## **Overview** <a name="SA"></a>
 
 ![F4](https://github.com/dportik/SuperCRUNCH/blob/master/docs/Fig4.jpg)
 
