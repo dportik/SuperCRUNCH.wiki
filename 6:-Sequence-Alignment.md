@@ -1,4 +1,4 @@
-## Sequence Alignment - Detailed Instructions
+# Sequence Alignment
 
 + [Overview](#SA)
 + [Adjust_Direction.py](#AD)
