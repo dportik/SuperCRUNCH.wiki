@@ -2,6 +2,7 @@
 
 + [Overview](#GSM)
 + [Obtaining Sequence Data](#OSD)
+    + [Using Custom Sequences](#UCS)
     + [Remove_Duplicate_Accessions.py](#RDA)
 + [Obtaining Taxon Names Lists](#OTNL)
     + [Getting Taxa From Fasta Files](#GTFFF)
@@ -64,7 +65,7 @@ AATCCGGAGGACCCGTGGTTACACGGCTCACCGTGGCTTTGCTCTCGTGGTGAACCCGGTTTGCGACCGG
 If your starting sequence set is in this format, you will need to convert it to the simpler whitespace fasta format before attempting to run **SuperCRUNCH**.
 
 
-#### Custom Starting Sequences:
+### Using Custom Sequences <a name="UCS"></a>
 
 There may be other circumstances in which using a custom set of sequences may be desirable. A custom set of sequences can be used in **SuperCRUNCH**. To take advantage of all the available features, the starting fasta file should follow a labeling scheme similar to NCBI sequence records. That is, the general layout for a custom files would involve the following format:
 ```
@@ -79,7 +80,7 @@ A custom record could look like this:
 
 Note that all of the above components should be separated by spaces.
 
-The accession component can be any unique identifier using a combination of letters and numbers. In the above example, I used a museum voucher number instead. Because of the way fasta files are read using **SuperCRUNCH**, there cannot be any duplicate accession numbers/identifiers within the same fasta file. If you are using your own custom sequences, make sure to use an appropriate set of identifiers for the accession component. The accession component is the only item necessary if you want to run sequences through the orthology filters, but other steps may also require a binomial name (genus label + species label) and/or a description line with loci information to work properly. In the above example, I provide a binomial name and a gene abbreviation. 
+The accession component can be any unique identifier using a combination of letters and numbers. In the above example, I used a museum voucher number instead. Because of the way fasta files are read using **SuperCRUNCH**, there cannot be any duplicate accession numbers/identifiers within the same fasta file. If you are using your own custom sequences, make sure to use an appropriate set of identifiers for the accession component. The accession component is the only item necessary if you want to run sequences through the orthology filters, but other steps may also require a binomial name (genus label + species label) and/or a description line with loci information to work properly. In the above example, I provided a binomial name and a gene abbreviation. 
 
 ---------------
 
