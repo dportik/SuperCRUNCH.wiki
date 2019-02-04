@@ -203,6 +203,8 @@ You can easily compare the effects of the options for the `-m ` flag, as the coo
 
 `Contamination_Filter.py` is an optional step for additional filtering, which can help identify and remove 'contaminated' sequences. This step requires a user-supplied set of sequences that represent the source of 'contamination'. For example, amphibian mtDNA sequences can be screened against human mtDNA sequences to make sure they are actually amphibian. Any reference sequences can be used, and the context depends on what the contamination source is expected to be. This step will remove all sequences scoring greater than 95% identity for a minimum of 100 continuous base pairs to the reference ‘contamination’ sequences. 
 
+In general, it is easier to create one database of the 'contamination source' that contains all the genes you will want to BLAST against. For the Iguania data set, I used a contamination reference composed of human mtDNA, with one sequence for 12S, 16S, CO1, CYTB, ND1, ND2, and ND4. This file `Contamination_Seqs_human_mtDNA.fasta` is available in the [data folder](https://github.com/dportik/SuperCRUNCH/tree/master/data). 
+
 #### Basic Usage:
 
 ```
