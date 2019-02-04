@@ -21,7 +21,7 @@ Helpful installation instructions for these dependencies can be found on the [wi
 
 ## Complete Instructions for Analyses
 
-An overview of the components of **SuperCRUNCH** can be found on the [wiki overview page](https://github.com/dportik/SuperCRUNCH/wiki/Overview). This page outlines all major topics and navigates to detailed instructions for all major topics, including usage for all modules, proposed workflows, and common issues.
+An overview of the components of **SuperCRUNCH** can be found on the [Analysis Overview wiki](https://github.com/dportik/SuperCRUNCH/wiki/Overview). This page outlines all major topics and navigates to detailed instructions for all major topics, including usage for all modules, proposed workflows, and common issues.
 
 ## Tutorials and Examples
 
