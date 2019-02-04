@@ -9,6 +9,7 @@
 ### [Starting Materials](https://github.com/dportik/SuperCRUNCH/wiki/2:-Starting-Materials)
 
 + Obtaining Sequence Data
+    + Using Custom Sequences
     + Remove_Duplicate_Accessions.py
 + Obtaining Taxon Names Lists
     + Getting Taxa From Fasta Files
