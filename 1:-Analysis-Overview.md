@@ -65,15 +65,15 @@ Examples of various workflows are provided here. These assume that all starting 
 ### ***de novo Supermatrix***
 + Perform an initial search for taxon names in the starting sequence set using `Taxa_Assessment.py`. 
 + _Optional:_ Correct taxon names using `Rename_Merge.py`.
-+ Create individual fasta files for all loci using `Parse_Loci.py`, based on string searching.
-+ Filter sequences within the locus-specific fasta files using `Cluster_Blast_Extract.py` and/or `Reference_Blast_Extract.py`, based on the type of records contained within the fasta files. 
++ Create individual fasta files for all loci using `Parse_Loci.py`.
++ Perform orthology-filtering for sequences within the locus-specific fasta files using `Cluster_Blast_Extract.py` and/or `Reference_Blast_Extract.py`, based on the type of records contained within the fasta files. 
 + _Optional:_ Screen sequences for possible contamination using `Contamination_Filter.py`. For example, in a set of reptile mtDNA sequences find and remove any human contamination.
-+ Select the best representative sequence per taxon per locus using `Filter_Seqs_and_Species.py`.
-+ Create a table of the accession numbers of selected sequences using `Make_Acc_Table.py`.
-+ _Optional (but very fun):_ Infer the total number of possible supermatrix combinations given the sequence set to choose from, using `Infer_Supermatrix_Combinations.py`.
-+ Adjust the sequence directions within the filtered fasta files prior to alignment using `Adjust_Direction.py`.
++ Select the best representative sequence per taxon per locus using `Filter_Seqs_and_Species.py`, based on desired qualities (length, translatability, random).
++ Create a table of the accession numbers from all the selected sequences across loci using `Make_Acc_Table.py`.
++ _Optional (but very fun):_ Infer the total number of possible supermatrix combinations given the total filtered sequence set using `Infer_Supermatrix_Combinations.py`.
++ Adjust incorrect sequence directions within the filtered fasta files prior to alignment using `Adjust_Direction.py`.
 + Align sequences using one or all of the available aligners in `Align.py`. For translation alignments, running `Coding_Translation_Tests.py` is necessary prior to aligning.
-+ Relabel sequences from the original description line to the taxon name using `Relabel_Fasta.py`.
++ Relabel sequences from the original NCBI description lines to taxon names using `Relabel_Fasta.py`.
 + _Optional:_ Trim alignments using `Trim_Alignments.py `.
 + Concatenate the sequences of all loci to create a supermatrix using `Concatenation.py`.
 
