@@ -4,7 +4,7 @@
 
 # Analysis Overview
 
-**SuperCRUNCH** is a python toolkit for extracting, filtering, and manipulating nucleotide data. It is modular in design, and there are many ways to perform analyses to meet specific research goals. This page provides an overview of the major topics involved in a full **SuperCRUNCH** analysis. The topics and scripts are listed in the approximate order in which they should be used. Complete instructions for performing each step are provided in the individual wiki pages for each topic. These can be reached by clicking on the relevant link below or to the right on the wiki toolbar. **Helpful information can always be displayed on the command line by running any script using the -h flag.** 
+**SuperCRUNCH** is a python toolkit for extracting, filtering, and manipulating nucleotide data. It is modular in design, and there are many ways to perform analyses to meet specific research goals. This page provides an overview of the major topics involved in a full **SuperCRUNCH** analysis, recommendations for performing analyses, and example workflows. Below, a summary of the main topics and scripts is provided in the approximate order in which they would be used. Complete instructions for performing each step are provided in the individual wiki pages for each topic. These can be reached by clicking on the relevant link below or to the right on the wiki toolbar. **Helpful information can always be displayed on the command line by running any script using the -h flag.** 
 
 ### [Starting Materials](https://github.com/dportik/SuperCRUNCH/wiki/2:-Starting-Materials)
 
@@ -49,3 +49,13 @@
 
 A typical **SuperCRUNCH** run includes executing a majority of these steps. However, this workflow is extremely flexible and can be tailored to achieve a variety of goals.
 
+## Analysis Recommendations
+
+There are many ways to perform analyses using SuperCRUNCH, and you may find yourself using all the modules or perhaps just one. Regardless of your purpose for using SuperCRUNCH, there are a few helpful suggestions to keep in mind when running your analyses:
+
++ Consider how you will organize your starting input files, and how you will manage files generated across steps. 
++ It is good practice to run a module, identify the key output files, and then move or copy/paste these files into a new directory before running any following steps. Numbering the new directories is a good way to keep track of the progression of your analysis, similar to what is illustrated in the OSF [example analyses](https://osf.io/bpt94/). For some modules you are required to specify the output directory, but for other modules the output directories are written automatically. Make sure you look at the summary of outputs section that is found within the detailed instructions for the module. 
++ If you are not planning on using the full pipeline, please pay careful attention to how you format your input files and also how you name them. Please refer to the detailed instructions for each module. For examples of various files, please see the [example data folder](https://github.com/dportik/SuperCRUNCH/tree/master/data), or search for files of any step in the OSF [example analyses](https://osf.io/bpt94/).
++ If a module crashes or ends with an error, you should delete any intermediate or output files created before attempting to run the module again. By default, SuperCRUNCH will append to files rather than overwrite them, which can introduce unwanted errors in the output if a script is run repeatedly.
+
+## Example Workflows
