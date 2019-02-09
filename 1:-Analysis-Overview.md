@@ -63,6 +63,9 @@ There are many ways to perform analyses using SuperCRUNCH, and you may find your
 Examples of various workflows are provided here. These assume that all starting materials have been gathered (starting sequence data, taxon names, loci list).
 
 ### ***de novo Supermatrix***
+
+This analysis workflow will result in a single representative sequence per taxon per locus, which is the traditional supermatrix used for inferring species-level phylogenies.
+
 + Perform an initial search for taxon names in the starting sequence set using `Taxa_Assessment.py`. 
 + _Optional:_ Correct taxon names using `Rename_Merge.py`.
 + Create individual fasta files for all loci using `Parse_Loci.py`.
