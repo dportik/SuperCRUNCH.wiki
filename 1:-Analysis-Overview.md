@@ -64,7 +64,7 @@ Examples of various workflows are provided here. The complete workflows assume t
 
 ### ***de novo Supermatrix***
 
-This analysis workflow will result in a single representative sequence per taxon per locus, which is the traditional supermatrix used for inferring species-level phylogenies.
+This analysis workflow will result in a single representative sequence per taxon per locus, which is the traditional supermatrix used for inferring species-level phylogenies. It is strongly recommended that the output files of each step be moved or copy/pasted into a new directory before performing the subsequent step.
 
 + Perform an initial search for taxon names in the starting sequence set using `Taxa_Assessment.py`. 
 + _Optional:_ Correct taxon names using `Rename_Merge.py`.
@@ -84,7 +84,7 @@ This analysis workflow will result in a single representative sequence per taxon
 
 ### ***Population-level data***
 
-This analysis workflow will result in multiple sequences per taxon per locus, which can be used for phylogeographic or population genetic analyses. 
+This analysis workflow will result in multiple sequences per taxon per locus, which can be used for phylogeographic or population genetic analyses. It is strongly recommended that the output files of each step be moved or copy/pasted into a new directory before performing the subsequent step.
 
 + Perform an initial search for taxon names in the starting sequence set using `Taxa_Assessment.py`. 
 + _Optional:_ Correct taxon names using `Rename_Merge.py`.
