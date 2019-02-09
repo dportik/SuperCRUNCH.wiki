@@ -60,7 +60,7 @@ There are many ways to perform analyses using SuperCRUNCH, and you may find your
 
 ## Example Workflows
 
-Examples of various workflows are provided here. These assume that all starting materials have been gathered (starting sequence data, taxon names, loci list).
+Examples of various workflows are provided here. The complete workflows assume that all starting materials have been gathered previously (starting sequence data, taxon names, loci list). An example of a more creative use of SuperCRUNCH is provided at the bottom.
 
 ### ***de novo Supermatrix***
 
@@ -76,8 +76,35 @@ This analysis workflow will result in a single representative sequence per taxon
 + _Optional (but very fun):_ Infer the total number of possible supermatrix combinations given the total filtered sequence set using `Infer_Supermatrix_Combinations.py`.
 + Adjust incorrect sequence directions within the filtered fasta files prior to alignment using `Adjust_Direction.py`.
 + Align sequences using one or all of the available aligners in `Align.py`. For translation alignments, running `Coding_Translation_Tests.py` is necessary prior to aligning.
-+ Relabel sequences from the original NCBI description lines to taxon names using `Relabel_Fasta.py`.
++ Relabel sequences from the original NCBI description lines to taxon names using `Relabel_Fasta.py` with the `-r species` flag.
 + _Optional:_ Trim alignments using `Trim_Alignments.py `.
 + Concatenate the sequences of all loci to create a supermatrix using `Concatenation.py`.
++ Use final supermatrix for phylogenetic analyses.
 
+
+### ***Population-level data***
+
+This analysis workflow will result in multiple sequences per taxon per locus, which can be used for phylogeographic or population genetic analyses. 
+
++ Perform an initial search for taxon names in the starting sequence set using `Taxa_Assessment.py`. 
++ _Optional:_ Correct taxon names using `Rename_Merge.py`.
++ Create individual fasta files for all loci using `Parse_Loci.py`.
++ Perform orthology-filtering for sequences within the locus-specific fasta files using `Cluster_Blast_Extract.py` and/or `Reference_Blast_Extract.py`, based on the type of records contained within the fasta files. 
++ _Optional:_ Screen sequences for possible contamination using `Contamination_Filter.py`. For example, in a set of reptile mtDNA sequences find and remove any human contamination.
++ Select all sequences per taxon per locus that pass the minimum length filter using `Filter_Seqs_and_Species.py` with the `--allseqs` flag.
++ Adjust incorrect sequence directions within the filtered fasta files prior to alignment using `Adjust_Direction.py`.
++ Align sequences using one or all of the available aligners in `Align.py`. For translation alignments, running `Coding_Translation_Tests.py` is necessary prior to aligning.
++ Relabel sequences from the original NCBI description lines to taxon names plus accessions using `Relabel_Fasta.py` with the `-r species_acc` flag.
++ _Optional:_ Trim alignments using `Trim_Alignments.py `.
++ Use loci for gene tree construction or various population genetics analyses.
+
+### ***Preparing protein-coding loci for NCBI submission to BankIt***
+
+To submit protein-coding sequences to NCBI, they should ideally all begin in the same reading frame. Any internal stop codons are likely to cause problems with submissions, so they should be identified and corrected beforehand. The following is an example of how to use SuperCRUNCH to process unaligned fasta files in preparation for submission.
+
++ Use `Coding_Translation_Tests.py` to identify a correct reading frame of each sequence within the unaligned fasta file.
++ The output file labeled `[Input Fasta name]_Passed.fasta` will contain all sequences that passed translation (no internal stop codons), which have each been adjusted to reading frame 1.
++ The output file labeled `[Input Fasta name]_Failed.fasta` will contain all sequences that failed translation (contain at least one internal stop codon), which will need to be inspected for errors.
++ If you believe any sequences in the `[Input Fasta name]_Failed.fasta` are a result of sequencing errors, you can attempt to auto-correct these by running `Align.py` using the paired alignment feature of MACSE. The resulting alignment will contain sequences with error-free reading frames with all sequences beginning in frame 1. The alignment can be stripped and tested again with `Coding_Translation_Tests.py` to ensure all sequences begin in frame 1 and do not contain any internal stop codons.
++ The `Coding_Translation_Tests.py` sometimes introduces N's at the end of sequences to complete the final codon. These should be trimmed prior to submission. 
 
