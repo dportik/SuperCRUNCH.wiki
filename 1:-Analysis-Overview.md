@@ -59,3 +59,22 @@ There are many ways to perform analyses using SuperCRUNCH, and you may find your
 + **Run Errors.** If a module crashes or ends with an error, you should delete any intermediate/output files created before attempting to run the module again. By default, SuperCRUNCH will append to files rather than overwrite them, which can introduce unwanted errors in the output if a script is run repeatedly.
 
 ## Example Workflows
+
+Examples of various workflows are provided here. These assume that all starting materials have been gathered (starting sequence data, taxon names, loci list).
+
+### ***de novo Supermatrix***
++ Perform an initial search for taxon names in the starting sequence set using `Taxa_Assessment.py`. 
++ _Optional:_ Correct taxon names using `Rename_Merge.py`.
++ Create individual fasta files for all loci using `Parse_Loci.py`, based on string searching.
++ Filter sequences within the locus-specific fasta files using `Cluster_Blast_Extract.py` and/or `Reference_Blast_Extract.py`, based on the type of records contained within the fasta files. 
++ _Optional:_ Screen sequences for possible contamination using `Contamination_Filter.py`. For example, in a set of reptile mtDNA sequences find and remove any human contamination.
++ Select the best representative sequence per taxon per locus using `Filter_Seqs_and_Species.py`.
++ Create a table of the accession numbers of selected sequences using `Make_Acc_Table.py`.
++ _Optional (but very fun):_ Infer the total number of possible supermatrix combinations given the sequence set to choose from, using `Infer_Supermatrix_Combinations.py`.
++ Adjust the sequence directions within the filtered fasta files prior to alignment using `Adjust_Direction.py`.
++ Align sequences using one or all of the available aligners in `Align.py`. For translation alignments, running `Coding_Translation_Tests.py` is necessary prior to aligning.
++ Relabel sequences from the original description line to the taxon name using `Relabel_Fasta.py`.
++ _Optional:_ Trim alignments using `Trim_Alignments.py `.
++ Concatenate the sequences of all loci to create a supermatrix using `Concatenation.py`.
+
+
