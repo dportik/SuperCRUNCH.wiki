@@ -19,7 +19,7 @@ To run **SuperCRUNCH**, you will need to provide a fasta file of downloaded nucl
 
 ### Obtaining Sequence Data <a name="OSD"></a>
 
-The starting molecular data for **SuperCRUNCH** consists of a fasta file of downloaded nucleotide sequence records from the [NCBI nucleotide database (GenBank)](https://www.ncbi.nlm.nih.gov/nucleotide/). The simplest way to obtain these data is to search for a taxonomic term on the nucleotide database and download all the available records in fasta format. However, for larger taxonomic groups (ex. all birds or frogs) this may not be possible as there will be too much data to download directly. In this case, it is better to split searches using the taxonomy of the group (order, clade, family, etc), download each record set in fasta format, and then combine the resulting fasta files. The [NCBI taxonomy browser](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi) is particularly useful for identifying the relevant taxonomic search terms. Advanced users may choose to use additional search terms to filter the results, which could help reduce the resulting file size, but this is not necessary. The downloaded fasta files may be quite large in size (several GB) and it is unlikely you can use a text editor to open and edit them, so combining files requires a different approach. The fasta files will all have the extension '.fasta', and they can be quickly combined using Unix. If the fasta files are all in the same working directory, you can use the following command to accomplish this:
+The starting molecular data for **SuperCRUNCH** consists of a fasta file of nucleotide sequence records. These sequences can be downloaded from the [NCBI nucleotide database (GenBank)](https://www.ncbi.nlm.nih.gov/nucleotide/), generated locally from your own sequencing projects, or can be a combination of both data types. The simplest way to obtain published sequence data is to search for a taxonomic term on the nucleotide database and download all the available records in fasta format. However, for larger taxonomic groups (ex. all birds or frogs) this may not be possible as there will be too much data to download directly. In this case, it is better to split searches using the taxonomy of the group (order, clade, family, etc), download each record set in fasta format, and then combine the resulting fasta files. The [NCBI taxonomy browser](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi) is particularly useful for identifying the relevant taxonomic search terms. Advanced users may choose to use additional search terms to filter the results, which could help reduce the resulting file size, but this is not necessary. The downloaded fasta files may be quite large in size (several GB) and it is unlikely you can use a text editor to open and edit them, so combining files requires a different approach. The fasta files will all have the extension '.fasta', and they can be quickly combined using Unix. If the fasta files are all in the same working directory, you can use the following command to accomplish this:
 
 `cat *.fasta > Combined.fasta`
 
@@ -73,14 +73,62 @@ There may be other circumstances in which using a custom set of sequences may be
 
 This is similar to a typical NCBI sequence record:
 >KP820543.1 Callisaurus draconoides voucher MVZ265543 aryl hydrocarbon receptor (anr) gene, partial cds
+CACAATGAGAAAGCCTTGATAAACCGTGATCGGACTTTGCCACTCGTTGAAGAAATAGATCAGAGGTATT
 
 A custom record could look like this:
 >MVZ249370 Hyperolius nitidulus RAG1
+CACAATGAGAAAGCCTTGATAAACCGTGATCGGACTTTGCCACTCGTTGAAGAAATAGATCAGAGGTATT
 ```
 
-Note that all of the above components should be separated by spaces.
+Note that all of the above components should be separated by spaces. Because of the way fasta files are read using **SuperCRUNCH**, there cannot be any duplicate accession numbers/identifiers within the same fasta file. If you are using your own custom sequences, make sure to use an appropriate set of identifiers for the accession component. 
 
-The accession component can be any unique identifier using a combination of letters and numbers. In the above example, I used a museum voucher number instead. Because of the way fasta files are read using **SuperCRUNCH**, there cannot be any duplicate accession numbers/identifiers within the same fasta file. If you are using your own custom sequences, make sure to use an appropriate set of identifiers for the accession component. The accession component is the only item necessary if you want to run sequences through the orthology filters, but other steps may also require a binomial name (genus label + species label) and/or a description line with loci information to work properly. In the above example I also provided a binomial name and a gene abbreviation, which would allow this sequence to be incorporated into any step of **SuperCRUNCH**. If custom sequences follow this general format, they can also be merged with NCBI sequences and run together.
+The accession component can be any unique identifier using a combination of letters and numbers. In the above example, I used a museum voucher number instead. This would work if the sample is only available for one sequence, but what if the same sample has been sequenced for multiple loci? You can easily create a unique accession number in this case by adding a simple extension to the accession. Let's assume MVZ 249370 has sequence data for 4 loci. The following is an example of how to label the accessions to include all sequences in the starting file that will be used for taxa assessment, parsing loci, etc.
+
+```
+>MVZ249370.RAG1 Hyperolius nitidulus recombination activating protein 1 (RAG-1) gene
+TTGATAGCTGAAAGAGAAGCCATGAAGTCCAGTGAGCTCATGCTTGAAATCGGCGGAATTCTCAGAAG...
+
+>MVZ249370.TYR Hyperolius nitidulus tyrosinase (TYR) gene
+GGGGAAGCCTCAGCTAGAGGAACGTGCCAAGATGTAGTCCTCTCCACTGCTCCTGTAGGTGCTCAATT...
+
+>MVZ249370.POMC Hyperolius nitidulus proopiomelanocortin (POMC) gene
+AAAGCATGCAAGATGGACTTATCTGCAGAATCACCTGTATTTCCTGGCAACGGGCACATGCAGCCCCT...
+
+>MVZ249370.FICD Hyperolius nitidulus FIC domain-containing protein (FICD) gene
+CACAATGAGAAAGCCTTGATAAACCGTGATCGGACTTTGCCACTCGTTGAAGAAATAGATCAGAGGTA...
+```
+This labeling will make it clear that all sequences are derived from MVZ 249370, but allow the accessions to be unique. 
+
+The accession component is the only item necessary if you want to run sequences through the orthology filters, but other steps may also require a binomial name (genus label + species label) and/or a description line with loci information to work properly. In the above examples I also provided binomial names and gene abbreviations and descriptions, which would allow these sequences to be incorporated into any step of **SuperCRUNCH**. If custom sequences follow this general format, they can also be merged with NCBI sequences and run together, as highlighted below.
+ 
+For one phylogenetics project, I extracted UCE data from multiple whole genome and also downloaded UCE data from NCBI. Given that there were close to 5,000 loci to parse, filter, and align, I wanted to combine these data gathered from the genome sequences and from NCBI so I could use **SuperCRUNCH** to perform the necessary steps. I labeled the 'custom' sequences from the genomes as follows:
+
+```
+>GENOME_Vipera_berus.uce-3517 Vipera berus ultra conserved element uce-3517
+TAAGAATGTCGATACCGCTGAACAATCTAAGGGGCTTGGGAAGTGGGGAGCATAAAGTTTAATCTACTTATGCTGGAGTACTTACCTCGT...
+>GENOME_Vipera_berus.uce-322 Vipera berus ultra conserved element uce-322
+ACAAATATGTGATAAGTAATAAATAAATATCTATTAGTAATCAAAGATCAATAATCAGCCACTGAGCTTACACATTATTCACCATTGTTC...
+>GENOME_Vipera_berus.uce-3307 Vipera berus ultra conserved element uce-3307
+ACTCACCACTGGCCAATGAGAGTTGAAGTTCATCAACATCTAGTACTTCATTAATTTCCCAACTAAAAGGTATTATGTTTTATGGAAAAT...
+```
+
+The main features of these custom records are a unique accession identifier, the genus and species labels, and the appropriate UCE label. Note that for the accession number, I used a period followed by the UCE name to guarantee all the accessions would be unique (similar to the other example above). I did this for all the genomes included. After labeling the custom records in this fashion, I combined them with the typical NCBI records:
+
+```
+>KR354177.2 Phrynosoma hernandesi voucher MVZ245875 ultra conserved element uce-1980 genomic sequence
+TATCTTCACTGCTACAATTAAAGTAAATTGCAGTTATCTTGTGAGTATCATGTTAGTCTGGTGTTAGAAC
+AAACATTTCAATCCTGTTAGGTATAGGACTTCACATTTATTTCAAGTTGCATCACCACATAAATCTG...
+
+>KR354176.2 Phrynosoma modestum voucher MVZ238583 ultra conserved element uce-1980 genomic sequence
+TATCCTCACTGCTACAATTAAAGTAAATTGGAGTTATCTTGTGAGTATCATATTAGTTTGGTGTTAGAAC
+AAACATTTCAATCCTGTTAGGTATAGGACTTCACATTTATTTCAAGTTGTATCACCACATAAATCTG...
+
+>KR354175.2 Phrynosoma cornutum voucher MVZ238582 ultra conserved element uce-1980 genomic sequence
+GTTATCTTGTGAGTATCATGTTAGTCTGGTGTTAGAACAAACATTTCAATCCTGTTAGGTATAGGACTTC
+ACATTTATTTCAAGTTGCATCACCACATAAATCTGAGCATGCTAAAATGTATTTCTTTTCCTTATAG...
+```
+
+The combined fasta file ran just fine in **SuperCRUNCH**. Note that the custom records were in sequential format, and the NCBI records were in interleaved format - this did not affect the ability of **SuperCRUNCH** to correctly read the fasta file. 
 
 ---------------
 
