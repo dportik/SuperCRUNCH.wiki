@@ -145,7 +145,7 @@ MG935713.1	Acanthosaura crucigera	Acanthosaura crucigera voucher USNM:587019 16S
 
 ### Trim_Alignments.py <a name="TAS"></a>
 
-The alignments may require some amount of trimming to remove overhanging ends, poorly aligned regions, etc. `Trim_Alignments.py` simplifies this process by automating trimming for a directory of input files. `Trim_Alignments.py` relies on **trimAl**, and three options are available for trimming. Specifying `-a gt` will use the gap threshold method, and although the default value is 0.05 this can be changed using the `--gt ` flag to set a value between 0 and 1. The gt value is the minimum fraction of sequences without a gap required to retain an alignment column. Specifying `-a noallgaps` uses the noallgaps method, which simply removes any alignment column composed entirely of gaps. Finally, specifying `-a both` runs the gap threshold method followed by the noallgaps method.
+The alignments may require some amount of trimming to remove overhanging ends, poorly aligned regions, etc. `Trim_Alignments.py` simplifies this process by automating trimming for a directory of input files. `Trim_Alignments.py` relies on **trimAl**, and four options are available for trimming. Specifying `-a gt` will use the gap threshold method, and although the default value is 0.05 this can be changed using the `--gt ` flag to set a value between 0 and 1. The gt value is the minimum fraction of sequences without a gap required to retain an alignment column. Specifying `-a noallgaps` uses the noallgaps method, which simply removes any alignment column composed entirely of gaps. Specifying `-a both` runs the gap threshold method followed by the noallgaps method. Finally, specifying `-a gappyout` runs the gappyout method.
 
 The input files can be in fasta, nexus, or phylip format, and the format is automatically detected by **trimAl**. The output format must be specified by the `-f ` flag, and includes fasta, nexus, or phylip format. Although any output format can be chosen, fasta format is recommended if the `Fasta_Convert.py` or `Concatenation.py` modules will be used.
 
@@ -167,7 +167,7 @@ python Trim_Alignments.py -i <input directory> -f <output format> -a <trimal met
 
 ##### `-a <choice>`
 
-> **Required**: Specifies the trimal method for trimming alignments. Choices = *gt, noallgaps, both*.
+> **Required**: Specifies the trimal method for trimming alignments. Choices = *gt, noallgaps, both, gappyout*.
 
 ##### `--gt <value>`
 
@@ -189,8 +189,12 @@ python Trim_Alignments.py -i /bin/Trim/ -f phylip -a noallgaps
 ```
 python Trim_Alignments.py -i /bin/Trim/ -f nexus -a both --gt 0.08
 ```
-> Above command will trim alignments present in the directory `Trim/` using the gap threshold method with a value of 0.08, and output files in fasta format.
+> Above command will trim alignments present in the directory `Trim/` using the gap threshold method with a value of 0.08, and output files in nexus format.
 
+```
+python Trim_Alignments.py -i /bin/Trim/ -f fasta -a gappyout
+```
+> Above command will trim alignments present in the directory `Trim/` using the gappyout method and output files in fasta format.
 
 ---------------
 
