@@ -69,7 +69,7 @@ If your starting sequence set is in this format, you will need to convert it to 
 
 There may be other circumstances in which using a custom set of sequences may be desirable, rather than sequence sets downloaded from NCBI. Any set of sequences can potentially be used in **SuperCRUNCH**. To take advantage of all the available features, the fasta file containing the custom sequences should follow a labeling scheme similar to NCBI sequence records. That is, the general layout for a custom file would involve the following record format:
 ```
->[Accession] [Genus-label] [Species-label] [optional-Subspecies-label] [Remaining description line]
+>[Accession] [Genus-label] [Species-label] [optional-Subspecies-label] [Remaining description line (with gene abbreviation and description)]
 
 This is similar to a typical NCBI sequence record:
 >KP820543.1 Callisaurus draconoides voucher MVZ265543 aryl hydrocarbon receptor (anr) gene, partial cds
