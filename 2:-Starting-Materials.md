@@ -218,7 +218,7 @@ For smaller data sets, `Fasta_Get_Taxa.py` can help to generate a taxon list qui
 #### Basic Usage:
 
 ```
-python Fasta_Get_Taxa.py -i <fasta file> -t <taxon file> -o <output directory>
+python Fasta_Get_Taxa.py -i <directory with fasta file(s)> -o <output directory>
 ```
 
 #### Argument Explanations:
