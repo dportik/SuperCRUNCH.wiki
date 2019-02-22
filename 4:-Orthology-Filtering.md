@@ -124,11 +124,11 @@ python Reference_Blast_Extract.py -i <input directory> -d <reference fasta name>
 
 ##### `-d <filename>`
 
-> **Required**: The name of the reference fasta file that will be used to create the blast database. Requires file name only, NOT full path, as it should be located in the input directory (-i).
+> **Required**: The name of the reference fasta file that will be used to create the blast database. Requires file name only. **DO NOT PROVIDE A FULL FILE PATH**. This file should be located in the input directory (-i), and it will identified using only the file name.
 
 ##### `-e <filename>`
 
-> **Required**: The name of the empirical fasta file to blast to the database to prune sequences. Requires file name only, NOT full path, as it should be located in the input directory (-i).
+> **Required**: The name of the empirical fasta file to blast to the database to prune sequences. Requires file name only. **DO NOT PROVIDE A FULL FILE PATH**. This file should be located in the input directory (-i), and it will identified using only the file name.
 
 ##### `-b <choice>`
 
@@ -219,11 +219,11 @@ python Contamination_Filter.py -i <input directory> -d <contamination fasta name
 
 ##### `-d <filename>`
 
-> **Required**: The name of the contamination reference fasta file that will be used to create the blast database. Requires file name only, NOT full path, as it should be located in the input directory (-i).
+> **Required**: The name of the contamination reference fasta file that will be used to create the blast database. Requires file name only. **DO NOT PROVIDE A FULL FILE PATH**. This file should be located in the input directory (-i), and it will identified using only the file name.
 
 ##### `-e <filename>`
 
-> **Required**: The name of the empirical fasta file to blast to the database to find bad sequences. Requires file name only, NOT full path, as it should be located in the input directory (-i).
+> **Required**: The name of the empirical fasta file to blast to the database to find bad sequences. Requires file name only. **DO NOT PROVIDE A FULL FILE PATH**. This file should be located in the input directory (-i), and it will identified using only the file name.
 
 ##### `-b <choice>`
 
