@@ -32,20 +32,20 @@ After installation, please check to make sure that the relevant executables are 
 
 For example, try running:
 ```
-USER$ blastn -h
-USER$ makeblastdb -h
-USER$ cd-hit-est -h
-USER$ mafft -h
-USER$ muscle -h
-USER$ clustalo -h
-USER$ trimal -h
+user$ blastn -h
+user$ makeblastdb -h
+user$ cd-hit-est -h
+user$ mafft -h
+user$ muscle -h
+user$ clustalo -h
+user$ trimal -h
 ```
 
 After each of the above commands, the program should run and display the help menu.
 
 You can test that Biopython is installed correctly by first opening python on the command line, and then importing Biopython (the package is called Bio):
 ```
-USER$ python
+user$ python
 Python 2.7.15 (default, Nov 27 2018, 21:24:58) 
 [GCC 4.2.1 Compatible Apple LLVM 10.0.0 (clang-1000.11.45.5)] on darwin
 Type "help", "copyright", "credits" or "license" for more information.
