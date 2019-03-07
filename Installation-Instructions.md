@@ -21,7 +21,7 @@
 
 **NOTE:** I encountered serious problems when I installed the openmp version of cd-hit-est from source, which is used for automated clustering in *Cluster_Blast_Extract.py*. The clusters created were inconsistent and I could not replicate results across identical runs. This issue was resolved using the regular version of cd-hit-est, which was compiled using 'make openmp=no'. If you install from source I *strongly* recommend doing the same.
 
-After installation, please check to make sure that the relevant executables are in PATH (type their name on the command line and they should run) and that they have the following names which are case-sensitive (if not, relabel them accordingly). That is, you should be able to type the name in italics on the command line and this action should run the corresponding program.
+After installation, please check to make sure that the relevant executables are in PATH (type their name on the command line and they should run) and that they have the following names which are case-sensitive (if not, relabel them accordingly). That is, you should be able to type the name in italics on the command line and this action should run the corresponding program. Running the -h option for each program should also reveal the version number.
 
 + **NCBI-BLAST+**: *blastn*, *makeblastdb*, tested for version 2.7.1+
 + **CD-HIT-EST**: *cd-hit-est*, tested for version 4.7 (non-openmp)
@@ -29,6 +29,19 @@ After installation, please check to make sure that the relevant executables are 
 + **Muscle**: *muscle*, tested for version 3.8.31
 + **Clustal-O**: *clustalo*, tested for version 1.2.3
 + **trimAl**: *trimal*, tested for version 1.4.22
+
+For example, try running:
+```
+USER$ blastn -h
+USER$ makeblastdb -h
+USER$ cd-hit-est -h
+USER$ mafft -h
+USER$ muscle -h
+USER$ clustalo -h
+USER$ trimal -h
+```
+
+After each of the above commands, the program should run and display the help menu.
 
 You can test that Biopython is installed correctly by first opening python on the command line, and then importing Biopython (the package is called Bio):
 ```
