@@ -30,7 +30,27 @@ After installation, please check to make sure that the relevant executables are 
 + **Clustal-O**: *clustalo*, tested for version 1.2.3
 + **trimAl**: *trimal*, tested for version 1.4.22
 
-This should allow everything to run properly. For quick reference, here is a list of the currently available **SuperCRUNCH** modules and their dependencies:
+You can test that Biopython is installed correctly by first opening python on the command line, and then importing Biopython (the package is called Bio):
+```
+USER$ python
+Python 2.7.15 (default, Nov 27 2018, 21:24:58) 
+[GCC 4.2.1 Compatible Apple LLVM 10.0.0 (clang-1000.11.45.5)] on darwin
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import Bio
+>>>
+>>> quit()
+```
+
+If Biopython is installed correctly, nothing obvious will happen on the screen. If it is not installed correctly, you will see an error:
+
+```
+>>> import Bio
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ImportError: No module named Bio
+```
+
+If these checks are passed then everything should run properly. For quick reference, here is a list of the currently available **SuperCRUNCH** modules and their dependencies:
 
 + **Adjust_Direction.py**: *Biopython*, *mafft*
 + **Align.py**: *Biopython*, *mafft*, *muscle*, *clustalo*, *macse*
