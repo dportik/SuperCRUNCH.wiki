@@ -21,7 +21,7 @@
 
 **NOTE:** I encountered serious problems when I installed the openmp version of cd-hit-est from source, which is used for automated clustering in *Cluster_Blast_Extract.py*. The clusters created were inconsistent and I could not replicate results across identical runs. This issue was resolved using the regular version of cd-hit-est, which was compiled using 'make openmp=no'. If you install from source I *strongly* recommend doing the same.
 
-After installation, please check to make sure that the relevant executables are in PATH (type their name on the command line and they should run) and that they have the following names which are case-sensitive (if not, relabel them accordingly):
+After installation, please check to make sure that the relevant executables are in PATH (type their name on the command line and they should run) and that they have the following names which are case-sensitive (if not, relabel them accordingly). That is, you should be able to type the name in italics on the command line and this action should run the corresponding program.
 
 + **NCBI-BLAST+**: *blastn*, *makeblastdb*, tested for version 2.7.1+
 + **CD-HIT-EST**: *cd-hit-est*, tested for version 4.7 (non-openmp)
