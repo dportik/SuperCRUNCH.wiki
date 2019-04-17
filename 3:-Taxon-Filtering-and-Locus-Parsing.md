@@ -1,4 +1,4 @@
-# Taxon Filtering and Locus Extraction
+# Taxon Filtering and Locus Parsing
 
 + [Overview](#TFLE)
 + [Taxa_Assessment.py](#TA)
