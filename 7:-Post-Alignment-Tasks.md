@@ -242,42 +242,46 @@ This script takes advantage of python dictionary structures to read alignments a
 #### Basic Usage:
 
 ```
-python Concatenation.py -i <input directory> -r <input format> -s <missing data symbol> -o <output format>
+python Concatenation.py -i <input directory> -o <output dirctory> --in_format <input alignment format> --out_format <output alignment format> -s <missing data symbol> 
 ```
 
 ##### `-i <path-to-directory>`
 
 > **Required**: The full path to a directory containing the aligned files. 
 
-##### `-f <choice>`
+##### `-o <path-to-directory>`
 
-> **Required**: The input file format of the alignments. Choices = *fasta, phylip*. The files must have one of the corresponding extensions to be read: '.fasta', '.fa', '.phylip', or '.phy'.
+> **Required**: The full path to an existing directory to write the concatenated alignment and other output files.
+
+##### `--in_format <choice>`
+
+> **Required**: The file format of the INPUT alignments. Choices = *fasta, phylip*. The files must have one of the corresponding extensions to be read: '.fasta', '.fa', '.phylip', or '.phy'.
+
+##### `--out_format <choice>`
+
+> **Required**: The file format for the OUTPUT concatenated alignment. Choices = *fasta, phylip*.
 
 ##### `-s <choice>`
 
 > **Required**: A base pair symbol used to represent missing data sequences. Choices = *dash, N, ?*.
 
-##### `-o <choice>`
-
-> **Required**: The output file format for the final concatenated alignment. Choices = *fasta, phylip*.
-
 #### Example Uses:
 
 ```
-python Concatenation.py -i /bin/Final_Alignments/ -r fasta -s dash -o phylip
+python Concatenation.py -i /bin/Final_Alignments/ -o /bin/Concatenated/ --in_format fasta --out_format phylip -s dash 
 ```
-> Above command will concatenate all the fasta alignments in the directory `Final_Alignments/` and produce a phylip file. Missing data are represented with the `-` symbol.
+> Above command will concatenate all the fasta alignments in the directory `Final_Alignments/` and produce a phylip file in `Concatenated/`. Missing data are represented with the `-` symbol.
 
 ```
-python Concatenation.py -i /bin/Final_Alignments/ -r phylip -s ? -o fasta
+python Concatenation.py -i /bin/Final_Alignments/ -o /bin/Concatenated/ --in_format phylip --out_format fasta -s ?
 ```
-> Above command will concatenate all the phylip alignments in the directory `Final_Alignments/` and produce a fasta file. Missing data are represented with the `?` symbol.
+> Above command will concatenate all the phylip alignments in the directory `Final_Alignments/` and produce a fasta file in `Concatenated/`. Missing data are represented with the `?` symbol.
 
-Three output files are created in the specified input directory, including:
+Three output files are created in the specified output directory, including:
 
 + `Concatenated_Alignment.fasta` or `Concatenated_Alignment.phylip`: The final concatenated alignment in the output format specified.
-+ `Data_Partitions.txt`: Text file displaying the order in which loci were concatenated and their corresponding base pairs within the alignment.
-+ `Taxa_Loci_Count.log`: A count of the number of sequences that were available for each taxon, in other words the number of alignments the taxon was found in. 
++ `Data_Partitions.txt`: Text file displaying the order in which loci were concatenated and their corresponding base pairs within the alignment. These are the data partitions or charsets, and can be used for model testing or partitioning in analyses.
++ `Taxa_Loci_Count.log`: A count of the number of sequences that were available for each taxon, in other words the number of alignments the taxon was found in. This is also a full list of the species included in the concatenated alignment.
 
 
 ---------------
