@@ -245,7 +245,7 @@ Two output files are created in the specified output directory, including:
 
 ---------------
 
-### Obtaining Loci and Search Terms <a name="OLST"></a>
+### Obtaining Loci Search Terms <a name="OLST"></a>
 
 **SuperCRUNCH** requires a list of loci and associated search terms to initially identify the content of sequence records. For each locus included in the list, **SuperCRUNCH** will search for associated abbreviated names and longer labels in the sequence record. The choice of loci to include will inherently be group-specific, and surveys of phylogenetic and phylogeographic papers may help to identify an appropriate marker set. There is no limit to the number of loci, and **SuperCRUNCH** can also be used to search for large genomic data sets available on the NCBI nucleotide database, such as those obtained through sequence capture experiments (UCEs, anchored enrichment, etc.). For detailed instructions on searching for UCEs, see the next section.
 
