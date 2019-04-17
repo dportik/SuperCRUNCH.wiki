@@ -20,7 +20,7 @@ Below, a summary of the main topics and scripts is provided in the approximate o
 + Obtaining Loci Search Terms
     + Searching for UCE loci
 
-### [Taxon Filtering and Locus Parsing](https://github.com/dportik/SuperCRUNCH/wiki/3:-Taxon-Filtering-and-Locus-Extraction)
+### [Taxon Filtering and Locus Parsing](https://github.com/dportik/SuperCRUNCH/wiki/3:-Taxon-Filtering-and-Locus-Parsing)
 
 + Taxa_Assessment.py
 + Rename_Merge.py
