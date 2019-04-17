@@ -263,7 +263,7 @@ python Concatenation.py -i <input directory> -o <output dirctory> --in_format <i
 
 ##### `-s <choice>`
 
-> **Required**: A base pair symbol used to represent missing data sequences. Choices = *dash, N, ?*.
+> **Required**: A base pair symbol used to represent missing data sequences. Choices = *dash, N, or ?*
 
 #### Example Uses:
 
