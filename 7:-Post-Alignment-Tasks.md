@@ -232,9 +232,9 @@ Two output folders are created in the input directory containing the fasta files
 
 ### Concatenation.py <a name="C"></a>
 
-The goal of using `Concatenation.py` is to combine multiple alignments into a single concatenated alignment. 
+The goal of using `Concatenation.py` is to combine many alignments into a single concatenated alignment. 
 
-To work properly, sequence names should have been relabeled across all files and should take the format of `genus_species` or `genus_species_subspecies`. There cannot be any duplicate taxon labels within any of the alignment files, or an error will be thrown: `ValueError: Duplicate key [taxon label]`. The complete set of taxa is inferred from all the alignments, for each taxon the sequences from all loci are retrieved. If a taxon is absent from an alignment, a missing sequence is generated using the symbol selected with the `-s` flag (options: N, dash, or ? symbol). The input files can be in fasta or phylip format, specified using the `--in_format` flag. The output format must be specified as fasta or phylip using the `--out_format` flag. Taxa are written in alphabetical order in the concatenated alignment. The arrangement of sequences in the concatenated alignment corresponds to the alphabetical order of the names of the input fasta files. Besides producing the concatenated alignment, two additional outputs are produced and described below. The outputs are written to a directory specified by the user with the `-o` flag.
+To work properly, sequence names should have been relabeled across all files and should ideally take the format of `genus_species` or `genus_species_subspecies`, in other words taxon names. However, any sequence label can be used as long as the labels are consistent across alignments. There cannot be any duplicate sequence labels within any of the alignment files, or an error will be thrown: `ValueError: Duplicate key [sequence label]`. The complete set of taxa/labels is inferred from all the alignments, for each taxon/label the sequences from all loci are retrieved. If a taxon/label is absent from an alignment, a missing sequence is generated using the symbol selected with the `-s` flag (options: N, dash, or ? symbol). The input files can be in fasta or phylip format, specified using the `--in_format` flag. The output format must be specified as fasta or phylip using the `--out_format` flag. Taxa/labels are written in alphabetical order in the concatenated alignment. The arrangement of sequences in the concatenated alignment corresponds to the alphabetical order of the names of the input alignment files. Besides producing the concatenated alignment, two additional outputs are produced and described below. The outputs are written to a directory specified by the user with the `-o` flag.
  
 This script takes advantage of python dictionary structures to read alignments and store sequences. As a result, it works extremely fast and is more than capable of concatenating thousands of large alignment files. 
 
@@ -281,7 +281,7 @@ Three output files are created in the specified output directory, including:
 
 + `Concatenated_Alignment.fasta` or `Concatenated_Alignment.phylip`: The final concatenated alignment in the output format specified.
 + `Data_Partitions.txt`: Text file displaying the order in which loci were concatenated and their corresponding base pairs within the alignment. These are the data partitions or charsets, and can be used for model testing or partitioning in analyses.
-+ `Taxa_Loci_Count.log`: A count of the number of sequences that were available for each taxon, in other words the number of alignments the taxon was found in. This is also a full list of the species included in the concatenated alignment.
++ `Taxa_Loci_Count.log`: A count of the number of sequences that were available for each taxon/label, in other words the number of alignments the taxon/label was present in. If taxon names were used, this will be a full list of the species included in the concatenated alignment.
 
 
 ---------------
