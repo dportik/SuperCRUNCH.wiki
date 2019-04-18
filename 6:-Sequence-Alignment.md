@@ -151,6 +151,8 @@ The aligner is specified using the `-a` flag:
 
 The improved accuracy using these settings comes at the cost of longer run times for each aligner. However, this may be desirable for divergent sequences or difficult alignments.
 
+The optional `--threads` flag can be used to specify the number of threads to use for MAFFT and Clustal-O (MUSCLE does not have any multithreading option).
+
 ***MACSE*** should only be used for coding loci, as it is a translation aligner. The use of `-a macse` requires using additional arguments and other optional arguments are available. The `--mpath` flag must be used to supply the full path to the ***MACSE*** JAR file (ideally V2). The `--table` flag can be used to specify the translation table using a shortcut term or an integer (*standard, vertmtdna, invertmtdna, yeastmtdna, plastid, 1-6, 9-16, 21-23*). Note that unlike previous steps, not all tables are available in ***MACSE***. Unless specified, the default table used is the Standard code. The optional `--mem` flag can be used to assign an amount of memory (in GB). The `--accurate` can also be used for ***MACSE*** v2, which invokes `-local_realign_init 0.9 -local_realign_dec 0.9`. The default for these arguments is normally 0.5., and changing this will slow down optimizations but increase alignment accuracy (sometimes considerably). These search settings will more closely resemble ***MACSE*** v1, which had default values of 1.0 for both.
 
 An additional feature of ***MACSE*** is to include a set of reliable sequences (for example those that passed translation) and a set of less reliable sequences that are suspected to contain errors, and align both simultaneously with different penalty parameters. To use this feature in ***MACSE*** the `--pass_fail` flag can be used. However, to work the sequence sets must be contained in two fasta files that follow this naming format:
@@ -199,6 +201,10 @@ python Align.py -i <input directory> -a <aligner>
 
 > **Optional**: Specifies more thorough search settings (for mafft, clustalo, or macse).
 
+##### `--threads`
+
+> **Optional**: Specifies the number of threads to use (for mafft and clustalo only).
+
 #### Example Uses:
 
 ```
@@ -212,9 +218,9 @@ python Align.py -i /bin/to_align/ -a mafft --accurate
 > Above command will align all fasta files in the `to_align/` directory using mafft with the FFT-NS-i strategy.
 
 ```
-python Align.py -i /bin/to_align/ -a all --accurate
+python Align.py -i /bin/to_align/ -a all --accurate --threads 4
 ```
-> Above command will align all fasta files in the `to_align/` directory using clustalo, muscle and mafft. The `--accurate` flag changes settings using clustalo and mafft only.
+> Above command will align all fasta files in the `to_align/` directory using clustalo, muscle and mafft. The `--accurate` flag changes settings using clustalo and mafft only. For mafft and clustalo, four threads will be used.
 
 ```
 python Align.py -i /bin/coding_loci/ -a macse --mpath /bin/programs/macse_v2.03.jar --table vertmtdna --mem 10 
