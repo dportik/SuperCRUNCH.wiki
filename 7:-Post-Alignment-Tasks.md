@@ -131,7 +131,7 @@ Depending on the relabeling strategy selected, one of the directories will be cr
 
 Example contents from a `[fasta name]_label_key.txt` file:
 ```
-Taxon	Accession	Description
+Accession	Taxon	Description
 KU097508.1	Acanthocercus adramitanus	Acanthocercus adramitanus isolate IBES10359 16S ribosomal RNA gene, partial sequence; mitochondrial
 MG700133.1	Acanthocercus annectens	Acanthocercus annectens voucher USNM:589391 16S ribosomal RNA gene, partial sequence; mitochondrial
 JX668132.1	Acanthocercus atricollis	Acanthocercus atricollis voucher EBG 2167 16S ribosomal RNA gene, partial sequence; mitochondrial
