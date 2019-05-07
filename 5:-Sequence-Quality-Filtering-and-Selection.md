@@ -37,6 +37,8 @@ Using one of the sequence selection strategies above, the `Filter_Seqs_and_Speci
  
 Although `Filter_Seqs_and_Species.py` was initially designed to filter and select one sequence per species, retaining intraspecific sequence sets may actually be desirable for other projects (e.g., phylogeography). `Filter_Seqs_and_Species.py` includes the option to create these data sets using the `--allseqs` flag. When the `--allseqs` flag is used, rather than selecting the highest quality sequence available for a taxon, all sequences passing the filtration methods are retained. 
 
+`Filter_Seqs_and_Species.py` was designed to run for a directory of fasta files. The fasta files should be labeled with the extensions `NAME.fasta` or `NAME.fa` to be recognized. The NAME component of `NAME.fasta` should not contain any periods or spaces, but it can contain underscores. The options selected in `Filter_Seqs_and_Species.py` will be applied to all fasta files in the starting directory. If you want to apply different options to different fasta files, it is best to create separate directories, move the relevant fasta files to them, and run `Filter_Seqs_and_Species.py` independently for each directory using the desired options.
+
 
 #### Basic Usage:
 
