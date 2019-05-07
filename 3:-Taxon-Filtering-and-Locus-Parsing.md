@@ -23,6 +23,7 @@ Two output fasta files are written to the specified output directory: one contai
 
 The decision to include or exclude subspecies labels is up to the user, and can be specified using the `--no_subspecies` flag. For a thorough explanation of how taxonomy searches are conducted and how this flag affects this step (and others), please see below. For all searches the sequence description line and the supplied taxon name are converted to uppercase, so the list of taxon names is not case-sensitive.
 
+
 #### Basic Usage:
 
 ```
