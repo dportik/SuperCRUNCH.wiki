@@ -86,6 +86,8 @@ If the `--rc` flag is included the translation will also be performed for the re
 
 The `Coding_Translation_Tests.py` module can be used to determine if sequences are translatable, adjust sequences to the first codon position, and adjust sequence lengths to be divisible by three. Although these outputs were intended to be used for multiple sequence alignment with **MACSE**, the tests and outputs of `Coding_Translation_Tests.py` are likely to be useful for other purposes as well. 
 
+`Coding_Translation_Tests.py` was designed to run on a directory of fasta files, and will apply the options selected to all the files in the directory. If different options are required for different fasta files (e.g., nuclear protein-coding loci vs. mtDNA coding loci), it is best to create independent directories, move the relevant fasta files to them, and run `Coding_Translation_Tests.py` separately for each directory using the desired options.
+
 #### Basic Usage:
 
 ```
