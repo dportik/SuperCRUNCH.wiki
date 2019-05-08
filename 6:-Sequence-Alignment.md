@@ -38,7 +38,7 @@ python Adjust_Direction.py -i <input directory>
 
 ##### `--threads`
 
-> **Optional**: Specifies the number of threads to use (default is one).
+> **Optional**: Specifies the number of threads to use (default = 1).
 
 ##### `--accurate`
 
