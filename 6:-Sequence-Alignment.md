@@ -214,7 +214,7 @@ python Align.py -i <input directory> -a <aligner>
 
 ##### `--threads`
 
-> **Optional**: Specifies the number of threads to use (for mafft and clustalo only).
+> **Optional**: Specifies the number of threads to use for mafft and clustalo (default = 1).
 
 #### Example Uses:
 
