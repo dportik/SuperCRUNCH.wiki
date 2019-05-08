@@ -36,6 +36,10 @@ python Adjust_Direction.py -i <input directory>
 
 > **Required**: The full path to a directory which contains the unaligned fasta files. Fasta files in the directory must have extensions '.fasta' or '.fa' to be read.
 
+##### `--threads`
+
+> **Optional**: Specifies the number of threads to use (default is one).
+
 ##### `--accurate`
 
 > **Optional**: Use the --adjustdirectionaccurately implementation in MAFFT, rather than --adjustdirection. It is slower but more accurate, especially for divergent sequences.
@@ -46,6 +50,11 @@ python Adjust_Direction.py -i <input directory>
 python Adjust_Direction.py -i /bin/Adjust/
 ```
 > Above command will adjust all unaligned fasta files in directory `Adjust/` using --adjustdirection in MAFFT.
+
+```
+python Adjust_Direction.py -i /bin/Adjust/ --threads 6
+```
+> Above command will adjust all unaligned fasta files in directory `Adjust/` using --adjustdirection in MAFFT with six threads.
 
 ```
 python Adjust_Direction.py -i /bin/Adjust/ --accurate
