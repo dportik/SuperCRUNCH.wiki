@@ -279,7 +279,7 @@ In other cases, taxon names may have been updated and now represent synonymies, 
 
 The goal of `Parse_Loci.py` is to search through the fasta file of starting sequences and identify records for each gene/marker/locus. Each record that matches a locus must also contain a valid taxon name to be retained. To run `Parse_Loci.py`, you will need to provide a fasta file of nucleotide sequence records (downloaded and/or local sequences), a file containing a list of taxa, and a file containing a list of loci and associated search terms.  
 
-The taxon names list can contain a mix of species (binomial) and subspecies (trinomial) names. Detailed instructions for the format of this file is provided in the `Taxa_Assessment.py` section. The optional `--no_subspecies` flag can be used, and its effect is also described in great detail in the `Taxa_Assessment.py` section.
+The taxon names list can contain a mix of species (binomial) and subspecies (trinomial) names. Detailed instructions for the format of this file is provided in the `Taxa_Assessment.py` section [here](https://github.com/dportik/SuperCRUNCH/wiki/3:-Taxon-Filtering-and-Locus-Parsing#TA). The optional `--no_subspecies` flag can be used, and its effect is also described in great detail in the `Taxa_Assessment.py` section [here](https://github.com/dportik/SuperCRUNCH/wiki/3:-Taxon-Filtering-and-Locus-Parsing#TA).
 
 The locus file contains the search terms that are used to identify matching records. Detailed information about the format of this file can be found in the [Obtaining Loci Search Terms](https://github.com/dportik/SuperCRUNCH/wiki/2:-Starting-Materials#OLST) section. 
  
