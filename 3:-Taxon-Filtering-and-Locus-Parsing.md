@@ -277,7 +277,7 @@ In other cases, taxon names may have been updated and now represent synonymies, 
 
 ### Parse_Loci.py <a name="PL"></a>
 
-The goal of `Parse_Loci.py` is to search through the fasta file of starting sequences and identify records for each gene/marker/locus. Each record that matches a locus must also contain a valid taxon name to be retained. To run `Parse_Loci.py`, you will need to provide a fasta file of downloaded nucleotide sequence records, a file containing a list of taxa, and a file containing a list of loci and associated search terms.  
+The goal of `Parse_Loci.py` is to search through the fasta file of starting sequences and identify records for each gene/marker/locus. Each record that matches a locus must also contain a valid taxon name to be retained. To run `Parse_Loci.py`, you will need to provide a fasta file of nucleotide sequence records (downloaded and/or local sequences), a file containing a list of taxa, and a file containing a list of loci and associated search terms.  
 
 The taxon names list can contain a mix of species (binomial) and subspecies (trinomial) names. Detailed instructions for the format of this file is provided in the `Taxa_Assessment.py` section. The optional `--no_subspecies` flag can be used, and its effect is also described in great detail in the `Taxa_Assessment.py` section.
 
