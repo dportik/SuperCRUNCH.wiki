@@ -82,7 +82,7 @@ If these checks are passed then everything should run properly. For quick refere
 + **Coding_Translation_Tests.py**: 
     + *Biopython*
 + **Concatenation.py**: 
-    + None!
+    + **None!**
 + **Contamination_Filter.py**: 
     + *Biopython* 
     + *blastn* 
@@ -90,13 +90,13 @@ If these checks are passed then everything should run properly. For quick refere
 + **Fasta_Convert.py**: 
     + *Biopython*
 + **Fasta_Get_Taxa.py**: 
-    + None!
+    + **None!**
 + **Filter_Seqs_and_Species.py**: 
     + *Biopython*
 + **Infer_Supermatrix_Combinations.py**: 
-    + None!
+    + **None!**
 + **Make_Acc_Table.py**: 
-    + None!
+    + **None!**
 + **Parse_Loci.py**: 
     + *Biopython* 
     + *Numpy*
@@ -105,7 +105,7 @@ If these checks are passed then everything should run properly. For quick refere
     + *blastn* 
     + *makeblastdb*
 + **Relabel_Fasta.py**: 
-    + None!
+    + **None!**
 + **Remove_Duplicate_Accessions.py**: 
     + *Biopython*
 + **Rename_Merge.py**: 
