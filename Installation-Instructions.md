@@ -65,26 +65,59 @@ ImportError: No module named Bio
 
 If these checks are passed then everything should run properly. For quick reference, here is a list of the currently available **SuperCRUNCH** modules and their dependencies:
 
-+ **Adjust_Direction.py**: *Biopython*, *mafft*
-+ **Align.py**: *Biopython*, *mafft*, *muscle*, *clustalo*, *macse*
-+ **Cluster_Blast_Extract.py**: *Biopython*, *cd-hit-est*, *blastn*, *makeblastdb*
-+ **Coding_Translation_Tests.py**: *Biopython*
-+ **Concatenation.py**: None!
-+ **Contamination_Filter.py**: *Biopython*, *blastn*, *makeblastdb*
-+ **Fasta_Convert.py**: *Biopython*
-+ **Filter_Seqs_and_Species.py**: *Biopython*
-+ **Infer_Supermatrix_Combinations.py**: None!
-+ **Make_Acc_Table.py**: None!
-+ **Parse_Loci.py**: *Biopython*, *Numpy*
-+ **Reference_Blast_Extract.py**: *Biopython*, *blastn*, *makeblastdb*
-+ **Relabel_Fasta.py**: None!
-+ **Remove_Duplicate_Accessions.py**: *Biopython*
-+ **Rename_Merge.py**: *Biopython*, *Numpy*
-+ **Taxa_Assessment.py**: *Biopython*, *Numpy*
-+ **Trim_Alignments.py**: *Biopython*, *trimal*
++ **Adjust_Direction.py**: 
+    + *Biopython*
+    + *mafft*
++ **Align.py**: 
+    + *Biopython* 
+    + *mafft* 
+    + *muscle* 
+    + *clustalo* 
+    + *macse*
++ **Cluster_Blast_Extract.py**: 
+    + *Biopython* 
+    + *cd-hit-est* 
+    + *blastn* 
+    + *makeblastdb*
++ **Coding_Translation_Tests.py**: 
+    + *Biopython*
++ **Concatenation.py**: 
+    + None!
++ **Contamination_Filter.py**: 
+    + *Biopython* 
+    + *blastn* 
+    + *makeblastdb*
++ **Fasta_Convert.py**: 
+    + *Biopython*
++ **Fasta_Get_Taxa.py**: 
+    + None!
++ **Filter_Seqs_and_Species.py**: 
+    + *Biopython*
++ **Infer_Supermatrix_Combinations.py**: 
+    + None!
++ **Make_Acc_Table.py**: 
+    + None!
++ **Parse_Loci.py**: 
+    + *Biopython* 
+    + *Numpy*
++ **Reference_Blast_Extract.py**: 
+    + *Biopython* 
+    + *blastn* 
+    + *makeblastdb*
++ **Relabel_Fasta.py**: 
+    + None!
++ **Remove_Duplicate_Accessions.py**: 
+    + *Biopython*
++ **Rename_Merge.py**: 
+    + *Biopython* 
+    + *Numpy*
++ **Taxa_Assessment.py**: 
+    + *Biopython* 
+    + *Numpy*
++ **Trim_Alignments.py**: 
+    + *Biopython* 
+    + *trimal*
 
 -----------
-
-*Installation wiki v1.0*
  
-*Last updated: January 2019*
+*Last updated: May 2019*
