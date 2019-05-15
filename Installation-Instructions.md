@@ -63,7 +63,11 @@ Traceback (most recent call last):
 ImportError: No module named Bio
 ```
 
-If these checks are passed then everything should run properly. For quick reference, here is a list of the currently available **SuperCRUNCH** modules and their dependencies:
+If these checks are passed then everything should run properly. 
+
+### ***Module Dependencies List***
+
+For quick reference, here is a list of the currently available **SuperCRUNCH** modules and their dependencies:
 
 + **Adjust_Direction.py**: 
     + *Biopython*
