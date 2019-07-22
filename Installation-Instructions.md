@@ -136,6 +136,7 @@ For quick reference, here is a list of the currently available **SuperCRUNCH** m
 + **Taxa_Assessment.py**: 
     + *biopython* 
     + *numpy*
+    + *sqlite3*
 + **Trim_Alignments_Custom.py**: 
     + *biopython* 
     + *trimal*
