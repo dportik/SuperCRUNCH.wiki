@@ -13,13 +13,13 @@
 
 ### ***Python Packages***
 
-**SuperCRUNCH** is written in Python (2.7). It requires having the [Numpy](http://www.numpy.org/) and [Biopython]((https://biopython.org/)) python packages installed. Numpy is a package for scientific computing, and it is generally included with the Python library in newer platforms. Numpy can also be installed as part of the SciPy package collection and instructions for doing so can be found [here](http://www.numpy.org/). Biopython is used to read and write sequence data files and perform various functions. Biopython can be installed using pip or installed from source, and instructions for doing so can be found [here](https://biopython.org/wiki/Download). **SuperCRUNCH** has been tested for BioPython v1.7.2 and 1.7.3.
+**SuperCRUNCH** is written in Python (for 2.7 and 3.7). It requires having the numpy, sqlite3 and [Biopython]((https://biopython.org/)) python packages installed. Numpy is a package for scientific computing, and it is generally included with the Python library in newer platforms. Numpy can also be installed as part of the SciPy package collection and instructions for doing so can be found [here](http://www.numpy.org/). The sqlite3 package is generally shipped with most versions of Python, and is used to conduct SQL tasks. Biopython is used to read and write sequence data files and perform various functions. Biopython can be installed using pip or installed from source, and instructions for doing so can be found [here](https://biopython.org/wiki/Download). **SuperCRUNCH** has been tested for BioPython v1.7.2 and 1.7.3.
 
 ### ***External Dependencies***
 
 **SuperCRUNCH** also relies on several additional programs, including [NCBI-BLAST+](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=Download) (specifically the *blastn* and *makeblastdb* programs), [CD-HIT-EST](http://weizhongli-lab.org/cd-hit/), [MAFFT](https://mafft.cbrc.jp/alignment/software/), [Muscle](https://www.drive5.com/muscle/), [Clustal-O](http://www.clustal.org/omega/), [MACSE](https://bioweb.supagro.inra.fr/macse/) (v2), and [trimAl](http://trimal.cgenomics.org/). Download and installation instructions can be found using the above links for each program. With the exception of MACSE, which is a jar file (java executable), all other programs need to be in PATH to work properly for **SuperCRUNCH**. This can be accomplished by putting all the executables in a directory and setting it in PATH (quick guide [here](http://osxdaily.com/2014/08/14/add-new-path-to-path-command-line/)). 
 
-**NOTE:** I encountered serious problems when I installed the openmp version of cd-hit-est from source, which is used for automated clustering in *Cluster_Blast_Extract.py*. The clusters created were inconsistent and I could not replicate results across identical runs. This issue was resolved using the regular version of cd-hit-est, which was compiled using 'make openmp=no'. If you install from source I *strongly* recommend doing the same.
+**NOTE:** I encountered problems when I installed the openmp version of cd-hit-est from source, which is used for automated clustering in *Cluster_Blast_Extract.py*. The clusters created were inconsistent and I could not replicate results across identical runs. This issue was resolved using the regular version of cd-hit-est, which was compiled using 'make openmp=no'. If you install from source I *strongly* recommend doing the same.
 
 After installation, please check to make sure that the relevant executables are in PATH (type their name on the command line and they should run) and that they have the following names which are case-sensitive (if not, relabel them accordingly). That is, you should be able to type the name in italics on the command line and this action should run the corresponding program. Running the -h option for each program should also reveal the version number.
 
@@ -63,6 +63,18 @@ Traceback (most recent call last):
 ImportError: No module named Bio
 ```
 
+The same check can be performed for the Python packages numpy and sqlite3, just to make sure:
+
+```
+$ python
+Python 3.7.3 (default, Jun 19 2019, 07:38:49) 
+[Clang 10.0.1 (clang-1001.0.46.4)] on darwin
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import numpy
+>>> import sqlite3
+>>> 
+```
+
 If these checks are passed then everything should run properly. 
 
 ### ***Module Dependencies List***
@@ -70,58 +82,67 @@ If these checks are passed then everything should run properly.
 For quick reference, here is a list of the currently available **SuperCRUNCH** modules and their dependencies:
 
 + **Adjust_Direction.py**: 
-    + *Biopython*
+    + *biopython*
     + *mafft*
 + **Align.py**: 
-    + *Biopython* 
+    + *biopython* 
     + *mafft* 
     + *muscle* 
     + *clustalo* 
     + *macse*
 + **Cluster_Blast_Extract.py**: 
-    + *Biopython* 
+    + *biopython* 
     + *cd-hit-est* 
     + *blastn* 
     + *makeblastdb*
 + **Coding_Translation_Tests.py**: 
-    + *Biopython*
+    + *biopython*
 + **Concatenation.py**: 
     + **None!**
 + **Contamination_Filter.py**: 
-    + *Biopython* 
+    + *biopython* 
     + *blastn* 
     + *makeblastdb*
 + **Fasta_Convert.py**: 
     + *Biopython*
++ **Fasta_Filter_by_Min_Seqs.py**
+    + **None!**
 + **Fasta_Get_Taxa.py**: 
     + **None!**
++ **Fasta_Relabel_Seqs.py**: 
+    + **None!**
 + **Filter_Seqs_and_Species.py**: 
-    + *Biopython*
+    + *biopython*
+    + *sqlite3*
 + **Infer_Supermatrix_Combinations.py**: 
     + **None!**
 + **Make_Acc_Table.py**: 
     + **None!**
 + **Parse_Loci.py**: 
-    + *Biopython* 
-    + *Numpy*
+    + *biopython* 
+    + *numpy*
+    + *sqlite3*
 + **Reference_Blast_Extract.py**: 
-    + *Biopython* 
+    + *biopython* 
     + *blastn* 
     + *makeblastdb*
-+ **Relabel_Fasta.py**: 
-    + **None!**
 + **Remove_Duplicate_Accessions.py**: 
-    + *Biopython*
+    + *biopython*
 + **Rename_Merge.py**: 
-    + *Biopython* 
-    + *Numpy*
+    + *biopython* 
+    + *numpy*
++ **Seq_Length_Heterogeneity.py**: 
+    + *numpy*
 + **Taxa_Assessment.py**: 
-    + *Biopython* 
-    + *Numpy*
-+ **Trim_Alignments.py**: 
-    + *Biopython* 
+    + *biopython* 
+    + *numpy*
++ **Trim_Alignments_Custom.py**: 
+    + *biopython* 
+    + *trimal*
++ **Trim_Alignments_Trimal.py**: 
+    + *biopython* 
     + *trimal*
 
 -----------
  
-*Last updated: May 2019*
+*Last updated: July 2019*
