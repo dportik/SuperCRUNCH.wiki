@@ -43,7 +43,7 @@ user$ trimal -h
 
 After each of the above commands, the program should run and display the help menu.
 
-You can test that Biopython is installed correctly by first opening python on the command line, and then importing Biopython (the package is called Bio):
+You can test that Biopython is installed correctly by first opening python on the command line, and then importing Biopython (the actual Python package is called Bio):
 ```
 user$ python
 Python 2.7.15 (default, Nov 27 2018, 21:24:58) 
@@ -82,68 +82,82 @@ If these checks are passed then everything should run properly.
 For quick reference, here is a list of the currently available **SuperCRUNCH** modules and their dependencies:
 
 + **Adjust_Direction.py**: 
-    + *biopython*
+    + *Biopython*
     + *mafft*
+
 + **Align.py**: 
-    + *biopython* 
+    + *Biopython* 
     + *mafft* 
     + *muscle* 
     + *clustalo* 
     + *macse*
+
 + **Cluster_Blast_Extract.py**: 
-    + *biopython* 
+    + *Biopython* 
     + *cd-hit-est* 
     + *blastn* 
     + *makeblastdb*
+
 + **Coding_Translation_Tests.py**: 
-    + *biopython*
+    + *Biopython*
+
 + **Concatenation.py**: 
     + **None!**
+
 + **Contamination_Filter.py**: 
-    + *biopython* 
+    + *Biopython* 
     + *blastn* 
     + *makeblastdb*
+
 + **Fasta_Convert.py**: 
     + *Biopython*
+
 + **Fasta_Filter_by_Min_Seqs.py**
     + **None!**
+
 + **Fasta_Get_Taxa.py**: 
     + **None!**
+
 + **Fasta_Relabel_Seqs.py**: 
     + **None!**
+
 + **Filter_Seqs_and_Species.py**: 
-    + *biopython*
-    + *sqlite3*
+    + *Biopython*
+
 + **Infer_Supermatrix_Combinations.py**: 
     + **None!**
+
 + **Make_Acc_Table.py**: 
     + **None!**
+
 + **Parse_Loci.py**: 
-    + *biopython* 
-    + *numpy*
-    + *sqlite3*
+    + *Biopython* 
+
 + **Reference_Blast_Extract.py**: 
-    + *biopython* 
+    + *Biopython* 
     + *blastn* 
     + *makeblastdb*
+
 + **Remove_Duplicate_Accessions.py**: 
-    + *biopython*
+    + *Biopython*
+
 + **Rename_Merge.py**: 
-    + *biopython* 
-    + *numpy*
+    + *Biopython* 
+
 + **Seq_Length_Heterogeneity.py**: 
-    + *numpy*
+    + **None!**
+
 + **Taxa_Assessment.py**: 
-    + *biopython* 
-    + *numpy*
-    + *sqlite3*
+    + *Biopython* 
+
 + **Trim_Alignments_Custom.py**: 
-    + *biopython* 
+    + *Biopython* 
     + *trimal*
+
 + **Trim_Alignments_Trimal.py**: 
-    + *biopython* 
     + *trimal*
 
 -----------
  
-*Last updated: July 2019*
+*Last updated: August 2019*
+*For SuperCRUNCH v1.2+*
