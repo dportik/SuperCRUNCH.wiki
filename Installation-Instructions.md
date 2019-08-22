@@ -160,4 +160,5 @@ For quick reference, here is a list of the currently available **SuperCRUNCH** m
 -----------
  
 *Last updated: August 2019*
+
 *For SuperCRUNCH v1.2+*
