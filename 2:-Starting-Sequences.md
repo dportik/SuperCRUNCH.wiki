@@ -57,6 +57,17 @@ The sequence record labels must have a `>` followed by a unique accession number
 >[Accession] [Taxon label (two-part or three-part name)] [Remaining Description (gene abbreviation, gene description, voucher/isolate/strain identity, other identifiers)]
 ```
 
+This general format can be seen in the above record labels:
+```
+>[Accession][Taxon label          ] [voucher code   ] [gene description/abbreviation]
+>KP820543.1 Callisaurus draconoides voucher MVZ265543 aryl hydrocarbon receptor (anr)
+
+>[Accession][Taxon label    ] [voucher code  ] [gene description/abbreviation]
+>KP820544.1 Urosaurus ornatus voucher UWBM7587 aryl hydrocarbon receptor (anr) gene, partial cds
+```
+
+Of course there will be variations in what is present in the record label, depending on the content of the sequence and how much information was provided when it was uploaded. To work across all SuperCRUNCH steps, the accession, taxon label, and gene description/abbreviation should be present in a record.
+
 There should not be any vertical bars (|) separating information contained in the sequence label. SuperCRUNCH cannot properly parse this format. For example, the following vertical bar fasta format is ***NOT*** supported by SuperCRUNCH:
 
 ```
