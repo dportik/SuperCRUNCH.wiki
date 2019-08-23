@@ -150,7 +150,7 @@ ACAAATATGTGATAAGTAATAAATAAATATCTATTAGTAATCAAAGATCAATAATCAGCCACTGAGCTTACACATTATTC
 ACTCACCACTGGCCAATGAGAGTTGAAGTTCATCAACATCTAGTACTTCATTAATTTCCCAACTAAAAGGTATTATGTTTTATGGAA...
 ```
 
-The main features of these records are a unique accession identifier, the taxon label, and the appropriate UCE abbreviation/description. In this case, the accession number was a combination of the taxon label, genome phrase, and uce locus (e.g., `[Taxon].genome.uce-[number]`). This ensured all accession numbers were unique. I
+The main features of these records are a unique accession identifier, the taxon label, and the appropriate UCE abbreviation/description. In this case, the accession number was a combination of the taxon label, the phrase 'genome', and uce locus, separated by periods (e.g., `Taxon.genome.uce-number`). This ensured all the accession numbers were unique. 
 
 After relabeling the local sequence records in this fashion, I combined them with the GenBank records I had downloaded. The GenBank records looked like this:
 ```
@@ -203,12 +203,12 @@ python Remove_Duplicate_Accessions.py -i <fasta file> -o <output directory>
 
 > **Required**: The full path to an existing directory to write the output fasta file.
 
-### Example Use:
+### Example Usage:
 
 ```
 python Remove_Duplicate_Accessions.py -i /bin/starting_material/Iguania_GenBank.fasta -o /bin/starting_material/cleaned/
 ```
-> Above command will remove duplicate sequence records in `Iguania_GenBank.fasta` and the output is written to the specified directory `/bin/starting_material/cleaned/`.
+> The above command will remove duplicate sequence records in `Iguania_GenBank.fasta` and write the output file to the directory `/bin/starting_material/cleaned/`.
 
 ### Outputs
 
