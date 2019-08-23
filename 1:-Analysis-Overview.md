@@ -81,7 +81,6 @@ There are many ways to perform analyses using SuperCRUNCH, and you may find your
 + **Organization.** Consider how you will organize your starting input files, and how you will manage files generated across steps. 
 
 + **File Management.** SuperCRUNCH requires that you specify the output directory to write new files for every step. It is good practice to create a new output directory for each step, and to direct the output from the corresponding module to that folder. It is best to number these folders so that the progression across steps is easy to follow. For example, one might use this folder structure for an analysis:
-
 ```
 Analysis-Hyperoliids
 │
