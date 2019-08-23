@@ -98,9 +98,9 @@ This is similar to a typical NCBI sequence record:
 CACAATGAGAAAGCCTTGATAAACCGTGATCGGACTTTGCCACTCGTTGAAGAAATAGATCAGAGGTATT
 ```
 
-+ Each sequence requires a unique 'accession' number, which can be any type of identifier. Each accession can appear only once in a set of sequences. Duplicate accessions will cause errors in SuperCRUNCH (see Resolving Duplicate Records section). The accessions can contain a mix of letters, numbers, underscores, and periods. However, they cannot include any spaces.
++ Each sequence requires a unique 'accession' number, which can be any type of identifier. Each accession can appear only once in a set of sequences. Duplicate accessions will cause errors in SuperCRUNCH (see [Resolving Duplicate Records](#RDR) section). The accessions can contain a mix of letters, numbers, underscores, and periods. However, they cannot include any spaces.
 
-+ Following this should be the taxon label, which could contain a two-part name (*Genus species*), or a three-part name (*Genus species subspecies*). Note that the three-part name does not require an actual subspecies name (`Hyperolius balfouri viridistriatus`), it could also include a numerical code in the third position (`Hyperolius balfouri CAS256943`). Both types are considered valid three-part names, and using the subspecies options in various steps would allow you to search for either type.
++ Following this should be the taxon label, which should contain a two-part name (*Genus species*) or a three-part name (*Genus species subspecies*). Note that the three-part name does not require an actual subspecies name (e.g., `Hyperolius balfouri viridistriatus`). It could also consist of a numerical code in the third position (e.g., `Hyperolius balfouri CAS256943`). Both types are considered valid three-part names, and using the subspecies options in various steps would allow you to search for either type.
 
 + The description line should contain information about the gene from which the sequence was derived. This is necessary for parsing loci. For the best results, a gene abbreviation (*RAG1*) and description (*recombination activating protein 1*) should be included. 
 
@@ -112,9 +112,9 @@ Given these requirements, a local sequence record could look like this:
 CACAATGAGAAAGCCTTGATAAACCGTGATCGGACTTTGCCACTCGTTGAAGAAATAGATCAGAGGTATT
 ```
 
-Note that all of the above components should be separated by spaces. The accession component can be any unique identifier using a combination of letters and numbers. 
+Note that all of the above components should be separated by spaces. 
 
-In the above example, I used a museum voucher number. This would work if there is only one sequence for this sample. However, you are probably using SuperCRUNCH because you have sequences from many loci for each sample. If this is the case, you can easily create accession numbers by adding an extension. Let's assume MVZ249370 has sequence data for 4 loci. The following is an example of how to label the accessions to include all sequences in the starting file that will be used for taxa assessment, parsing loci, etc.
+The accession component can be any unique identifier using a combination of letters and numbers. In the above example, I used a museum voucher number. This would work if there is only one sequence for this sample. However, you are probably using SuperCRUNCH because you have multiple sequences for each sample (from many loci). If this is the case, you can easily create accession numbers by adding an extension. Let's assume this sample (MVZ249370) actually has sequence data for 4 loci. The following is an example of how to label the accessions to ensure each is unique:
 
 ```
 >MVZ249370.RAG1 Hyperolius nitidulus recombination activating protein 1 (RAG-1) gene
@@ -130,15 +130,15 @@ AAAGCATGCAAGATGGACTTATCTGCAGAATCACCTGTATTTCCTGGCAACGGGCACATGCAGCCCCT...
 CACAATGAGAAAGCCTTGATAAACCGTGATCGGACTTTGCCACTCGTTGAAGAAATAGATCAGAGGTA...
 ```
 
-This labeling will make it clear that all sequences are derived from MVZ249370, and also ensure the accessions to be unique. The accessions can contain a mix of letters, numbers, underscores, and periods.
+This labeling scheme (`Sample.Locus`) will make it clear that all sequences are derived from MVZ249370, and also ensure the accessions to be unique. The accessions can contain a mix of letters, numbers, underscores, and periods.
 
 ### Combinations of local sequences and GenBank sequences
 
-If custom sequences follow the general format described above, they can be combined with GenBank sequences and analyzed together.
+If local sequences follow the general format described above, they can be combined with GenBank sequences and easily analyzed together.
  
-For one phylogenomics project, I extracted UCE data from multiple published genomes. This created a local sequence set, without any typical GenBank record descriptions. In addition, I downloaded UCE sequence data directly from GenBank. Given that there were close to 5,000 loci to parse, filter, and align, I wanted to analyze these data together. 
+For one phylogenomics project, I extracted UCE data from multiple published genomes. This created a local sequence set. These sequences did not contain typical GenBank record descriptions. In addition, I downloaded UCE sequence data directly from GenBank. Given that there were close to 5,000 loci to parse, filter, and align, I wanted to analyze these data together. 
 
-Using a script (available [here](https://github.com/dportik/phyluce-genomes-to-supercrunch)), I reformatted the genome-extracted UCE sequences. They were labeled like this:
+Using a relabeling script for this project (available [here](https://github.com/dportik/phyluce-genomes-to-supercrunch)), I relabeled the genome-extracted UCE sequences. They were labeled like this:
 ```
 >Vipera_berus.genome.uce-3517 Vipera berus ultra conserved element uce-3517
 TAAGAATGTCGATACCGCTGAACAATCTAAGGGGCTTGGGAAGTGGGGAGCATAAAGTTTAATCTACTTATGCTGGAGTACTTACCT...
@@ -150,9 +150,9 @@ ACAAATATGTGATAAGTAATAAATAAATATCTATTAGTAATCAAAGATCAATAATCAGCCACTGAGCTTACACATTATTC
 ACTCACCACTGGCCAATGAGAGTTGAAGTTCATCAACATCTAGTACTTCATTAATTTCCCAACTAAAAGGTATTATGTTTTATGGAA...
 ```
 
-The main features of these records are a unique accession identifier, the taxon label, and the appropriate UCE abbreviation/description. I did this for all the genomes included. 
+The main features of these records are a unique accession identifier, the taxon label, and the appropriate UCE abbreviation/description. In this case, the accession number was a combination of the taxon label, genome phrase, and uce locus (e.g., `[Taxon].genome.uce-[number]`). This ensured all accession numbers were unique. I
 
-After labeling the custom records in this fashion, I combined them with the GenBank records I had downloaded. The GenBank records looked like this:
+After relabeling the local sequence records in this fashion, I combined them with the GenBank records I had downloaded. The GenBank records looked like this:
 ```
 >KR354177.2 Phrynosoma hernandesi voucher MVZ245875 ultra conserved element uce-1980 genomic sequence
 TATCTTCACTGCTACAATTAAAGTAAATTGCAGTTATCTTGTGAGTATCATGTTAGTCTGGTGTTAGAAC
@@ -167,17 +167,18 @@ GTTATCTTGTGAGTATCATGTTAGTCTGGTGTTAGAACAAACATTTCAATCCTGTTAGGTATAGGACTTC
 ACATTTATTTCAAGTTGCATCACCACATAAATCTGAGCATGCTAAAATGTATTTCTTTTCCTTATAG...
 ```
 
-Although there are clear differences between the labels belonging to the two different datasets, both include all the key features of the record description line. The resulting combined fasta file ran perfectly in **SuperCRUNCH**. Note that the custom records were in sequential format, and the NCBI records were in interleaved format - this did not affect the ability of **SuperCRUNCH** to correctly read the fasta file. 
+There are clear differences between the labels from the two datasets. However, both include all the key features of the record description line (accession, taxon label, gene abbreviation/description). The resulting combined fasta file ran perfectly in SuperCRUNCH. Also, the custom records were in sequential format, and the GenBank records were in interleaved format - this did not affect the ability of SuperCRUNCH to correctly read the fasta file. 
 
 ---------------
 
 ## Resolving Duplicate Records <a name="RDR"></a>
 
-Sometimes combining several fasta files can result in the presence of duplicate entries, in other words records with identical accession numbers. In some steps, SuperCRUNCH relies on BioPython to load sequence records (using a dictionary data structure), and because of this any duplicate accessions will cause the module to crash with an error. You will know this is the case if you try to run a module and it produces the following error:
+Sometimes combining multiple fasta files can result in the presence of duplicate entries, in other words records that have identical accession numbers. In some steps, SuperCRUNCH relies on BioPython to load sequence records (via a dictionary data structure), and because of this the presence of duplicate accessions will cause the module to crash. You will know this is the case if you try to run a module and it produces the following error:
+```
+ValueError: Duplicate key 'AF443291.2'
+```
 
-`ValueError: Duplicate key 'AF443291.2'`
-
-In this instance, there are two records each containing the accession number AF443291.2. In order to use this particular fasta file with SuperCRUNCH, you will need to remove all instances of duplicate accession numbers. For large files, this is not easily done without an automated method. The module below, `Remove_Duplicate_Accessions.py`, can be used to easily accomplish this.
+In this instance, there are two records each containing the accession number AF443291.2 somewhere in this fasta file. In order to use this particular fasta file with SuperCRUNCH, you will need to remove all instances of duplicate accession numbers - keeping in mind there may be more than just one duplicate. For large files, this is not easily performed without an automated method. The module below, `Remove_Duplicate_Accessions.py`, can be used to easily accomplish this.
 
 ---------------
 
@@ -196,11 +197,11 @@ python Remove_Duplicate_Accessions.py -i <fasta file> -o <output directory>
 
 ##### `-i <full-path-to-file>` 
  
-> **Required**:  The full path to a fasta file with GenBank sequence data to filter.
+> **Required**:  The full path to a fasta file of sequence data to filter.
 
 ##### `-o <path-to-directory>` 
 
-> **Required**: The full path to an existing directory to write  output fasta file.
+> **Required**: The full path to an existing directory to write the output fasta file.
 
 ### Example Use:
 
@@ -211,7 +212,7 @@ python Remove_Duplicate_Accessions.py -i /bin/starting_material/Iguania_GenBank.
 
 ### Outputs
 
-A filtered fasta file (free of any duplicate accessions) is written to the output directory specified using the `-o ` flag. The output file is named based on the input file. If the input file is called `Hyperoliid-seqs.fasta`, the output will be called `Hyperoliid-seqs-Cleaned.fasta`. 
+A filtered fasta file (free of any duplicate accessions) is written to the output directory specified using the `-o ` flag. The output file is named based on the input file. If the input file is called `Hyperoliid-seqs.fasta`, the output will be called `Hyperoliid-seqs-Cleaned.fasta`. That is, the `NAME` component of `NAME.fasta` is used to create an output file called `NAME-Cleaned.fasta`.
 
 -----------
 
