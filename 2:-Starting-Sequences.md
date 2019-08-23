@@ -59,10 +59,10 @@ The sequence record labels must have a `>` followed by a unique accession number
 
 This general format can be seen in the above record labels:
 ```
->[Accession][    Taxon label      ] [ voucher code  ] [gene description/abbreviation]
+>[Accession][----Taxon label------] [-voucher code--] [gene description/abbreviation]
 >KP820543.1 Callisaurus draconoides voucher MVZ265543 aryl hydrocarbon receptor (anr)
 
->[Accession][  Taxon label  ] [ voucher code ] [gene description/abbreviation]
+>[Accession][--Taxon label--] [-voucher code-] [gene description/abbreviation]
 >KP820544.1 Urosaurus ornatus voucher UWBM7587 aryl hydrocarbon receptor (anr) gene, partial cds
 ```
 
