@@ -1,6 +1,6 @@
 # Starting Sequences
 
-+ [Overview](#GSM)
++ [Overview](#O)
 + [Obtaining GenBank Sequence Data](#OGSD)
 + [Using Local Sequences](#ULS)
 + [Resolving Duplicate Records](#RDR)
@@ -8,7 +8,7 @@
 
 ---------------
 
-## **Overview** <a name="GSM"></a>
+## **Overview** <a name="O"></a>
 
 To run **SuperCRUNCH**, you will need to provide a fasta file of nucleotide sequence records. This fasta file can contain records downloaded directly from GenBank, local (unpublished) sequence records, or a combination of GenBank and local sequences. 
 
