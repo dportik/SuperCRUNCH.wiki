@@ -66,7 +66,10 @@ This general format can be seen in the above record labels:
 >KP820544.1 Urosaurus ornatus voucher UWBM7587 aryl hydrocarbon receptor (anr) gene, partial cds
 ```
 
-Of course there will be variations in what is present in the record label, depending on the content of the sequence and how much information was provided when it was uploaded. To work across all SuperCRUNCH steps, the accession, taxon label, and gene description/abbreviation should be present in a record.
+Of course there will be variations in what is present in the record label, depending on the content of the sequence and how much information was provided when it was uploaded. To work with all SuperCRUNCH steps the minimum following must be present in a record label:
++ accession 
++ taxon label
++ gene description/abbreviation
 
 There should not be any vertical bars (|) separating information contained in the sequence label. SuperCRUNCH cannot properly parse this format. For example, the following vertical bar fasta format is ***NOT*** supported by SuperCRUNCH:
 
