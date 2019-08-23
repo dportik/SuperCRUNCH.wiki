@@ -8,13 +8,13 @@
 
 ---------------
 
-### **Overview** <a name="GSM"></a>
+## **Overview** <a name="GSM"></a>
 
 To run **SuperCRUNCH**, you will need to provide a fasta file of nucleotide sequence records. This fasta file can contain records downloaded directly from GenBank, local (unpublished) sequence records, or a combination of GenBank and local sequences. 
 
 ---------------
 
-### Obtaining GenBank Sequence Data <a name="OGSD"></a>
+## Obtaining GenBank Sequence Data <a name="OGSD"></a>
 
 Starting sequences for SuperCRUNCH can be easily downloaded from the [NCBI nucleotide database (GenBank)](https://www.ncbi.nlm.nih.gov/nucleotide/). The simplest way to obtain published sequence data is to search for a taxonomic term on the nucleotide database and download all the available records in fasta format. However, for larger taxonomic groups (ex. all birds or frogs) this may not be possible as there will be too much data to download directly. In this case, it is better to split searches using the taxonomy of the group (order, clade, family, etc), download each record set in fasta format, and then combine the resulting fasta files. The [NCBI taxonomy browser](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi) is particularly useful for identifying the relevant taxonomic search terms. Advanced users may choose to use additional search terms to filter the results, which could help reduce the resulting file size, but this is not necessary. 
 
@@ -22,7 +22,7 @@ The downloaded fasta files may be quite large in size (several GB) and it is unl
 
 `cat *.fasta > Combined.fasta`
 
-#### Fasta file structure
+### Fasta file structure
 
 The starting fasta file can be in the interleaved format or sequential format, as demonstrated below: 
 
@@ -49,7 +49,7 @@ TAAAATTTCCTTTGAAAGGAACCTTTTTGTGGACACCAGGGATGAATTGGGTAATGTAATGGCGAGCGATTGGCAGGAAA
 TAAAATCTCCTTTGAAAGGAACCTTTTTGTGGACACCAGGGATGAATTAGGTAATGTAATGGCCAGCGATTGGCAGGAAAATATTTTGCCAGTGAGGAATAACAGCATCCTCAAACAAGAACAGACTGAGTGCCCCCAGGAAACTAATTTAATGCTTCCTGAAGACAGTATGGGTATTTTTCAGGATAACAAAAATAATGAACTGTACAA
 ```
 
-#### Sequence record labels
+### Sequence record labels
 
 The sequence record labels must have a `>` followed by a unique accession number, followed by a sequence description. If curated properly, the description line will contain a taxon name, gene/locus information, a voucher/isolate/strain identity, and possibly several other identifiers, all separated by whitespace. The general format would appear like this:
 
@@ -73,7 +73,7 @@ This format cannot be used with SuperCRUNCH, and because the elements of the des
 
 ---------------
 
-### Using Local Sequences <a name="ULS"></a>
+## Using Local Sequences <a name="ULS"></a>
 
 SuperCRUNCH was designed to work with GenBank and local (unpublished) sequence records. This allows you to incorporate your own sequences with GenBank data, or to complete an analysis using just local sequences. To take advantage of all the available features, the format of sequence records should be similar to NCBI sequence records. That is, the general layout for a custom file would involve the following record format:
 ```
@@ -118,7 +118,7 @@ CACAATGAGAAAGCCTTGATAAACCGTGATCGGACTTTGCCACTCGTTGAAGAAATAGATCAGAGGTA...
 
 This labeling will make it clear that all sequences are derived from MVZ249370, and also ensure the accessions to be unique. The accessions can contain a mix of letters, numbers, underscores, and periods.
 
-#### Combinations of local sequences and GenBank sequences
+### Combinations of local sequences and GenBank sequences
 
 If custom sequences follow the general format described above, they can be combined with GenBank sequences and analyzed together.
  
@@ -157,7 +157,7 @@ Although there are clear differences between the labels belonging to the two dif
 
 ---------------
 
-### Resolving Duplicate Records <a name="RDR"></a>
+## Resolving Duplicate Records <a name="RDR"></a>
 
 Sometimes combining several fasta files can result in the presence of duplicate entries, in other words records with identical accession numbers. In some steps, SuperCRUNCH relies on BioPython to load sequence records (using a dictionary data structure), and because of this any duplicate accessions will cause the module to crash with an error. You will know this is the case if you try to run a module and it produces the following error:
 
@@ -167,18 +167,18 @@ In this instance, there are two records each containing the accession number AF4
 
 ---------------
 
-### Remove_Duplicate_Accessions.py <a name="RDA"></a>
+## Remove_Duplicate_Accessions.py <a name="RDA"></a>
 
 The purpose of this module is to search through a fasta file and remove any duplicate records, based on identical accession numbers. This prevents errors when SuperCRUNCH loads fasta files. The input fasta file is cleaned and the resulting fasta file is written to the output directory specified. 
 
 
-#### Basic Usage:
+### Basic Usage:
 
 ```
 python Remove_Duplicate_Accessions.py -i <fasta file> -o <output directory>
 ```
 
-#### Argument Explanations:
+### Argument Explanations:
 
 ##### `-i <full-path-to-file>` 
  
@@ -188,14 +188,14 @@ python Remove_Duplicate_Accessions.py -i <fasta file> -o <output directory>
 
 > **Required**: The full path to an existing directory to write  output fasta file.
 
-#### Example Use:
+### Example Use:
 
 ```
 python Remove_Duplicate_Accessions.py -i /bin/starting_material/Iguania_GenBank.fasta -o /bin/starting_material/cleaned/
 ```
 > Above command will remove duplicate sequence records in `Iguania_GenBank.fasta` and the output is written to the specified directory `/bin/starting_material/cleaned/`.
 
-#### Outputs
+### Outputs
 
 A filtered fasta file (free of any duplicate accessions) is written to the output directory specified using the `-o ` flag. The output file is named based on the input file. If the input file is called `Hyperoliid-seqs.fasta`, the output will be called `Hyperoliid-seqs-Cleaned.fasta`. 
 
