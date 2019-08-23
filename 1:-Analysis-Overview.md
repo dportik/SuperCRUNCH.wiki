@@ -120,6 +120,6 @@ This directory structure makes it clear which step is being run, and where all t
 
 -----------
 
-Last updated August, 2019
+Last updated: August, 2019
 
 For SuperCRUNCH v1.2
