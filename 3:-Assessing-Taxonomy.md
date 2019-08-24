@@ -433,7 +433,7 @@ Species labels can also be replaced by subspecies labels, and vice versa:
 
 ```
 Hyperolius parallelus marginatus	Hyperolius marginatus
-Hyperolius parallelus				Hyperolius parallelus parallelus
+Hyperolius parallelus			Hyperolius parallelus parallelus
 ```
 
 To accomplish the name replacing, an SQL database is first constructed from the sequence records (via sqlite3). Then, searches for the 'invalid' names (in the first column) are carried out. If records with the invalid name are found, these records are written to a new fasta file using the updated name (in the second column). In these updated records, a `*Relabeled*` flag is inserted into the description line. Let's look at an actual example below. 
