@@ -180,15 +180,15 @@ Two output fasta files are written to the specified output directory:
 
 In addition, the accession numbers of the records in each file are written to the following files:
 + `Matched_Records_Accession_Numbers.log`
-+ `Unmatched_Records_Accession_Numbers.log`)
++ `Unmatched_Records_Accession_Numbers.log`
 
-Two log files are written which contain lists matched and unmatched names: 
+Two log files are written which contain lists of the matched or unmatched names: 
 + `Matched_Taxon_Names.log`
 + `Unmatched_Taxon_Names.log`
 
-The `Unmatched_Taxon_Names.log` file can be used to create the base file needed to relabel taxa in the `Rename_Merge.py` script. 
+The `Unmatched_Taxon_Names.log` file can be used to create the replacement names file needed to relabel taxa in the `Rename_Merge.py` script. 
 
-The searches are conducted using SQL (via sqlite3), and a database is constructed from the sequence records. This file is called `Taxa-Assessment.sql.db`, and is also written to the output directory. If this module needs to be re-run using the same fasta file, this database can be used instead of building it again using the `--sql_db` flag.
+The searches are conducted using SQL (via sqlite3), and a database is constructed from the sequence records. This file is called `Taxa-Assessment.sql.db`, and is also written to the output directory. If this module needs to be re-run using the same fasta file, this database can be used instead of building it again. The path to this database can be specified using the `--sql_db` flag.
 
 ### Taxonomy searches with and without subspecies:
 
@@ -352,9 +352,11 @@ The `Taxa_Assessment.py` module determines which names in the sequence records m
 
 ## Rename_Merge.py <a name="RM"></a>
 
-The goal of this script is to search through records in a fasta file and replace invalid taxon names with new names that are compatible with the taxon list. The invalid taxon names file (`Unmatched_Taxon_Names.log`) from the `Taxa_Assessment.py` can be used to help create the replacement names file, as it contains all the taxon names that failed the taxon filter. A second column can be added, and as each name is inspected a replacement name can be added to the second column, or if the name cannot be rescued then the row can be deleted. The final replacement names file should be two-columns in tab-delimited format, and an example is shown below. Similar to other input text files, make sure to open the replacement names file in a text editor and ensure the format includes Unix line breaks (line breaks marked by `\n`, rather than `\r\n`) and UTF-8 encoding, otherwise extra characters may interfere with parsing the file correctly with **SuperCRUNCH**.
+This module can be used to relabel taxon names that did not match the user-supplied taxon list in the `Taxa_Assessment.py` step. These records will have been written to a file called `Unmatched_Taxa.fasta`, and the unmatched names will have been written to a file called `Unmatched_Taxon_Names.log`. Currently, two-part names (e.g., Genus species) and three-part names (e.g., Genus species subspecies) can be replaced using a substitute name of any length. That is, a species name can be replaced using a different species name or a subspecies name. The same is true for replacing subspecies labels. The replacement names file is a tab-delimited text file with two columns. The first column contains the unmatched name to replace, and the second column contains the replacement name. 
 
-If the optional `-m` flag is used, records that are successfully relabeled are merged with another fasta file. Ideally, this fasta file should be the one containing all the records with valid taxon names (*Matched_Taxa.fasta*). The resulting merged fasta file (*Merged.fasta*) should then be used for the `Parse_Loci.py` script.
+All successfully relabeled records are written to a fasta file called `Relabeled.fasta`. These records can also be joined with records from an additional fasta file using the `-m ` flag. This is ideal for joining updated records with those from `Matched_Taxa.fasta`, and will produce an output fasta file called `Merged.fasta`. 
+
+Finally, a summary of the number of records relabeled for each name provided is written as `Renaming_Summary.txt`. All output files are written to the output directory specified (`-o `). 
 
 ### Basic Usage:
 
@@ -396,19 +398,20 @@ python Rename_Merge.py -i bin/02-Taxon-assess/Unmatched_Taxa.fasta -r bin/03-Ren
 ```
 > Above command will attempt to rename sequence records in `Unmatched_Taxa.fasta` following the file `Rename_List.txt`, and the output is written to the specified directory.
 ```
-python Rename_Merge.py -i bin/02-Taxon-assess/Unmatched_Taxa.fasta -r bin/03-Rename/Rename_List.txt -o bin/03-Rename/Output/ -m bin/02-Taxon-assess/Matched_Taxa.fasta
+python Rename_Merge.py -i bin/02-Taxon-assess/Unmatched_Taxa.fasta -r bin/03-Rename/Rename_List.txt -o bin/03-Rename/Output/ -m bin/02-Taxon-assess/Matched_Taxa.fasta --quiet
 ```
-> Above command will attempt to rename sequence records in `Unmatched_Taxa.fasta` following the file `Rename_List.txt`, and merge these relabeled records with those in `Matched_Taxa.fasta`. The output is written to the specified directory.
+> Above command will attempt to rename sequence records in `Unmatched_Taxa.fasta` following the file `Rename_List.txt`, and merge these relabeled records with those in `Matched_Taxa.fasta`. The output is written to the specified directory. 
 
 ### Outputs:
 
 + `Renamed.fasta` - A fasta file with sequence records that have been successfully relabeled. 
 + `Renaming_Summary.txt` - A tab-delimited text file that summarizes the number of records that were relabeled for each name pair supplied.
 + `Rename-Merge.sql.db` - The SQL database constructed from the input fasta file to perform the search and relabeling steps. 
++ `Merged.fasta` - A fasta file of relabeled sequence records and the records of the fasta file specified by the `-m ` flag. This file is created only if the `-m ` flag is used.
 
-### Examples of how to relabel names
+### Examples relabeling 
 
-In the replacement names file, the first column should be the bad name, and the second column should be the replacement name. The columns must be separated by a tab character. Any species (two-part) or subspecies (three-part) name can be replaced with either a species (two-part) or subspecies (three-part) name. Here are several examples of the contents of valid replacement names files.
+In the replacement names file, the first column should be the name to replace, and the second column should be the replacement name. The columns must be separated by a tab character. There should not be any header (column labels) in this file. Any species (two-part) or subspecies (three-part) name can be replaced with either a species (two-part) or subspecies (three-part) name. Here are several examples of the contents of valid replacement names files.
 
 Species names can be replaced with species names:
 
@@ -426,14 +429,14 @@ Hyperolius parallelus parallelus	Hyperolius viridiflavus parallelus
 Hyperolius parallelus pyrrhodictyon	Hyperolius viridiflavus pyrrhodictyon
 ```
 
-But species labels can be replaced by subspecies labels, and vice versa:
+Species labels can also be replaced by subspecies labels, and vice versa:
 
 ```
 Hyperolius parallelus marginatus	Hyperolius marginatus
 Hyperolius parallelus				Hyperolius parallelus parallelus
 ```
 
-To accomplish the name replacing, an SQL database is constructed from the sequence records, and searches for the 'invalid' names (in the first column) are carried out. The sequence is then re-written to a new fasta file with the updated name (in the second column), and a `*Relabeled*` flag is included in the description line. Let's look at an actual example. 
+To accomplish the name replacing, an SQL database is first constructed from the sequence records (via sqlite3). Then, searches for the 'invalid' names (in the first column) are carried out. If records with the invalid name are found, these records are written to a new fasta file using the updated name (in the second column). In these updated records, a `*Relabeled*` flag is inserted into the description line. Let's look at an actual example below. 
 
 Here are the starting sequence records:
 ```
@@ -464,7 +467,9 @@ Orig_Name	Replace_Name	Records_Relabeled
 Ptyctolaemus phuwuanensis	Mantheyus phuwuanensis	2
 ```
 
-Although the replacement step should help rescue many records, there are some labels in the *Unmatched_Taxon_Names.log* that simply can't be corrected. These include things like:
+Although this example was very simple, in practice the `Rename_Merge.py` module can be used to relabel thousands of records with hundreds of replacement names. 
+
+Although the replacement step should help rescue many records, there are some labels in the `Unmatched_Taxon_Names.log` that simply can't be corrected. These include names like the following:
 
 ```
 A.alutaceus mitochondrial
@@ -481,9 +486,9 @@ Unverified bradypodion
 Unverified callisaurus
 ```
 
-These records have been labeled improperly, or the identity of the organism is uncertain (*sp., cf., aff.*). These should be discarded.
+These records have been labeled improperly, or the identity of the organism is uncertain (*sp., cf., aff.*). These deserve to be discarded, as we can't identify the actual organism they belong to.
 
-In other cases, taxon names may have been updated and now represent synonymies, or may have been accidentally misspelled. Using a organism-specific taxonomy browser can help clarify these situations. Synonymies, misspellings, and name changes represent examples of records that are worth rescuing through relabeling, and using `Rename_Merge.py` to do so will result in higher quality data. 
+In other cases, taxon names may have been updated and now represent synonymies, or may have been accidentally misspelled. Using a organism-specific taxonomy browser, or tools developed specifically for this purpose ([taxize](https://github.com/ropensci/taxize), [pytaxize](https://github.com/sckott/pytaxize), [Global Names Resolver](https://resolver.globalnames.org/), etc.), can often help clarify these situations. Synonymies, misspellings, and name changes represent examples of records that are worth rescuing through relabeling, and using `Rename_Merge.py` to do so will result in higher quality data. 
 
 
 -----------
