@@ -409,7 +409,7 @@ python Rename_Merge.py -i bin/02-Taxon-assess/Unmatched_Taxa.fasta -r bin/03-Ren
 + `Rename-Merge.sql.db` - The SQL database constructed from the input fasta file to perform the search and relabeling steps. 
 + `Merged.fasta` - A fasta file of relabeled sequence records and the records of the fasta file specified by the `-m ` flag. This file is created only if the `-m ` flag is used.
 
-### Examples relabeling 
+### Examples of relabeling 
 
 In the replacement names file, the first column should be the name to replace, and the second column should be the replacement name. The columns must be separated by a tab character. There should not be any header (column labels) in this file. Any species (two-part) or subspecies (three-part) name can be replaced with either a species (two-part) or subspecies (three-part) name. Here are several examples of the contents of valid replacement names files.
 
