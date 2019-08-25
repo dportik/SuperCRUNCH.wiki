@@ -13,11 +13,11 @@
 
 ### ***Python Packages***
 
-**SuperCRUNCH** is written in Python (for 2.7 and 3.7). It requires having the numpy, sqlite3 and [Biopython]((https://biopython.org/)) python packages installed. Numpy is a package for scientific computing, and it is generally included with the Python library in newer platforms. Numpy can also be installed as part of the SciPy package collection and instructions for doing so can be found [here](http://www.numpy.org/). The sqlite3 package is generally shipped with most versions of Python, and is used to conduct SQL tasks. Biopython is used to read and write sequence data files and perform various functions. It does not come standard with Python, and must be installed. Biopython can be installed using pip or installed from source, and instructions for doing so can be found [here](https://biopython.org/wiki/Download). **SuperCRUNCH** has been tested for BioPython v1.7.2 and 1.7.3.
+SuperCRUNCH is written in Python (for 2.7 and 3.7). It requires having the numpy, sqlite3 and [BioPython]((https://biopython.org/)) python packages installed. Numpy is a package for scientific computing, and it is generally included with the Python library in newer platforms. Numpy can also be installed as part of the SciPy package collection and instructions for doing so can be found [here](http://www.numpy.org/). The sqlite3 package is generally shipped with most versions of Python, and is used to conduct SQL tasks. BioPython is used to read and write sequence data files and perform various functions. It does not come standard with Python, and must be installed. BioPython can be installed using pip or installed from source, and instructions for doing so can be found [here](https://biopython.org/wiki/Download). SuperCRUNCH has been tested for BioPython v1.7.2 and 1.7.3.
 
 ### ***External Dependencies***
 
-**SuperCRUNCH** also relies on several additional programs, including [NCBI-BLAST+](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=Download) (specifically the *blastn* and *makeblastdb* programs), [CD-HIT-EST](http://weizhongli-lab.org/cd-hit/), [MAFFT](https://mafft.cbrc.jp/alignment/software/), [Muscle](https://www.drive5.com/muscle/), [Clustal-O](http://www.clustal.org/omega/), [MACSE](https://bioweb.supagro.inra.fr/macse/) (v2), and [trimAl](http://trimal.cgenomics.org/). Download and installation instructions can be found using the above links for each program. With the exception of MACSE, which is a jar file (java executable), all other programs need to be in PATH to work properly for **SuperCRUNCH**. This can be accomplished by putting all the executables in a directory and setting it in PATH (quick guide [here](http://osxdaily.com/2014/08/14/add-new-path-to-path-command-line/)). 
+SuperCRUNCH also relies on several additional programs, including [NCBI-BLAST+](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=Download) (specifically the *blastn* and *makeblastdb* programs), [CD-HIT-EST](http://weizhongli-lab.org/cd-hit/), [MAFFT](https://mafft.cbrc.jp/alignment/software/), [Muscle](https://www.drive5.com/muscle/), [Clustal-O](http://www.clustal.org/omega/), [MACSE](https://bioweb.supagro.inra.fr/macse/) (v2), and [trimAl](http://trimal.cgenomics.org/). Download and installation instructions can be found using the above links for each program. With the exception of MACSE, which is a jar file (java executable), all other programs need to be in PATH to work properly for SuperCRUNCH. This can be accomplished by putting all the executables in a directory and setting it in PATH (quick guide [here](http://osxdaily.com/2014/08/14/add-new-path-to-path-command-line/)). 
 
 **NOTE:** I encountered problems when I installed the openmp version of cd-hit-est from source, which is used for automated clustering in *Cluster_Blast_Extract.py*. The clusters created were inconsistent and I could not replicate results across identical runs. This issue was resolved using the regular version of cd-hit-est, which was compiled using 'make openmp=no'. If you install from source I *strongly* recommend doing the same.
 
@@ -43,7 +43,7 @@ user$ trimal -h
 
 After each of the above commands, the program should run and display the help menu.
 
-You can test that Biopython is installed correctly by first opening python on the command line, and then importing Biopython (the actual Python package is called Bio):
+You can test that BioPython is installed correctly by first opening python on the command line, and then importing BioPython (the actual Python package is called Bio):
 ```
 user$ python
 Python 2.7.15 (default, Nov 27 2018, 21:24:58) 
@@ -54,7 +54,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> quit()
 ```
 
-If Biopython is installed correctly, nothing obvious will happen on the screen. If it is not installed correctly, you will see an error:
+If BioPython is installed correctly, nothing obvious will happen on the screen. If it is not installed correctly, you will see an error:
 
 ```
 >>> import Bio
@@ -73,6 +73,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> import numpy
 >>> import sqlite3
 >>> 
+>>> quit()
 ```
 
 If these checks are passed then everything should run properly. 
@@ -82,35 +83,35 @@ If these checks are passed then everything should run properly.
 For quick reference, here is a list of the currently available **SuperCRUNCH** modules and their dependencies:
 
 + **Adjust_Direction.py**: 
-    + *Biopython*
+    + *BioPython*
     + *mafft*
 
 + **Align.py**: 
-    + *Biopython* 
+    + *BioPython* 
     + *mafft* 
     + *muscle* 
     + *clustalo* 
     + *macse*
 
 + **Cluster_Blast_Extract.py**: 
-    + *Biopython* 
+    + *BioPython* 
     + *cd-hit-est* 
     + *blastn* 
     + *makeblastdb*
 
 + **Coding_Translation_Tests.py**: 
-    + *Biopython*
+    + *BioPython*
 
 + **Concatenation.py**: 
     + **None!**
 
 + **Contamination_Filter.py**: 
-    + *Biopython* 
+    + *BioPython* 
     + *blastn* 
     + *makeblastdb*
 
 + **Fasta_Convert.py**: 
-    + *Biopython*
+    + *BioPython*
 
 + **Fasta_Filter_by_Min_Seqs.py**
     + **None!**
@@ -122,7 +123,7 @@ For quick reference, here is a list of the currently available **SuperCRUNCH** m
     + **None!**
 
 + **Filter_Seqs_and_Species.py**: 
-    + *Biopython*
+    + *BioPython*
 
 + **Infer_Supermatrix_Combinations.py**: 
     + **None!**
@@ -131,27 +132,27 @@ For quick reference, here is a list of the currently available **SuperCRUNCH** m
     + **None!**
 
 + **Parse_Loci.py**: 
-    + *Biopython* 
+    + *BioPython* 
 
 + **Reference_Blast_Extract.py**: 
-    + *Biopython* 
+    + *BioPython* 
     + *blastn* 
     + *makeblastdb*
 
 + **Remove_Duplicate_Accessions.py**: 
-    + *Biopython*
+    + *BioPython*
 
 + **Rename_Merge.py**: 
-    + *Biopython* 
+    + *BioPython* 
 
 + **Seq_Length_Heterogeneity.py**: 
     + **None!**
 
 + **Taxa_Assessment.py**: 
-    + *Biopython* 
+    + *BioPython* 
 
 + **Trim_Alignments_Custom.py**: 
-    + *Biopython* 
+    + *BioPython* 
     + *trimal*
 
 + **Trim_Alignments_Trimal.py**: 
