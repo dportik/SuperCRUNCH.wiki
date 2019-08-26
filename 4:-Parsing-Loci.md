@@ -15,6 +15,7 @@ Currently in revision for v1.2, check back soon!
 
 ## **Overview** <a name="O"></a>
 
+SuperCRUNCH can be used to find sequences based on a list of taxon names and a list of locus search terms, and build individual fasta files for each locus included. These fasta files are the targets for all downstream steps, including similarity searches, sequence selection, and alignment. The taxon list is covered in great detail in the [Assessing Taxonomy](https://github.com/dportik/SuperCRUNCH/wiki/3:-Assessing-Taxonomy) section, whereas the locus search terms are covered on this page. Recommendations for best practices to find loci are provided here, and complete instructions for parsing loci using the `Parse_Loci.py` module can also be found here.
 
 ---------------
 
@@ -203,7 +204,7 @@ uce-5808	uce-5808	xxxxxxxxxxxx
 uce-5810	uce-5810	xxxxxxxxxxxx
 ```
 
-Notice that the third column simply contains a junk term. Unfortunately, UCE loci have been numbered in a suboptimal way. For example, the label `uce-1` is used instead of `uce-0001`. This causes problems when searching for locus descriptions, because the term `uce-1` is a substring that will be found inside many other uce terms (`uce-10`, `uce-104`, `uce-1638`, etc). Because of this, the locus description search will not work properly, and we have to rely exclusively on the abbreviation to find the correct sequences.
+Notice that the third column always contains a junk term. Unfortunately, UCE loci have been numbered in a suboptimal way. For example, the label `uce-1` is used instead of `uce-0001`. This causes problems when searching for locus descriptions, because the term `uce-1` is a substring that will be found inside many other uce terms (`uce-10`, `uce-104`, `uce-1638`, etc). Because of this, the locus description search will not work properly, and we have to rely exclusively on the abbreviation to find the correct sequences.
 
 
 Here are some properly labeled GenBank records for UCE sequences:
