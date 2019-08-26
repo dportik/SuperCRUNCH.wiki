@@ -1,5 +1,3 @@
-Currently in revision for v1.2, check back soon!
-
 # Parsing Loci
 
 + [Overview](#O)
@@ -183,7 +181,7 @@ ND2
 And we can include the following locus description terms:
 
 ```
-ND2	dehydrogenase subunit 1
+dehydrogenase subunit 2
 mitochondrion complete genome
 mitochondrial DNA complete genome
 mitochondrion partial genome
@@ -234,23 +232,134 @@ The locus abbreviation search terms successfully retrieved the corresponding loc
 
 ## Building Fasta Files for Loci Available <a name="BFF"></a>
 
+To implement the locus search terms to find sequences and build fasta files, the `Parse_Loci.py` module can be used. The details of this module are provided below.
+
 ---------------
 
 ## Parse_Loci.py <a name="PL"></a>
 
 
+This module can be used to find sequences in a fasta file based on a list of taxon names and a locus search terms file, and to write those sequences to locus-specific fasta files. For a sequence to be written to a locus-specific fasta file, it must match either the gene abbreviation or description for that locus AND have a taxon label that is present in the taxon names list. The taxon names list can contain a mix of species (two-part) and subspecies (three-part) names. The `--no_subspecies` flag can be used to only include species names in searches. In this case, only species names will be considered for records, regardless of whether or not they have a valid subspecies name. Details on the taxon list, taxon searches, and subspecies options are provided in the [Assessing Taxonomy](https://github.com/dportik/SuperCRUNCH/wiki/3:-Assessing-Taxonomy) section.
 
-Vouchers:
+All searches occur using SQL (via sqlite3), and an SQL database is constructed from the input file (`-i`) in the output directory specified (`-o`). If the database for the input file has already been made, the full path to it can be specified using the `--sql_db` flag, which will save time for multiple runs on very large fasta files. All output fasta files and a summary file are written to their relevant directories within the output directory specified (`-o`). The records written to the locus-specific fasta files will contain modified labels, with details described below.
+
+If particular sequences should be excluded from the searches, a path to a text file with a list of relevant accession numbers (one per line) for these sequences can be specified using the `--exclude` flag. 
+
+ 
+### Basic Usage:
 
 ```
->JX969518.1 Phymaturus dorsimaculatus Voucher_LJAMM-CNP_983 DESCRIPTION isolate ljamm-cnp 983 oocyte maturation factor c-mos gene partial cds 
-
->AF154147.1 Sceloporus jarrovii Voucher_29A DESCRIPTION oberon strain 29a 12s ribosomal rna gene partial sequence mitochondrial gene for mitochondrial product 
-
->AM055650.1 Rieppeleon brachyurus Voucher_MHNG_2624.082 DESCRIPTION mitochondrial partial 12s rrna gene specimen voucher mhng 2624.082 
-
->HF570740.1 Calumma brevicorne Voucher_ZSM549/2001 DESCRIPTION *relabeled* partial rag1 gene for recombination activating protein 1 specimen voucher zsm549/2001 
+python Parse_Loci.py -i <fasta file> -o <output directory> -l <locus term file> -t <taxon file> 
 ```
+
+### Argument Explanations:
+
+##### `-i <path-to-file>`
+
+> **Required**: The full path to a fasta file of sequence data.
+
+##### `-o <path-to-directory>`
+
+> **Required**: The full path to an existing directory to write output files.
+
+##### `-l <path-to-file>`
+
+> **Required**: The full path to a text file containing loci information to search for within the fasta file.
+
+##### `-t <path-to-file>`
+
+> **Required**: The full path to a text file containing all taxon names to cross-reference in the fasta file.
+
+##### `--no_subspecies`
+
+> **Optional**: Ignore subspecies labels in searches and only write species names in the updated description lines for sequences.
+
+##### `--exclude <path-to-file>`
+
+> **Optional**: The full path to a text file containing a list of accession numbers to ignore during searches.
+
+##### `--sql_db <path-to-sql-database>`
+
+> **Optional**: The full path to the sql database to use for searches. Assumes the database was created with this module for the input fasta file being used.
+
+### Example Usage:
+
+```
+python Parse_Loci.py -i bin/Loci/Merged.fasta -l bin/Loci/locus_search_terms.txt -t bin/Loci/Taxa_List.txt -o bin/Loci/Output/
+```
+> Above command will use the locus search terms file `locus_search_terms.txt` and the taxon names file `Taxa_List.txt` to parse records in `Merged.fasta`, writing outputs to the specified directory.
+```
+python Parse_Loci.py -i bin/Loci/Merged.fasta -l bin/Loci/locus_search_terms.txt -t bin/Loci/Taxa_List.txt -o bin/Loci/Output/ --no_subspecies
+```
+> Above command will use the locus search terms file `locus_search_terms.txt` and the taxon names file `Taxa_List.txt` to parse records in `Merged.fasta`, ignoring the subspecies component of taxon names. Outputs are written to the specified directory.
+
+### Outputs:
+
+Several outputs are created in the output directory specified. 
+
++ Directory `/Parsed-Fasta-Files` - This folder contains fasta files for all loci included in the locus search terms file, for which at least one sequence was found. 
++ `[NAME].sql.db` - The SQL database produced from the input fasta file `NAME.fasta`.
++ Directory `/Summary-File` - This folder contains a single file called `Loci_Record_Counts.txt`. This is a log file summarizing the number of records written per locus. An example of the contents of this file is shown below:
+
+```
+Locus_Name	Records_Written
+BDNF	1246
+CMOS	1263
+CXCR4	164
+EXPH5	650
+KIAA1549	0
+```
+In the example above, the files `BDNF.fasta`, `CMOS.fasta`, `CXCR4.fasta`, and `EXPH5.fasta` will be written to the output directory, but not `KIAA1549.fasta` because no sequences were found. 
+
+### Assessing the performance of locus parsing
+
+There are two main items that can greatly affect the outcome of this step:
+
++ the taxon list
++ the locus search terms file
+
+For any sequence to be written to a fasta file, it must match a taxon name present in the taxon list. It is important to understand if the user-supplied taxonomy is compatible with the sequence records. For details on this, please see the [Assessing Taxonomy](https://github.com/dportik/SuperCRUNCH/wiki/3:-Assessing-Taxonomy) section. For information about obtaining and using locus search terms, please see the above sections on this page. Poor matches to the taxonomy or the locus search terms can result in suboptimal results, with many potentially useful sequences not being found during searches. 
+
+
+### Modifications to record labels
+
+When a sequence matching a taxon name and locus search term is found, it will be written to the locus-specific fasta file. However, the original record label will be modified. The accession number and appropriate taxon label (depending on the `--no_subspecies` flag) will be included, but the remaining description line is denoted by a `DESCRIPTION` phrase and may be prefaced with a newly created `Voucher_` flag. The voucher tag is created automatically and can be used in downstream steps to create 'vouchered' datasets. The voucher tag can only be created if the sequence record contains a `voucher`, `isolate`, or `strain` field. The following example shows how the records are modified, both in terms of the description and the voucher tags.
+
+Initial records:
+```
+>DQ237481.1 Liolaemus kingii voucher LJAMM3040 oocyte maturation factor Mos (C-mos) gene, partial cds 
+TGCAGTAAGAATAGTTTGGCATCACGGCAGAGTTTCTGGGCAGAATTAAATGTGGCACATCTTGACCATAACAATGTGGTACGTGTT...
+
+>DQ340659.1 Lophognathus gilberti isolate ABTC12010 oocyte maturation factor Mos (c-mos) gene, partial cds
+CTCCGTCTGGAATTTTCTCCATCTGTTAATGCACGACCCTGCAGTAGCCCCCTGGTATTTCCAACCAAAGGGGAAAAGTTATTTTCT...
+
+>HF570650.1 Calumma guillaumeti partial cmos gene for oocyte maturation factor, specimen voucher ZSM:440/2005 
+CCTGCAGCAGTCCCCTGGTGTTTCCAGTCAAAGGTGGGAAGTTATTTTGTGAGGAAGGTCCTTCTCCTAGGGCTTGCCGGCTACCCC...
+
+>HM352537.1 Sauromalus ater oocyte maturation factor Mos (C-mos) gene, partial cds  
+TGCAGTAAGAACAGTCTGGCATCACGGCAGAGTTTCTGGGCAGAATTAAACGTGGCACATCTTGAACATAAAAATGTGGTACGTGTA...
+```
+
+Records written to the locus-specific fasta file:
+```
+>DQ237481.1 Liolaemus kingii Voucher_LJAMM3040 DESCRIPTION voucher ljamm3040 oocyte maturation factor mos c-mos gene partial cds 
+TGCAGTAAGAATAGTTTGGCATCACGGCAGAGTTTCTGGGCAGAATTAAATGTGGCACATCTTGACCATAACAATGTGGTACGTGTT...
+
+>DQ340659.1 Lophognathus gilberti Voucher_ABTC12010 DESCRIPTION isolate abtc12010 oocyte maturation factor mos c-mos gene partial cds 
+CTCCGTCTGGAATTTTCTCCATCTGTTAATGCACGACCCTGCAGTAGCCCCCTGGTATTTCCAACCAAAGGGGAAAAGTTATTTTCT...
+
+>HF570650.1 Calumma guillaumeti Voucher_ZSM440/2005 DESCRIPTION partial cmos gene for oocyte maturation factor specimen voucher zsm440/2005 
+CCTGCAGCAGTCCCCTGGTGTTTCCAGTCAAAGGTGGGAAGTTATTTTGTGAGGAAGGTCCTTCTCCTAGGGCTTGCCGGCTACCCC...
+
+>HM352537.1 Sauromalus ater DESCRIPTION oocyte maturation factor mos c-mos gene partial cds  
+TGCAGTAAGAACAGTCTGGCATCACGGCAGAGTTTCTGGGCAGAATTAAACGTGGCACATCTTGAACATAAAAATGTGGTACGTGTA...
+```
+
+Notice that the fourth record did not receive a `Voucher_` flag because it lacked `voucher`, `isolate`, and `strain` fields in the original description. 
+
+It is not necessary to understand the exact details of how the record labels are modified, but it is important to understand they will no longer be identical to the original labels. These modifications allow SuperCRUNCH to quickly find information in downstream steps.
+
+
 
 -----------
 
