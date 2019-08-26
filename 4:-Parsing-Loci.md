@@ -28,7 +28,7 @@ The format of the locus text file involves three tab-delimited columns.
 
 + Column Two: The second column contains the known abbreviation(s) for the gene or marker. Abbreviations should not include any spaces, but can contain numbers and other characters (like dashes). The second column can contain multiple abbreviations, which should be separated by a semi-colon, with no extra spaces between abbreviations. 
 
-+ Column Three: The third column contains a longer label of the gene or marker, such as its full name or description. This third column can also contain multiple search entries, which also should be separated by a semi-colon with no extra spaces between label entries. Because of the way searching works, the description should not contain any of the following characters: `,`, `;`, `:`, `(`, or `)`. 
++ Column Three: The third column contains a longer label of the gene or marker, such as its full name or description. This third column can also contain multiple search entries, which also should be separated by a semi-colon with no extra spaces between label entries. Because of the way searching works, the locus description terms should not contain any of the following characters: `,`, `;`, `:`, `(`, or `)`. 
 
 The abbreviations and labels are not case-specific, as they are converted to uppercase during actual searches, along with the description lines of the sequences. 
 
@@ -98,22 +98,34 @@ For those familiar with SQL, the actual search query is like so:
 
 In this instance, the term refers to one of the three search terms we found for locus CMOS. The `%` characters allow any characters to be present outside of the term itself. 
 
-For abbreviations, this will allow matches to `ANYTHING term ANYTHING`, but not `ANYTHINGtermANYTHING`. This is because the abbreviation search terms contain an extra space on either side, and that must also be present in the description for a match to be found. This prevents spurious matches, for example if a word on the description line happens to contain a substring of `cmos` by chance. Because the parentheses are removed from description lines, this allow matches to a gene abbreviation whether or not it is included in parenthese in the original description line. For example, both of these hypothetical records would result in a match for the abbreviation `C-MOS` (but not `CMOS`!):
+For abbreviations, this will allow matches to:
+
+`ANYTHING term ANYTHING` 
+ 
+but not:
+
+`ANYTHINGtermANYTHING`
+
+This is because the abbreviation search terms contain an extra space on either side, and that must also be present in the description for a match to be found. This prevents spurious matches, for example if a word on the description line happens to contain a substring of `cmos` by chance. Because the parentheses are removed from description lines, this allow matches to a gene abbreviation whether or not it was included in parentheses in the original description line. For example, both of these hypothetical records would result in a match for the abbreviation `C-MOS` (but not `CMOS`!):
 
 ```
 >JX969518.1 Phymaturus dorsimaculatus isolate LJAMM-CNP 983 oocyte maturation factor (c-mos) gene, partial cds
 JX969518.1 Phymaturus dorsimaculatus isolate LJAMM-CNP 983 c-mos oocyte maturation factor gene
 ```
 
-In contrast, for the gene descriptions matches are found for `ANYTHINGgene descriptionANYTHING`, which allows more flexibility. In the following (somewhat unrealistic) scenario, both descriptions would result in a match for the term `oocyte maturation factor`:
+In contrast, for the gene descriptions matches are found for: 
+
+`ANYTHINGgene descriptionANYTHING`
+
+This allows more flexibility. In the following (somewhat unrealistic) scenario, both descriptions would result in a match for the term `oocyte maturation factor`:
 
 ```
-Liolaemus cuyanus voucher BYU47312 oocyte maturation factor Mos (C-mos) gene, partial cds
+voucher BYU47312 oocyte maturation factor Mos (C-mos) gene
 
-Liolaemus cuyanus voucher BYU47312oocyte maturation factorMos (C-mos) gene, partial cds
+voucher BYU47312oocyte maturation factorMos (C-mos) gene
 ```
 
-That is, it doesn't matter what immediately surrounds the search term, as long as it is contained within the description line. Spaces are not needed around the gene description search term. Given the variation in gene descriptions, this allows more flexibility for the search terms used. To illustrate this point, let's look at one more example for the gene AKAP9. Here are a few of the records:
+That is, it doesn't matter what immediately surrounds the search term. Spaces or other characters are both fine, as long as the term is contained somewhere within the larger description line. Given the variation in gene descriptions, this allows more flexibility for the search terms used. To illustrate this point, let's look at one more example for the gene AKAP9. Here are a few of the records:
 
 ```
 >KJ363550.1 Phrynocephalus interscapularis sogdianus A-kinase anchor protein 9 (AKAP9) gene, partial cds
@@ -121,7 +133,15 @@ That is, it doesn't matter what immediately surrounds the search term, as long a
 >KU765336.1 Sceloporus adleri voucher UWBM6608 A kinase anchor protein 9 (akap9) gene, partial cds
 ```
 
-Notice that some records contain `A-kinase anchor protein 9` and others contain `A kinase anchor protein 9`. In this example, the search term `kinase anchor protein 9` would be matched in both cases. 
+Notice that some records contain:
+
+ `A-kinase anchor protein 9` 
+ 
+And others contain:
+
+ `A kinase anchor protein 9` 
+ 
+In the above example, the search term `kinase anchor protein 9` would be matched in both cases, so including additional terms like `A-kinase anchor protein 9` and `A kinase anchor protein 9` is unnecessary. 
 
 
 ### How do I know how well my search terms are performing? <a name="HSTP"></a>
@@ -167,7 +187,7 @@ mitochondrial DNA complete genome
 mitochondrion partial genome
 ```
 
-This will include ND2-specific records as well as larger mtDNA fragments that may contain partial or full ND2 sequence. We can extract these sequences in downstream steps (see [Similarity Searches and Filtering](https://github.com/dportik/SuperCRUNCH/wiki/5:-Similarity-Searches-and-Filtering)).
+This will include ND2-specific records as well as larger mtDNA fragments that may contain partial or full ND2 sequence. We can easily extract the ND2 region from all these record types in a downstream step (see [Similarity Searches and Filtering](https://github.com/dportik/SuperCRUNCH/wiki/5:-Similarity-Searches-and-Filtering)).
 
 ---------------
 
@@ -178,7 +198,7 @@ This will include ND2-specific records as well as larger mtDNA fragments that ma
 ## Parse_Loci.py <a name="PL"></a>
 
 
-******
+
 Vouchers:
 
 ```
