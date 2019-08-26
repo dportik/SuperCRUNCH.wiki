@@ -86,8 +86,11 @@ CMOS	CMOS;C-MOS	oocyte maturation factor
 ```
 
 This would result in a search for the following three terms:
+
 `' CMOS '`
+
 `' C-MOS '`
+
 `'OOCYTE MATURATION FACTOR'`
 
 Note that the search terms are also converted to uppercase, and that the abbreviations receive an extra space character on both sides. 
