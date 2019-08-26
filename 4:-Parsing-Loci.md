@@ -7,6 +7,7 @@ Currently in revision for v1.2, check back soon!
     + [How do loci searches work?](#HDLSW)
     + [How do I know how well my search terms are performing?](#HSTP)
     + [What's the best strategy for recovering mitochondrial genes?](#RMG)
+    + [How do I search for UCE loci?](#SFUL)
 + [Building Fasta Files for Loci Available](#BFF)
     + [Parse_Loci.py](#PL)
 
@@ -188,6 +189,45 @@ mitochondrion partial genome
 ```
 
 This will include ND2-specific records as well as larger mtDNA fragments that may contain partial or full ND2 sequence. We can easily extract the ND2 region from all these record types in a downstream step (see [Similarity Searches and Filtering](https://github.com/dportik/SuperCRUNCH/wiki/5:-Similarity-Searches-and-Filtering)).
+
+### How do I search for UCE loci? <a name="SFUL"></a> 
+
+The strategy for obtaining sets of UCE sequences is a little different from the smaller locus sets. To generate a locus search terms file, I retrieved the uce names from the ***uce-5k-probes.fasta*** file located [here](https://github.com/faircloth-lab/uce-probe-sets/tree/master/uce-5k-probe-set). Unfortunately, there does not appear to be a standard naming convention for the UCE loci on GenBank. If the sequences have been properly curated, then the description lines *should* contain the uce name somewhere (uce-10, uce-453, uce-5810, etc). If so, they will be compatible with the the 5k UCE locus search terms file (`Locus-Search-Terms_UCE_5k_set.txt`) I've made available in the data folder [here](https://github.com/dportik/SuperCRUNCH/tree/master/data/locus-search-terms).
+
+Here are partial contents from the UCE locus search term file:
+
+```
+uce-5805	uce-5805	xxxxxxxxxxxx
+uce-5806	uce-5806	xxxxxxxxxxxx
+uce-5808	uce-5808	xxxxxxxxxxxx
+uce-5810	uce-5810	xxxxxxxxxxxx
+```
+
+Notice that the third column simply contains a junk term. Unfortunately, UCE loci have been numbered in a suboptimal way. For example, the label `uce-1` is used instead of `uce-0001`. This causes problems when searching for locus descriptions, because the term `uce-1` is a substring that will be found inside many other uce terms (`uce-10`, `uce-104`, `uce-1638`, etc). Because of this, the locus description search will not work properly, and we have to rely exclusively on the abbreviation to find the correct sequences.
+
+
+Here are some properly labeled GenBank records for UCE sequences:
+
+```
+>KY160876.1 Kaloula kalingensis voucher RMB1887 ultra conserved element locus uce-5806 genomic sequence
+ATATTTGTGTTTATTTTCTACTTGTATTAATTGACAACATTTGCCTGTTGGCTCAAGGGAATCAGTGTTC
+CCATTTTATGCACTCTATTTTAAAATGCAGACAGTGGTAGAACAGATGTGTTTTTTTTAACCCCATA...
+
+>KY160875.1 Kaloula pulchra voucher KU328278 ultra conserved element locus uce-5806 genomic sequence
+ATATTTGTGTTTATTTTCTACTTGTATTAATTGACAACATTTGCCTGTTGGCTTAAGGGAATCATTGTTG
+CCATTTTATGCACTCTATTTTAAAATGCATACAGTGGTAGAACAGATGTGTTTTTTTAACCCCATAG...
+
+>KY160874.1 Kaloula picta voucher KU321376 ultra conserved element locus uce-5806 genomic sequence
+ATATTTGTGTTTATTTTCTACTTGTATTAATTGACAACATTTGCCTGTTGGCTCAAGGGAATCAGTGTTG
+CCATTTTATGCACTCTATTTTAAAATGCAGACAGTGGTAGAACAGATGTGTTTTTTTTAACCCCATA...
+
+>KY160873.1 Kaloula conjuncta negrosensis voucher KU328639 ultra conserved element locus uce-5806 genomic sequence
+ATATTTGTGTTTATTTTCTACTTGTATTAATTGACAACATTTGCCTGTTGGCTCAAGGGAATCAGTGTTG
+CCATTTTATGCACTCTATTTTAAAATGCAGACAGTGGTAGAACAGATGTGTTTTTTTTAACCCCATA...
+```
+
+The locus abbreviation search terms successfully retrieved the corresponding loci in this sequence set. If the sequence records you are working with contain a UCE label that follows `uce-number`, then the 5K UCE search terms file should also work for your dataset.
+
 
 ---------------
 
