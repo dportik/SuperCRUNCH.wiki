@@ -36,7 +36,7 @@ The automatic selection of reference sequences in `Cluster_Blast_Extract.py` is 
 ### Basic Usage:
 
 ```
-python Cluster_Blast_Extract.py -i <fasta file directory> -b <blast algorithm> -m <blast coordinate strategy>
+python Cluster_Blast_Extract.py -i <fasta file directory> -o <output directory>-b <blast algorithm> -m <blast coordinate strategy>
 ```
 
 ### Argument Explanations:
