@@ -47,7 +47,7 @@ python Cluster_Blast_Extract.py -i <fasta file directory> -o <output directory>-
 
 ##### `-o <path-to-directory>`
 
-> **Required**: The full path to a directory containing the parsed locus-specific fasta files. Fasta files in the directory must have the extension '.fa' or '.fasta' to be read.
+> **Required**: The full path to an existing directory to write output files.
 
 ##### `-b <choice>`
 
