@@ -32,13 +32,72 @@ The automatic selection of reference sequences in `Cluster_Blast_Extract.py` is 
 
 ## Cluster_Blast_Extract.py <a name="CBE"></a>
 
+
+### Basic Usage:
+
+```
+python Cluster_Blast_Extract.py -i <fasta file directory> -b <blast algorithm> -m <blast coordinate strategy>
+```
+
+### Argument Explanations:
+
+##### `-i <path-to-directory>`
+
+> **Required**: The full path to a directory containing the parsed locus-specific fasta files. Fasta files in the directory must have the extension '.fa' or '.fasta' to be read.
+
+##### `-o <path-to-directory>`
+
+> **Required**: The full path to a directory containing the parsed locus-specific fasta files. Fasta files in the directory must have the extension '.fa' or '.fasta' to be read.
+
+##### `-b <choice>`
+
+> **Required**: The BLAST algorithm to use. Choices = *blastn, blastn-short, dc-megablast, megablast*. Recommended for most datasets: dc-megablast.
+
+##### `-m <choice>`
+
+> **Optional**: The strategy for dealing with multiple non-overlapping blast coordinates. Choices = *span, nospan, all*. Default = span.
+
+##### `--max_hits <integer>`
+
+> **Optional**: The maximum number of blast matches allowed per input sequence. May want to set < 300 for large sequence sets. If omitted, no limit is set.
+
+##### `--bp_bridge <integer>`
+
+> **Optional**: The base pair distance used to merge non-overlapping blast coordinates for `-m span` choice. Default = 100.
+
+##### `--threads <integer>`
+
+> **Optional**: Specifies number of threads to use for BLASTn. Default = 1. Recommended: 4.
+
+### Example Usage:
+
+```
+python Cluster_Blast_Extract.py -i bin/cluster-blast/input/ -o bin/cluster-blast/output/ -b dc-megablast -m span --max_hits 300
+```
+> Above command will perform automated clustering, BLASTing using *dc-megablast* (with hit limit imposed), and the *span* strategy for BLAST coordinates for each unaligned fasta file present in the `cluster-blast/` input directory.
+
+### Outputs:
+
+Several outputs are created in the output directory specified. 
+
++ Directory `/Clustering-Output-Files` - For each locus, this directory contains the output files from cd-hit-est (ex., `LOCUS_Out.clstr`), which delimit the sequence clusters. There will also be a corresponding fasta file composed of the largest sequence cluster, labeled as `LOCUS_clusterDB.fasta`.
+
++ Directory `/Blast-Output-Files` - For each locus, this directory contains the BLASTn results in output format 6. The files are labeled as `LOCUS_blast_results.txt`. 
+
++ Directory `/Blast-Trimming-Log-Files` - For each locus, this directory contains a summary file of the sequence length used for each record, including the starting length, trimmed length, and coordinates used. These files are labeled `Log_File_LOCUS.txt`. If any sequences failed to produce significant hits, those were discarded. For each locus, if there were any discarded sequences, they are written to a fasta file called `Log_BadSeqs_LOCUS.fasta`. These files can be inspected to ensure the discarded sequences are indeed non-target.
+
++ Directory `/Filtered-Fasta-Files` - For each locus, this directory contains a fasta file with the trimmed sequences that passed similarity filtering. These files should be used for the next step - sequence selection.
+
++ File `Filtered_Fasta_File_List.txt` - This file is a list of the fasta file names present in the `/Filtered-Fasta-Files` output directory. That is, these are the loci for which some number of sequences passed the filtering step.
+
+
 ---------------
 
 ## Filtering *'Complex'* Sequence Records <a name="FCSR"></a>
 
 the *'complex'* records generally contain multiple gene regions (e.g., long mtDNA fragments or whole mitogenomes) and high sequence length heterogeneity. These records will contain the target region, but also plenty of non-target sequence. Similarity searches are performed using BLASTn, which requires a set of reference sequences. Because of the nature of *'complex'* records, selecting references automatically from the set of starting sequences is unreliable. Instead, the best approach is to provide high quality reference sequences for the target region for the gene of interest. All starting sequences are then BLASTed to the reference sequences (excluding self-hits, if present) to identify homologous regions. If necessary, sequences are trimmed to remove any non-target sequence from the record. Likewise, any records that fail to produce significant BLAST scores are simply discarded. This is all performed using the `Reference_Blast_Extract.py` module. 
 
-The `Reference_Blast_Extract.py` module requires more input than the `Cluster_Blast_Extract.py` module, as reference sequences must be supplied by the user. However, this offers extremely fine-control over the filtering stage and outcome. For example, by supplying a reference sequence set for a particular mtDNA gene, that target region can be extracted from a set of records including partial sequences for that gene, long mtDNA fragments, and entire mitogenomes. There are also several reference sequence sets available in the Data folder [here](https://github.com/dportik/SuperCRUNCH/tree/master/data/reference-sequence-sets). Many of these were created by extracting the annotated regions of the mitogenomes using Geneious, and a similar approach can be taken for your organism of interest.
+The `Reference_Blast_Extract.py` module requires more input than the `Cluster_Blast_Extract.py` module, as reference sequences must be supplied by the user. However, this offers extremely fine-control over the filtering stage and outcome. For example, by supplying a reference sequence set for a particular mtDNA gene, that *exact* target region can be extracted from a set of records which include partial sequences for that gene, long mtDNA fragments, and entire mitogenomes. There are also several reference sequence sets available in the Data folder [here](https://github.com/dportik/SuperCRUNCH/tree/master/data/reference-sequence-sets). Many of these were created by extracting the annotated regions of the mitogenomes using Geneious, and a similar approach can be taken for your organism of interest.
 
 
 ---------------
