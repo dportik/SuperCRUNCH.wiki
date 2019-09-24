@@ -1,4 +1,4 @@
-Currently in revision for v1.2, check back soon!
+**Currently in revision for v1.2, check back soon!**
 
 # Similarity Searches and Filtering
 
@@ -95,7 +95,7 @@ Several outputs are created in the output directory specified.
 
 ## Filtering *'Complex'* Sequence Records <a name="FCSR"></a>
 
-the *'complex'* records generally contain multiple gene regions (e.g., long mtDNA fragments or whole mitogenomes) and high sequence length heterogeneity. These records will contain the target region, but also plenty of non-target sequence. Similarity searches are performed using BLASTn, which requires a set of reference sequences. Because of the nature of *'complex'* records, selecting references automatically from the set of starting sequences is unreliable. Instead, the best approach is to provide high quality reference sequences for the target region for the gene of interest. All starting sequences are then BLASTed to the reference sequences (excluding self-hits, if present) to identify homologous regions. If necessary, sequences are trimmed to remove any non-target sequence from the record. Likewise, any records that fail to produce significant BLAST scores are simply discarded. This is all performed using the `Reference_Blast_Extract.py` module. 
+The *'complex'* records generally contain multiple gene regions (e.g., long mtDNA fragments or whole mitogenomes) and high sequence length heterogeneity. These records will contain the target region, but also plenty of non-target sequence. Similarity searches are performed using BLASTn, which requires a set of reference sequences. Because of the nature of *'complex'* records, selecting references automatically from the set of starting sequences is unreliable. Instead, the best approach is to provide high quality reference sequences for the target region for the gene of interest. All starting sequences are then BLASTed to the reference sequences (excluding self-hits, if present) to identify homologous regions. If necessary, sequences are trimmed to remove any non-target sequence from the record. Likewise, any records that fail to produce significant BLAST scores are simply discarded. This is all performed using the `Reference_Blast_Extract.py` module. 
 
 The `Reference_Blast_Extract.py` module requires more input than the `Cluster_Blast_Extract.py` module, as reference sequences must be supplied by the user. However, this offers extremely fine-control over the filtering stage and outcome. For example, by supplying a reference sequence set for a particular mtDNA gene, that *exact* target region can be extracted from a set of records which include partial sequences for that gene, long mtDNA fragments, and entire mitogenomes. There are also several reference sequence sets available in the Data folder [here](https://github.com/dportik/SuperCRUNCH/tree/master/data/reference-sequence-sets). Many of these were created by extracting the annotated regions of the mitogenomes using Geneious, and a similar approach can be taken for your organism of interest.
 
@@ -183,7 +183,7 @@ Several outputs are created in the output directory specified.
 
 ---------------
 
-#### Basic Usage:
+### Basic Usage:
 
 **For filtering a single locus:**
 ```
