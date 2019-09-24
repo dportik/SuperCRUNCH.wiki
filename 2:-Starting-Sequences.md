@@ -195,11 +195,11 @@ python Remove_Duplicate_Accessions.py -i <fasta file> -o <output directory>
 
 ### Argument Explanations:
 
-##### `-i <full-path-to-file>`, `--input <full-path-to-file>`
+##### `-i <full-path-to-file>` OR `--input <full-path-to-file>`
  
 > **Required**:  The full path to a fasta file of sequence data to filter.
 
-##### `-o <path-to-directory>`, `--outdir <path-to-directory>`  
+##### `-o <path-to-directory>` OR `--outdir <path-to-directory>`  
 
 > **Required**: The full path to an existing directory to write the output fasta file.
 
