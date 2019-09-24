@@ -36,7 +36,7 @@ The automatic selection of reference sequences in `Cluster_Blast_Extract.py` is 
 ### Basic Usage:
 
 ```
-python Cluster_Blast_Extract.py -i <fasta file directory> -o <output directory>-b <blast algorithm> -m <blast coordinate strategy>
+python Cluster_Blast_Extract.py -i <fasta file directory> -o <output directory> -b <blast algorithm> -m <blast coordinate strategy>
 ```
 
 ### Argument Explanations:
@@ -104,14 +104,148 @@ The `Reference_Blast_Extract.py` module requires more input than the `Cluster_Bl
 
 ## Reference_Blast_Extract.py <a name="RBE"></a>
 
+
+### Basic Usage:
+
+**For filtering a single locus:**
+```
+python Reference_Blast_Extract.py -i <input directory> -o <output directory> -d <reference fasta name> -e <empirical fasta name> -b <blast algorithm> -m <blast coordinate strategy>
+```
+
+**For filtering multiple loci:**
+```
+python Reference_Blast_Extract.py -i <input directory> -o <output directory> --multisearch <path to map file> -b <blast algorithm> -m <blast coordinate strategy>
+```
+
+### Argument Explanations:
+
+##### `-i <path-to-directory>`
+
+> **Required**: The full path to a directory containing the reference(s) and the empirical fasta file(s).
+
+##### `-o <path-to-directory>`
+
+> **Required**: The full path to an existing directory to write output files.
+
+##### `-e <filename>`
+
+> **Required for OPTION 1**: The name of an empirical fasta to blast to the database. Provide file name only, rather than full path. This file should be located in the input directory (-i), and it will identified using only the file name. **DO NOT PROVIDE A FULL FILE PATH**. 
+
+##### `-d <filename>`
+
+> **Required for OPTION 1**: The name of the reference fasta file that will be used to create the blast database. Provide file name only, rather than full path. This file should be located in the input directory (-i), and it will identified using only the file name. **DO NOT PROVIDE A FULL FILE PATH**. 
+
+##### `--multisearch <path-to-file>`
+
+> **Required for OPTION 2**: If multiple empirical fasta + blast database pairs are present in the -i (input) directory, provide the full path to a tab-delimited text file containing the pair information to allow all of them to run sequentially.
+
+##### `-b <choice>`
+
+> **Required**: The BLAST algorithm to use. Choices = *blastn, blastn-short, dc-megablast, megablast*. Recommended for most datasets: dc-megablast.
+
+##### `-m <choice>`
+
+> **Optional**: The strategy for dealing with multiple non-overlapping blast coordinates. Choices = *span, nospan, all*. Default = span.
+
+##### `--max_hits <integer>`
+
+> **Optional**: The maximum number of blast matches allowed per input sequence. May want to set < 300 for large sequence sets. If omitted, no limit is set.
+
+##### `--bp_bridge <integer>`
+
+> **Optional**: The base pair distance used to merge non-overlapping blast coordinates for `-m span` choice. Default = 100.
+
+##### `--threads <integer>`
+
+> **Optional**: Specifies number of threads to use for BLASTn. Default = 1. Recommended: 4.
+
+### Example Usage:
+
+```
+python Reference_Blast_Extract.py -i bin/Ref-Blast/Input -o bin/Ref-Blast/Output-d ND2_references.fasta -e ND2.fasta -b dc-megablast -m span --max_hits 300 --threads 4
+```
+> Above command will form a BLAST database from `ND2_references.fasta` and BLAST sequences from `ND2.fasta` to the database using the *dc-megablast* algorithm with 4 threads, the *span* strategy for BLAST coordinate merging, and a hit limit of 300. The outputs are  written to the `bin/Ref-Blast/Output` directory.
+
+
+### Outputs:
+
+Several outputs are created in the output directory specified. 
+
++ Directory `/Blast-Output-Files` - For each locus, this directory contains the BLASTn results in output format 6. The files are labeled as `LOCUS_blast_results.txt`. 
+
++ Directory `/Blast-Trimming-Log-Files` - For each locus, this directory contains a summary file of the sequence length used for each record, including the starting length, trimmed length, and coordinates used. These files are labeled `Log_File_LOCUS.txt`. If any sequences failed to produce significant hits, those were discarded. For each locus, if there were any discarded sequences, they are written to a fasta file called `Log_BadSeqs_LOCUS.fasta`. These files can be inspected to ensure the discarded sequences are indeed non-target.
+
++ Directory `/Filtered-Fasta-Files` - For each locus, this directory contains a fasta file with the trimmed sequences that passed similarity filtering. These files should be used for the next step - sequence selection.
+
 ---------------
 
 ## Identifying 'Contaminated' Sequences <a name="ICS"></a>
 
 ---------------
 
+#### Basic Usage:
+
+**For filtering a single locus:**
+```
+python Contamination_Filter.py -i <input directory> -o <output directory> -d <contamination fasta name> -e <empirical fasta name> -b <blast algorithm>
+```
+
+**For filtering multiple loci:**
+```
+python Contamination_Filter.py -i <input directory> -o <output directory> --multisearch <path to map file> -b <blast algorithm> 
+```
+
+
 ## Contamination_Filter.py <a name="CF"></a>
 
+### Argument Explanations:
+
+##### `-i <path-to-directory>`
+
+> **Required**: The full path to a directory containing the reference(s) and the empirical fasta file(s).
+
+##### `-o <path-to-directory>`
+
+> **Required**: The full path to an existing directory to write output files.
+
+##### `-e <filename>`
+
+> **Required for OPTION 1**: The name of an empirical fasta to blast to the database. Provide file name only, rather than full path. This file should be located in the input directory (-i), and it will identified using only the file name. **DO NOT PROVIDE A FULL FILE PATH**. 
+
+##### `-d <filename>`
+
+> **Required for OPTION 1**: The name of the reference fasta file that will be used to create the blast database. Provide file name only, rather than full path. This file should be located in the input directory (-i), and it will identified using only the file name. **DO NOT PROVIDE A FULL FILE PATH**. 
+
+##### `--multisearch <path-to-file>`
+
+> **Required for OPTION 2**: If multiple empirical fasta + blast database pairs are present in the -i (input) directory, provide the full path to a tab-delimited text file containing the pair information to allow all of them to run sequentially.
+
+##### `-b <choice>`
+
+> **Required**: The BLAST algorithm to use. Choices = *blastn, blastn-short, dc-megablast, megablast*. Recommended for most datasets: dc-megablast.
+
+##### `--max_hits <integer>`
+
+> **Optional**: The maximum number of blast matches allowed per input sequence. May want to set < 300 for large sequence sets. If omitted, no limit is set.
+
+### Example Usage:
+
+```
+python Contamination_Filter.py -i bin/contamfilter/ND2/Input -o bin/contamfilter/ND2/Output -d Human_ND2.fasta -e ND2.fasta -b megablast
+```
+
+> Above command will form a BLAST database from `Human_ND2.fasta` and BLAST sequences from `ND2.fasta` to the database using the *megablast* algorithm. Both files are in the `bin/Ref-Blast/` directory, where output files are also written.
+
+
+### Outputs:
+
+Several outputs are created in the output directory specified. 
+
++ Directory `/Blast-Output-Files` - For each locus, this directory contains the BLASTn results in output format 6. The files are labeled as `LOCUS_blast_results.txt`. An additional file will be present called `LOCUS_extracted_Contaminated_Seq_Summary.txt`, which contains a summary of the number of sequences passing the filter, and those failing the filter (including the sequence names/descriptions).
+
++ Directory `/Contaminated-Sequences` - If any sequences failed the contamination filter and were discarded, they will be here. For each locus, if there were any discarded sequences, they are written to a fasta file called `LOCUS_extracted_contaminated.fasta`. These files can be inspected to ensure the discarded sequences are indeed non-target.
+
++ Directory `/Filtered-Fasta-Files` - For each locus, this directory contains a fasta file with the trimmed sequences that passed similarity filtering. These files should be used for the next step - sequence selection.
 
 -----------
 
