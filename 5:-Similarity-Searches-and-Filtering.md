@@ -38,7 +38,7 @@ The automatic selection of reference sequences in `Cluster_Blast_Extract.py` is 
 
 + Cluster all sequences using `cd-hit-est`.
 + Identify the largest cluster and use it as the reference sequence set. This cluster is used to create a BLAST database with `makeblastdb`.
-+ BLAST *all* sequences to the reference set using `blastn`. This includes the sequences present in the reference set.
++ BLAST *all* sequences to the reference set using nucleotide BLAST. This includes the sequences present in the reference set.
 + For each sequence with significant matches - obtain BLAST coordinates, merge coordinates based on merge strategy selected by the user, and use the final coordinates to extract the sequence region. Any self-hits are excluded during these steps.
 + Write the extracted sequences to a new filtered fasta file. Any sequences failing the similarity filtering step are excluded and written to a separate fasta file.
 
@@ -229,6 +229,22 @@ The `Reference_Blast_Extract.py` module requires more input than the `Cluster_Bl
 
 ## Reference_Blast_Extract.py <a name="RBE"></a>
 
+`Reference_Blast_Extract.py` is one of two methods for filtering sequences based on similarity. It is recommended to use for loci composed of *'simple'* sequence records. 
+
+`Reference_Blast_Extract.py` is designed to run for two different scenarios:
+
+1. A directory contains a single locus-specific fasta file and corresponding reference sequence fasta file. This option is invoked using the `-e ` and `-d ` flags.
+
+2. A directory contains multiple locus-specific fasta files and corresponding reference sequence fasta files. This option is invoked using the `--multisearch ` flag, and providing a map file. Details on both usages are provided below in the section called Run Options.
+
+For each locus-specific fasta included, the following steps will be performed per file:
+
++ The reference sequence set designated by the user is used to create a BLAST database with `makeblastdb`.
++ Sequences from the locus-specific fasta file are blasted to the reference set using nucleotide BLAST.
++ For each sequence with significant matches - BLAST coordinates are obtained, coordinates are merged based on the merge strategy selected by the user, and the final coordinates are used to extract the sequence region. Any self-hits are excluded during these steps.
++ The extracted sequences are written to a new filtered fasta file. Any sequences failing the similarity filtering step are excluded and written to a separate fasta file.
+
+Several important decisions need to be made concerning the BLASTn searches and how the BLAST results are used. This includes the choice of BLAST algorithm using the `-b ` flag. The options include blastn, blastn-short, dc-megablast, and megablast. Recommendations are provided in the BLAST algorithm choice section below. For each sequence with a significant BLAST result, the coordinates of all BLAST hits (excluding self-hits) are merged. This action often results in a single interval, but non-overlapping coordinates can also be produced. The `-m ` and `--bp_bridge` flags both control how coordinates are merged. The concept of coordinate merging and the different strategies available are discussed in greater detail below in the BLAST coordinates section. 
 
 ### Basic Usage:
 
@@ -302,6 +318,180 @@ Several outputs are created in the output directory specified.
 
 + Directory `/Filtered-Fasta-Files` - For each locus, this directory contains a fasta file with the trimmed sequences that passed similarity filtering. These files should be used for the next step - sequence selection.
 
+#### Run Options
+
+1. A directory contains a single locus-specific fasta file and corresponding reference sequence fasta file. This option is invoked using the `-e ` and `-d ` flags.
+
+Let's assume you have a directory `RefBlast/Inputs` with the following files:
+
+```
+RefBlast
+│
+├── Inputs
+│	├── ND2.fasta
+│	└── Squamate-ND2-References.fasta
+
+```
+
+Here you would use the following command structure:
+```
+python Reference_Blast_Extract.py -i RefBlast/Inputs -o RefBlast/Outputs -d Squamate-ND2-References.fasta -e ND2.fasta -b dc-megablast -m span 
+```
+Note that the full path to the fasta files is NOT used, just their names. It is assumed they are within `RefBlast/Inputs` and an error will occur if they are not. This option will execute `Reference_Blast_Extract.py` for a single locus-specific fasta file.
+
+2. A directory contains multiple locus-specific fasta files and corresponding reference sequence fasta files. This option is invoked using the `--multisearch ` flag, and providing a map file. 
+
+Let's assume you have three locus-specific fasta files with corresponding reference sequence sets. You could make a separate directory for each and run the single file option, but that is not very efficient. Instead, you can use the multisearch feature. Let's assume you have a directory `RefBlast/Inputs` with the following files:
+
+```
+RefBlast
+│
+├── Inputs
+│	├── ND2.fasta
+│	├── Squamate-ND2-References.fasta
+│	├── ND4.fasta
+│	├── Squamate-ND4-References.fasta
+│	├── 12S.fasta
+│	└── Squamate-12S-References.fasta
+
+```
+
+To use the multisearch feature, you will need to create a map file. It is a two column (tab-delimited) text file that contains the name of the locus-specific fasta file (`-e`) in column one and the name of the reference fasta file (`-d`) in column two. Based on the above example, the contents of the file would look like this:
+```
+12S.fasta	Squamate-12S-References.fasta
+ND2.fasta	Squamate-ND2-References.fasta
+ND4.fasta	Squamate-ND4-References.fasta
+```
+
+Let's say this file is called `multisearch-key.txt` and present in the `RefBlast` directory:
+```
+RefBlast
+├── multisearch-key.txt
+├── Inputs
+│	├── ND2.fasta
+│	├── Squamate-ND2-References.fasta
+│	├── ND4.fasta
+│	├── Squamate-ND4-References.fasta
+│	├── 12S.fasta
+│	└── Squamate-12S-References.fasta
+
+```
+
+Here you would use the following command structure:
+```
+python Reference_Blast_Extract.py -i RefBlast/Inputs -o RefBlast/Outputs --multisearch RefBlast/multisearch-key.txt -b dc-megablast -m span 
+```
+
+This would run the `Reference_Blast_Extract.py` for 12s, ND2, and ND4 in succession, using the correct file pairs.
+
+#### BLAST algorithm choice
+
+The required `-b ` flag specifies the BLAST algorithm to use, which can greatly affect the filtering results. The *blastn* algorithm searches with a word size of 11, whereas *megablast* searches include a word size of 28, making *blastn* more appropriate for interspecies searches and *megablast* more appropriate for closely related or intraspecific searches. However, *discontiguous megablast* (*dc-megablast*) is better at producing non-fragmented hits for divergent sequences using similar word sizes as *blastn*, and as such it works well for interspecific and intraspecific searches. If the goal is to produce species level phylogenetic data sets then *dc-megablast* should be used, but if the focus is on population level phylogenetic data sets then *megablast* may be preferable. You can easily compare the effects of the different BLAST algorithms, as the coordinates used to extract sequences are readily available in the summary files produced (e.g., `Log_File_LOCUS.txt`).
+
+#### BLAST coordinates
+
+The optional `-m ` flag specifies the strategy to use for merging BLAST coordinates. To explain these options, a little background is necessary. When a sequence is blasted, the sections of the query sequence that match the subject sequence (reference) are reported as start and stop coordinates. In general, many hits are produced for the query sequence and the result is many sets of coordinates. Often, these coordinates overlap and can be combined. Take for example the following set of coordinates for a given query sequence 'X':
+
+```
+[2, 435]
+[27, 380]
+[30, 500]
+```
+After BLAST searches are finished, the coordinates for each input sequence are merged. The above results for query sequence 'X' can be combined to one set of coordinates: `[2, 500]`. If sequence 'X' is 510 bp, this means position 1 and positions 501-510 did not match any regions of the reference sequences. As a result, positions 2-500 would be extracted from sequence 'X' and written to the filtered fasta file. 
+
+Often, merging coordinates is straightforward and results in a single continuous interval (as in the above example). However, sometimes merging coordinates can produce multiple non-overlapping coordinates, such as: `[2, 70], [100, 500]`. 
+
+How can this happen?
+
+##### The `N` scenario
+
+One common reason is the sequence contains a stretch of `N` characters. These will never be matched. Take the following 35 bp sequence 'Y':
+
+```
+TCATGTTCCANNNNNNNNNNCGAAAAATGATGCTG
+```
+
+Even if the non-N characters are a perfect match to a reference sequence, sequence 'Y' will only produce the following coordinates after merging: `[1, 10], [20, 35]`. The `N` characters are always going to be ignored, and any sequence of `N` characters will cause a gap in the the resulting coordinate intervals.
+
+##### The duplication scenario
+
+Another more problematic reason is that duplicate sequence regions are found within a single record, and the coordinates of both duplicates are returned. This can happen in mitochondrial genomes, which sometimes have undergone gene duplications. In cases like this, the genes tend to be separated by quite a long distance. 
+
+Given a mitochondrial genome, the duplicate genes may return a set of coordinates that look like this: `[300, 860], [4800, 5300]`. 
+
+The huge gap between these coordinates is a strong signal that duplicate genes are present. Another signal is that the combined length of the coordinate intervals is roughly double the length of the reference target region.
+
+##### Merging strategies
+
+Given these different scenarios, I designed three options to handle instances of non-overlapping coordinates. These are implemented using the `-m ` flag, and include `span`, `nospan`, and `all`. 
+
+##### `span` 
+
+When `-m span` is used, if the distance between non-overlapping coordinate sets is less than or equal to *X* base pairs, they are merged. 
+
+By default, the value of *X* is set to 100 bp, but this can be set to any integer using the `--bp_bridge` flag. In the above `N` scenario example, this would produce the final coordinates of `[1, 35]` from `[1, 10], [20, 35]`, and the resulting sequence will contain the original stretch of `N` characters:
+
+```
+Starting sequence:
+
+TCATGTTCCANNNNNNNNNNCGAAAAATGATGCTG
+
+Coordinates: 
+
+1-35
+
+Extracted sequence:
+
+TCATGTTCCANNNNNNNNNNCGAAAAATGATGCTG
+``` 
+
+If the non-overlapping coordinate intervals are more than *X* base pairs apart, the coordinates interval with more base pairs is selected. If the `--bp_bridge` flag was set to `8`, the coordinates `[1, 10], [20, 35]` would no longer be merged:
+
+```
+Starting sequence:
+
+TCATGTTCCANNNNNNNNNNCGAAAAATGATGCTG
+
+Coordinates: 
+
+20-35
+
+Extracted sequence:
+
+CGAAAAATGATGCTG
+``` 
+
+In the duplication scenario example, using the default 100 bp would produce `[300, 860]` from `[300, 860], [4800, 5300]`. The `span` option can safely handle the gene duplication scenario, and also allow full length lower-quality sequences to be extracted - as long as they contain a reasonably small stretch of `N`'s. The `span` method is the default option used if the `-m ` flag is omitted.
+
+##### `nospan` 
+
+When `-m nospan` is used, no attempt is made to merge the non-overlapping coordinate intervals. 
+
+Rather, the coordinate interval containing more base pairs is selected. In the above `N` scenario example, this would produce the final coordinates of `[20, 35]` from `[1, 10], [20, 35]`. This is different from `span` using the 100bp default. In the duplication scenario example, this would produce `[300, 860]` from `[300, 860], [4800, 5300]`. This is the same result obtained using `span`. The `nospan` method guarantees stretches of `N`'s will not be present in the extracted sequences. For downstream sequence selection based on length, this can be thought of as a way to penalize lower-quality sequences by reducing their length. It will also correctly handle the gene duplication scenario by only using one of the coordinate intervals. This method should be viewed as a more conservative implementation of `span`.
+
+##### `all` 
+
+When `-m all` is used, the non-overlapping coordinate intervals are simply concatenated and used as is. 
+
+In the `N` scenario example above, this would produce `[1, 10], [20, 35]`, which would simply remove the stretch of `N`'s from the sequence:
+
+```
+Starting sequence:
+
+TCATGTTCCANNNNNNNNNNCGAAAAATGATGCTG
+
+Coordinates: 
+
+1-10, 20-35
+
+Extracted sequence:
+
+TCATGTTCCACGAAAAATGATGCTG
+```
+
+Although this seems like a desirable outcome, the same strategy will severely backfire for duplications. For the duplication scenario, this would produce `[300, 860], [4800, 5300]`. In other words, two homologous gene regions would be extracted and concatenated, producing a single sequence that is double the length of the reference sequences. For duplications, this is a very poor outcome because it is incorrect and will interfere with sequence alignment. However, this option can be used to detect duplications in mitogenomes. For example, when I ran this option using many reptile mitogenomes, I was able to find all examples of gene duplications in mitogenomes for the genus *Heteronotia* (a parthenogenic gecko) by looking at the resulting coordinate summary files. Beyond this use, I would caution against using this option unless you inspect the results very carefully. It is included mostly as a comparison, and not recommended for actual analyses.
+
+Overall, you can easily compare the effects of the options for the `-m ` flag, as the coordinates used to extract sequences are readily available in the log files produced (e.g., `Log_File_LOCUS.txt`).
 ---------------
 
 ## Identifying 'Contaminated' Sequences <a name="ICS"></a>
