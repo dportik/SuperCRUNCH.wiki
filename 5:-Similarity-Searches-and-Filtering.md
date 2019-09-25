@@ -1,5 +1,3 @@
-**Currently in revision for v1.2, check back soon!**
-
 # Similarity Searches and Filtering
 
 + [Overview](#O)
@@ -303,7 +301,7 @@ python Reference_Blast_Extract.py -i <input directory> -o <output directory> --m
 ### Example Usage:
 
 ```
-python Reference_Blast_Extract.py -i bin/Ref-Blast/Input -o bin/Ref-Blast/Output-d ND2_references.fasta -e ND2.fasta -b dc-megablast -m span --max_hits 300 --threads 4
+python Reference_Blast_Extract.py -i bin/Ref-Blast/Input -o bin/Ref-Blast/Output -d ND2_references.fasta -e ND2.fasta -b dc-megablast -m span --max_hits 300 --threads 4
 ```
 > Above command will form a BLAST database from `ND2_references.fasta` and BLAST sequences from `ND2.fasta` to the database using the *dc-megablast* algorithm with 4 threads, the *span* strategy for BLAST coordinate merging, and a hit limit of 300. The outputs are  written to the `bin/Ref-Blast/Output` directory.
 
@@ -494,11 +492,24 @@ TCATGTTCCACGAAAAATGATGCTG
 Although this seems like a desirable outcome, the same strategy will severely backfire for duplications. For the duplication scenario, this would produce `[300, 860], [4800, 5300]`. In other words, two homologous gene regions would be extracted and concatenated, producing a single sequence that is double the length of the reference sequences. For duplications, this is a very poor outcome because it is incorrect and will interfere with sequence alignment. However, this option can be used to detect duplications in mitogenomes. For example, when I ran this option using many reptile mitogenomes, I was able to find all examples of gene duplications in mitogenomes for the genus *Heteronotia* (a parthenogenic gecko) by looking at the resulting coordinate summary files. Beyond this use, I would caution against using this option unless you inspect the results very carefully. It is included mostly as a comparison, and not recommended for actual analyses.
 
 Overall, you can easily compare the effects of the options for the `-m ` flag, as the coordinates used to extract sequences are readily available in the log files produced (e.g., `Log_File_LOCUS.txt`).
+
 ---------------
 
 ## Identifying 'Contaminated' Sequences <a name="ICS"></a>
 
+Similarity filtering will generally allow sequences containing homologous regions of the same gene to pass through the filters. One potential drawback is that these filters do not distinguish between organisms - they are based purely on sequence distance. In some cases, there can be 'contaminated' sequences present in datasets where the gene region was sequenced for a non-target organism. A common example is human DNA contamination. Given the conserved primer regions for many mtDNA loci, human-contaminated DNA for a given organism could produce a human 12S or 16S sequence rather than the sequence of the target organism. For example, a human-contaminated frog DNA extract could produce a human 12S sequence and this could pass through similarity filtering. As a side note, these types of sequences are definitely on GenBank - we identified several while working with Iguanian lizards for the SuperCRUNCH publication! To identify and remove this source of contamination, you can use the following `Contamination_Filter.py` module.
+
+
 ---------------
+
+## Contamination_Filter.py <a name="CF"></a>
+
+The `Contamination_Filter.py` module is an optional step for additional filtering, which can help identify and remove 'contaminated' sequences. The usage of the `Contamination_Filter.py` module is very similar to that of the `Reference_Blast_Extract.py` module. This includes the ability to run the module for a single file pair (locus-specific fasta file and a 'contamination' reference sequence file) or for multiple file pairs. 
+
+Running this filter requires a user-supplied set of sequences that represent the source of 'contamination'. For example, amphibian mtDNA sequences can be screened against human mtDNA sequences to make sure they are actually amphibian. Any reference sequences can be used, and the context depends on what the contamination source is expected to be. This step will remove all sequences scoring greater than 95% identity for a minimum of 100 continuous base pairs to the reference ‘contamination’ sequences. Although the same BLAST algorithms are available here, given the specific use **it is strongly recommended that the megablast algorithm is used** (`-b megablast`). 
+
+In general, it is easier to create one database of the 'contamination source' that contains all the genes you will want to BLAST against. For the Iguania data set, I used a contamination reference composed of human mtDNA, with one sequence for 12S, 16S, CO1, CYTB, ND1, ND2, and ND4. This file `Contamination_Seqs_human_mtDNA.fasta` is available in the [data folder](https://github.com/dportik/SuperCRUNCH/tree/master/data). This file was used in conjunction with the `--multisearch` option to screen the all the mtDNA fasta files in succession. Details on both usages with this specific use-case are provided below in the section called Run Options.
+
 
 ### Basic Usage:
 
@@ -539,7 +550,7 @@ python Contamination_Filter.py -i <input directory> -o <output directory> --mult
 
 ##### `-b <choice>` or `--blast_task <choice>`
 
-> **Required**: The BLAST algorithm to use. Choices = *blastn, blastn-short, dc-megablast, megablast*. Recommended for most datasets: dc-megablast.
+> **Required**: The BLAST algorithm to use. Choices = *blastn, blastn-short, dc-megablast, megablast*. Recommended for most datasets: megablast.
 
 ##### `--max_hits <integer>`
 
@@ -563,6 +574,72 @@ Several outputs are created in the output directory specified.
 + Directory `/Contaminated-Sequences` - If any sequences failed the contamination filter and were discarded, they will be here. For each locus, if there were any discarded sequences, they are written to a fasta file called `LOCUS_extracted_contaminated.fasta`. These files can be inspected to ensure the discarded sequences are indeed non-target.
 
 + Directory `/Filtered-Fasta-Files` - For each locus, this directory contains a fasta file with the trimmed sequences that passed similarity filtering. These files should be used for the next step - sequence selection.
+
+#### Run Options
+
+Here are examples of how you can use a single 'contamination' reference sequence file to run the single and multisearch options.
+
+##### Option 1 - Single File
+
+A directory contains a single locus-specific fasta file and corresponding reference sequence fasta file. This option is invoked using the `-e ` and `-d ` flags.
+
+Let's assume you have a directory `Contamination/Inputs/` with the following files:
+
+```
+Contamination
+│
+├── Inputs
+│	├── ND2.fasta
+│	└── Contamination_Seqs_human_mtDNA.fasta
+
+```
+
+Here you would use the following command structure:
+```
+python Contamination_Filter.py -i Contamination/Inputs/ -o Contamination/Outputs/ -d Squamate-ND2-References.fasta -e ND2.fasta -b dc-megablast -m span 
+```
+Note that the full path to the fasta files is NOT used, just their names. It is assumed they are within `RefBlast/Inputs/` and an error will occur if they are not. This option can be used to execute `Contamination_Filter.py` for a single pair of files (a locus-specific fasta file and reference fasta file).
+
+##### Option 2 - Multiple Files
+
+A directory contains multiple locus-specific fasta files and corresponding reference sequence fasta files. This option is invoked using the `--multisearch ` flag, and providing a map file. 
+
+Let's assume you have three locus-specific fasta files with corresponding reference sequence sets. You could make a separate directory for each and run the single file option, but that is not very efficient. Instead, you can take advantage of the multisearch feature. Let's assume you have a directory `Contamination/Inputs/` containing the following files:
+
+```
+Contamination
+│
+├── Inputs
+│	├── ND2.fasta
+│	├── ND4.fasta
+│	├── 12S.fasta
+│	└── Contamination_Seqs_human_mtDNA.fasta
+```
+
+To use the multisearch feature, you will need to create a map file. It is a two column (tab-delimited) text file that contains the name of the locus-specific fasta file (`-e `) in column one and the name of the reference fasta file (`-d `) in column two. Based on the above example, the contents of the file would look like this:
+```
+12S.fasta	Contamination_Seqs_human_mtDNA.fasta
+ND2.fasta	Contamination_Seqs_human_mtDNA.fasta
+ND4.fasta	Contamination_Seqs_human_mtDNA.fasta
+```
+Note that the full path to these files is not used. Similar to the single file option, these files are assumed to be in the input directory specified with the `-i ` flag. If they are not, an error will be thrown. Let's say this file is called `multisearch-key.txt` and is present in the `Contamination/` directory:
+```
+Contamination
+├── multisearch-key.txt
+├── Inputs
+│	├── ND2.fasta
+│	├── ND4.fasta
+│	├── 12S.fasta
+│	└── Contamination_Seqs_human_mtDNA.fasta
+
+```
+
+Here you would use the following command structure:
+```
+python Contamination_Filter.py -i Contamination/Inputs -o Contamination/Outputs --multisearch RefBlast/multisearch-key.txt -b dc-megablast -m span 
+```
+
+This would run the `Contamination_Filter.py` for 12s, ND2, and ND4 in succession, using the contamination sequences present in the same reference file (`Contamination_Seqs_human_mtDNA.fasta`).
 
 -----------
 
