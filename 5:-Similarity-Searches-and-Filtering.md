@@ -148,9 +148,11 @@ The huge gap between these coordinates is a strong signal that duplicate genes a
 
 Given these different scenarios, I designed three options to handle instances of non-overlapping coordinates. These are implemented using the `-m ` flag, and include `span`, `nospan`, and `all`. 
 
-+ When `-m span` is used, if the distance between non-overlapping coordinate sets is less than or equal to *X* base pairs, they are merged. 
+##### `span` 
 
-By default, the value of *X* is set to 100bp, but this can be set to any integer using the `--bp_bridge` flag. In the above `N` scenario example, this would produce the final coordinates of `[1, 35]` from `[1, 10], [20, 35]`, and the resulting sequence will contain the original stretch of `N` characters:
+When `-m span` is used, if the distance between non-overlapping coordinate sets is less than or equal to *X* base pairs, they are merged. 
+
+By default, the value of *X* is set to 100 bp, but this can be set to any integer using the `--bp_bridge` flag. In the above `N` scenario example, this would produce the final coordinates of `[1, 35]` from `[1, 10], [20, 35]`, and the resulting sequence will contain the original stretch of `N` characters:
 
 ```
 Starting sequence:
@@ -182,13 +184,17 @@ Extracted sequence:
 CGAAAAATGATGCTG
 ``` 
 
-In the duplication scenario above, using the default 100bp would produce `[300, 860]` from `[300, 860], [4800, 5300]`. The `span` option can safely handle the gene duplication scenario, and also allow full length lower-quality sequences to be extracted - as long as they contain a reasonably small stretch of `N`'s. The `span` method is the default option used if the `-m ` flag is omitted.
+In the duplication scenario example, using the default 100 bp would produce `[300, 860]` from `[300, 860], [4800, 5300]`. The `span` option can safely handle the gene duplication scenario, and also allow full length lower-quality sequences to be extracted - as long as they contain a reasonably small stretch of `N`'s. The `span` method is the default option used if the `-m ` flag is omitted.
 
-+ When `-m nospan` is used, no attempt is made to merge the non-overlapping coordinate intervals. 
+##### `nospan` 
+
+When `-m nospan` is used, no attempt is made to merge the non-overlapping coordinate intervals. 
 
 Rather, the coordinate interval containing more base pairs is selected. In the above `N` scenario example, this would produce the final coordinates of `[20, 35]` from `[1, 10], [20, 35]`. This is different from `span` using the 100bp default. In the duplication scenario example, this would produce `[300, 860]` from `[300, 860], [4800, 5300]`. This is the same result obtained using `span`. The `nospan` method guarantees stretches of `N`'s will not be present in the extracted sequences. For downstream sequence selection based on length, this can be thought of as a way to penalize lower-quality sequences by reducing their length. It will also correctly handle the gene duplication scenario by only using one of the coordinate intervals. This method should be viewed as a more conservative implementation of `span`.
 
-+ When `-m all` is used, the non-overlapping coordinate intervals are simply concatenated and used as is. 
+##### `all` 
+
+When `-m all` is used, the non-overlapping coordinate intervals are simply concatenated and used as is. 
 
 In the `N` scenario example above, this would produce `[1, 10], [20, 35]`, which would simply remove the stretch of `N`'s from the sequence:
 
