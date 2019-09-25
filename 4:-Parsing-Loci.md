@@ -257,19 +257,19 @@ python Parse_Loci.py -i <fasta file> -o <output directory> -l <locus term file> 
 
 ### Argument Explanations:
 
-##### `-i <path-to-file>`
+##### `-i <path-to-file>` or `--input <path-to-file>`
 
 > **Required**: The full path to a fasta file of sequence data.
 
-##### `-o <path-to-directory>`
+##### `-o <path-to-directory>` or `--outdir <path-to-directory>`
 
 > **Required**: The full path to an existing directory to write output files.
 
-##### `-l <path-to-file>`
+##### `-l <path-to-file>` or `--loci <path-to-file>`
 
 > **Required**: The full path to a text file containing loci information to search for within the fasta file.
 
-##### `-t <path-to-file>`
+##### `-t <path-to-file>` or `--taxa <path-to-file>` 
 
 > **Required**: The full path to a text file containing all taxon names to cross-reference in the fasta file.
 
@@ -366,6 +366,6 @@ It is not necessary to understand the exact details of how the record labels are
 
 -----------
 
-Last updated: August, 2019
+Last updated: September, 2019
 
 For SuperCRUNCH v1.2
