@@ -598,7 +598,7 @@ Here you would use the following command structure:
 ```
 python Contamination_Filter.py -i Contamination/Inputs/ -o Contamination/Outputs/ -d Squamate-ND2-References.fasta -e ND2.fasta -b dc-megablast -m span 
 ```
-Note that the full path to the fasta files is NOT used, just their names. It is assumed they are within `RefBlast/Inputs/` and an error will occur if they are not. This option can be used to execute `Contamination_Filter.py` for a single pair of files (a locus-specific fasta file and reference fasta file).
+Note that the full path to the fasta files is NOT used, just their names. It is assumed they are within `Contamination/Inputs/` and an error will occur if they are not. This option can be used to execute `Contamination_Filter.py` for a single pair of files (a locus-specific fasta file and reference fasta file).
 
 ##### Option 2 - Multiple Files
 
