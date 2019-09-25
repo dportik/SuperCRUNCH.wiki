@@ -216,6 +216,6 @@ A filtered fasta file (free of any duplicate accessions) is written to the outpu
 
 -----------
 
-Last updated: August, 2019
+Last updated: September, 2019
 
 For SuperCRUNCH v1.2
