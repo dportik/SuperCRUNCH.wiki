@@ -636,7 +636,7 @@ Contamination
 
 Here you would use the following command structure:
 ```
-python Contamination_Filter.py -i Contamination/Inputs -o Contamination/Outputs --multisearch RefBlast/multisearch-key.txt -b dc-megablast -m span 
+python Contamination_Filter.py -i Contamination/Inputs -o Contamination/Outputs --multisearch Contamination/multisearch-key.txt -b dc-megablast -m span 
 ```
 
 This would run the `Contamination_Filter.py` for 12s, ND2, and ND4 in succession, using the contamination sequences present in the same reference file (`Contamination_Seqs_human_mtDNA.fasta`).
