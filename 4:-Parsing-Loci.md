@@ -6,7 +6,7 @@
     + [How do I know how well my search terms are performing?](#HSTP)
     + [What's the best strategy for recovering mitochondrial genes?](#RMG)
     + [How do I search for UCE loci?](#SFUL)
-+ [Building Fasta Files for Loci Available](#BFF)
++ [Building Fasta Files of Available Loci](#BFF)
     + [Parse_Loci.py](#PL)
 
 ---------------
@@ -233,7 +233,7 @@ The locus abbreviation search terms successfully retrieved the corresponding loc
 
 ---------------
 
-## Building Fasta Files for Loci Available <a name="BFF"></a>
+## Building Fasta Files of Available Loci <a name="BFF"></a>
 
 To implement the locus search terms to find sequences and build fasta files, the `Parse_Loci.py` module can be used. The details of this module are provided below.
 
