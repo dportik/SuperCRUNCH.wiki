@@ -85,11 +85,11 @@ python Fasta_Get_Taxa.py -i <directory with fasta file(s)> -o <output directory>
 
 ### Argument Explanations:
 
-##### `-i <path-to-directory>`
+##### `-i <path-to-directory>` or `--indir <path-to-directory>`
 
 > **Required**: The full path to a directory with fasta file(s). Input fasta files should be labeled as 'NAME.fasta' or 'NAME.fa'. The NAME portion should not contain any periods or spaces, but can contain underscores.
 
-##### `-o <path-to-directory>`
+##### `-o <path-to-directory>` or `--outdir <path-to-directory>`
 
 > **Required**: The full path to an existing directory to write output files.
 
@@ -140,15 +140,15 @@ python Taxa_Assessment.py -i <fasta file> -t <taxon file> -o <output directory>
 
 ### Argument Explanations:
 
-##### `-i <path-to-file>`
+##### `-i <path-to-file>` or `--input <path-to-file>`
 
 > **Required**: The full path to a fasta file of sequence data.
 
-##### `-t <path-to-file>`
+##### `-t <path-to-file>` or `--taxa <path-to-file>`
 
 > **Required**: The full path to a text file containing all taxon names to cross-reference in the fasta file.
 
-##### `-o <path-to-directory>`
+##### `-o <path-to-directory>` or `--outdir <path-to-directory>`
 
 > **Required**: The full path to an existing directory to write output files.
 
@@ -366,19 +366,19 @@ python Rename_Merge.py -i <fasta file> -r <taxon renaming file> -o <output direc
 
 ### Argument Explanations:
 
-##### `-i <path-to-file>`
+##### `-i <path-to-file>` or `--input <path-to-file>`
 
 > **Required**: The full path to a fasta file to replace names inside. If you have used the Taxa_Assessment module, this should be the file `Unmatched_Taxa.fasta`.
 
-##### `-r <path-to-file>`
+##### `-r <path-to-file>` or `--replace <path-to-file>`
 
 > **Required**: The full path to a text file containing the replacement name information..
 
-##### `-o <path-to-directory>`
+##### `-o <path-to-directory>` or `--outdir <path-to-directory>`
 
 > **Required**: The full path to an existing directory to write output files.
 
-##### `-m <full-path-to-file>`
+##### `-m <full-path-to-file>` or `--merge <full-path-to-file>`
 
 > **Optional**: The full path to a fasta file to merge with the updated records. If you have used the Taxa_Assessment module, this should be the file `Matched_Taxa.fasta`.
 
@@ -493,6 +493,6 @@ In other cases, taxon names may have been updated and now represent synonymies, 
 
 -----------
 
-Last updated: August, 2019
+Last updated: September, 2019
 
 For SuperCRUNCH v1.2
