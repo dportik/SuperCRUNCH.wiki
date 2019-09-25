@@ -229,13 +229,13 @@ The `Reference_Blast_Extract.py` module requires more input than the `Cluster_Bl
 
 ## Reference_Blast_Extract.py <a name="RBE"></a>
 
-`Reference_Blast_Extract.py` is one of two methods for filtering sequences based on similarity. It is recommended to use for loci composed of *'simple'* sequence records. 
+`Reference_Blast_Extract.py` is one of two methods for filtering sequences based on similarity. It is recommended to use for loci composed of *'complex'* sequence records. 
 
 `Reference_Blast_Extract.py` is designed to run for two different scenarios:
 
-1. A directory contains a single locus-specific fasta file and corresponding reference sequence fasta file. This option is invoked using the `-e ` and `-d ` flags.
+1. A directory that contains a single locus-specific fasta file and corresponding reference sequence fasta file. This option is invoked using the `-e ` and `-d ` flags.
 
-2. A directory contains multiple locus-specific fasta files and corresponding reference sequence fasta files. This option is invoked using the `--multisearch ` flag, and providing a map file. Details on both usages are provided below in the section called Run Options.
+2. A directory that contains multiple locus-specific fasta files and corresponding reference sequence fasta files. This option is invoked using the `--multisearch ` flag, and providing a map file. Details on both usages are provided below in the section called Run Options.
 
 For each locus-specific fasta included, the following steps will be performed per file:
 
@@ -320,9 +320,11 @@ Several outputs are created in the output directory specified.
 
 #### Run Options
 
-1. A directory contains a single locus-specific fasta file and corresponding reference sequence fasta file. This option is invoked using the `-e ` and `-d ` flags.
+##### Option 1 - Single File
 
-Let's assume you have a directory `RefBlast/Inputs` with the following files:
+A directory contains a single locus-specific fasta file and corresponding reference sequence fasta file. This option is invoked using the `-e ` and `-d ` flags.
+
+Let's assume you have a directory `RefBlast/Inputs/` with the following files:
 
 ```
 RefBlast
@@ -337,11 +339,13 @@ Here you would use the following command structure:
 ```
 python Reference_Blast_Extract.py -i RefBlast/Inputs -o RefBlast/Outputs -d Squamate-ND2-References.fasta -e ND2.fasta -b dc-megablast -m span 
 ```
-Note that the full path to the fasta files is NOT used, just their names. It is assumed they are within `RefBlast/Inputs` and an error will occur if they are not. This option will execute `Reference_Blast_Extract.py` for a single locus-specific fasta file.
+Note that the full path to the fasta files is NOT used, just their names. It is assumed they are within `RefBlast/Inputs/` and an error will occur if they are not. This option can be used to execute `Reference_Blast_Extract.py` for a single pair of files (a locus-specific fasta file and reference fasta file).
 
-2. A directory contains multiple locus-specific fasta files and corresponding reference sequence fasta files. This option is invoked using the `--multisearch ` flag, and providing a map file. 
+##### Option 2 - Multiple Files
 
-Let's assume you have three locus-specific fasta files with corresponding reference sequence sets. You could make a separate directory for each and run the single file option, but that is not very efficient. Instead, you can use the multisearch feature. Let's assume you have a directory `RefBlast/Inputs` with the following files:
+A directory contains multiple locus-specific fasta files and corresponding reference sequence fasta files. This option is invoked using the `--multisearch ` flag, and providing a map file. 
+
+Let's assume you have three locus-specific fasta files with corresponding reference sequence sets. You could make a separate directory for each and run the single file option, but that is not very efficient. Instead, you can take advantage of the multisearch feature. Let's assume you have a directory `RefBlast/Inputs/` containing the following files:
 
 ```
 RefBlast
@@ -353,17 +357,15 @@ RefBlast
 │	├── Squamate-ND4-References.fasta
 │	├── 12S.fasta
 │	└── Squamate-12S-References.fasta
-
 ```
 
-To use the multisearch feature, you will need to create a map file. It is a two column (tab-delimited) text file that contains the name of the locus-specific fasta file (`-e`) in column one and the name of the reference fasta file (`-d`) in column two. Based on the above example, the contents of the file would look like this:
+To use the multisearch feature, you will need to create a map file. It is a two column (tab-delimited) text file that contains the name of the locus-specific fasta file (`-e `) in column one and the name of the reference fasta file (`-d `) in column two. Based on the above example, the contents of the file would look like this:
 ```
 12S.fasta	Squamate-12S-References.fasta
 ND2.fasta	Squamate-ND2-References.fasta
 ND4.fasta	Squamate-ND4-References.fasta
 ```
-
-Let's say this file is called `multisearch-key.txt` and present in the `RefBlast` directory:
+Note that the full path to these files is not used. Similar to the single file option, these files are assumed to be in the input directory specified with the `-i ` flag. If they are not, an error will be thrown. Let's say this file is called `multisearch-key.txt` and is present in the `RefBlast/` directory:
 ```
 RefBlast
 ├── multisearch-key.txt
