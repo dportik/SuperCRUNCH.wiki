@@ -184,7 +184,7 @@ Several outputs are created in the output directory specified:
 
 + **Directory** `Translation-Passed-Seqs` - This directory will be populated with files labeled as `NAME_Adjusted_All.fasta`. This file will contain only sequences that passed translation (correctly adjusted). If no sequences pass translation for a given locus (e.g., all the sequences for that locus fail translation), there will be no corresponding file written to this directory.
 
-+ **File** `Log_Sequences_Filtered.txt`:  This summary file contains three columns:
++ **File** `Log_Sequences_Filtered.txt` - This summary file contains three columns:
     + Locus - The name of the input fasta file.
     + Seqs_Passed - The number of sequences that passed translation.
     + Seqs_Failed - The number of sequences that failed translation.
@@ -199,18 +199,35 @@ ND2	1005	0
 ND4	548	3
 ```
 
+
 ---------------
 
 ## Perform Multiple Sequence Alignment <a name="MSA"></a>
+
+Multiple sequence alignment in SuperCRUNCH can be performed using **Clustal-O**, **MAFFT**, **Muscle**, and **MACSE**. These alignment methods should generally work well for a reasonable size dataset. It is possible to run a single alignment method for all loci, or try out all the alignment methods. The `Align.py` makes it easy to run each of the alignment methods for any number of unaligned fasta files.
+
+If ultra-large alignments (>5,000 sequences) need to be made then other alignment methods such as [**SATé-II**](http://phylo.bio.ku.edu/software/sate/sate.html) (Liu et al. 2012), [**PASTA**](https://github.com/smirarab/pasta) (Mirarab et al. 2015), and [**UPP**](https://github.com/smirarab/sepp) (Nguyen et al. 2015) should be used instead. The [**UPP**](https://github.com/smirarab/sepp) method can also be used if a large alignment is to be made from a set of full length sequences and shorter sequence fragments - most of the methods in SuperCRUNCH will not perform well under this condition.  
 
 ---------------
 
 ## Align.py <a name="A"></a>
 
+The `Align.py` module can be used to perform multiple sequence alignment for a directory of unaligned fasta files using *Clustal-O**, **MAFFT**, **Muscle**, and **MACSE**. `Align.py` is designed to work with a directory of locus-specific fasta files. To be recognized, the input fasta files should be labeled as `NAME.fasta` or `NAME.fa`. The `NAME` portion should not contain any periods or spaces, but can contain underscores (but see special case for paired MACSE alignments below). 
+
+The `-a ` flag determines which alignment method(s) are used:
+
++ `-a clustalo` - Runs Clustal-O. An executable called `clustalo` must be installed in path.
++ `-a mafft` - Runs MAFFT. An executable called `mafft` must be installed in path.
++ `-a muscle` - Runs Muscle. An executable called `muscle` must be installed in path.
++ `-a all` - Runs Clustal-O, MAFFT, and Muscle sequentially. Executables called `clustalo`, `mafft`, and `muscle` must be installed in path.
++ `-a macse` - Runs MACSE. The full path to a MACSE jar file must be specified with the `--mpath` flag, and the translation table must be specified using the `--table` flag. The optional `--mem`, and `--pass_fail` flags can also be used with the MACSE alignment method. These usages are explained in the Alignment Methods Implementation section below.
+
+
+
 ### Basic Usage:
 
 ```
-python 
+python -i <input directory> -o <output directory> -a <alignment method>
 ```
 
 ### Argument Explanations:
@@ -253,16 +270,110 @@ python
 
 ### Example Usage:
 
-```
-python 
-```
-> Above command will .
+The usage of each alignment method and relevant details are provided in the Alignment Method Implementations section below, rather than here
 
 ### Outputs:
 
-Several outputs are created in the output directory specified. 
+Outputs are created in the output directory specified, and depend on the alignment method selected. The outputs can include:
++ **Directory** `/Alignments-MAFFT` - A directory containing a corresponding MAFFT alignment for each unaligned input file, labeled as `NAME_MAFFT_Aligned.fasta`.
++ **Directory** `/Alignments-MUSCLE` - A directory containing a corresponding Muscle alignment for each unaligned input file, labeled as `NAME_MUSCLE_Aligned.fasta`.
++ **Directory** `/Alignments-CLUSTALO` - A directory containing a corresponding Clustal-O alignment for each unaligned input file, labeled as `NAME_CLUSTALO_Aligned.fasta`.
++ **Directory** `/Alignments-MACSE` - A directory containing the following subdirectories:
+     + **Directory** `/Cleaned-Alignments` - Reformatted MACSE alignments that should be used for any downstream steps, labeled as `NAME_MACSE_Aligned.fasta`.
+     + **Directory** `/Additional-Outputs` - Contains original MACSE output files, including `NAME_AA.fasta` and `NAME_NT.fasta`. These should not be used for downstream steps.
+
+### Alignment Methods Implementation
+
+Unless changed, the aligment methods will either run under the default settings (Muscle) or the auto select settings (MAFFT, Clustal-O). The optional `--threads` and `--accurate` flags can be used for MAFFT and Clustal-O, but not for Muscle. These alignment method implementations, along with all the MACSE options, are explained in detail below.
 
 
+#### Muscle
+
+The simplest execution of Muscle results from the following usage:
+```
+python -i bin/Align/Input -o bin/Align/Output -a muscle
+```
+When the `-a muscle` option is used as above, MAFFT is executed using the following command-line equivalent:
+
+```
+muscle -in [input fasta] -out [output alignment]
+```
+
+And that's literally it for Muscle. The `--threads` and `--accurate` flags have no effect on Muscle.
+
+#### MAFFT
+
+The simplest execution of MAFFT results from the following usage:
+```
+python -i bin/Align/Input -o bin/Align/Output -a mafft
+```
+When the `-a mafft` option is used as above, MAFFT is executed using the following command-line equivalent:
+
+```
+mafft --thread 1 --auto [input fasta] > [output alignment]
+```
+
+This uses the auto select setting of MAFFT. 
+
+The `--threads` flag can be used to increase the number of threads for MAFFT. For example:
+```
+python -i bin/Align/Input -o bin/Align/Output -a mafft --threads 8
+```
+would result in MAFFT being executed using the following command-line equivalent:
+
+```
+mafft --thread 8 --auto [input fasta] > [output alignment]
+```
+
+Using the `--accurate` flag changes the implementation of MAFFT to the FFT-NS-i algorithm. For example:
+```
+python -i bin/Align/Input -o bin/Align/Output -a mafft --threads 8 --accurate
+```
+would result in MAFFT being executed using the following command-line equivalent:
+
+```
+mafft --thread 8 --retree 2 --maxiterate 1000 [input fasta] > [output alignment]
+```
+
+And that's it for MAFFT options (so far!).
+
+#### Clustal-O
+
+The simplest execution of MAFFT results from the following usage:
+```
+python -i bin/Align/Input -o bin/Align/Output -a clustalo
+```
+When the `-a clustalo` option is used as above, MAFFT is executed using the following command-line equivalent:
+
+```
+clustalo -i [input fasta] -o [output alignment] --auto -v --threads=1 --output-order=tree-order --force
+```
+
+This uses the auto select setting of Clustal-O. 
+
+The `--threads` flag can be used to increase the number of threads for Clustal-O. For example:
+```
+python -i bin/Align/Input -o bin/Align/Output -a clustalo --threads 8
+```
+would result in Clustal-O being executed using the following command-line equivalent:
+
+```
+clustalo -i [input fasta] -o [output alignment] --auto -v --threads=8 --output-order=tree-order --force
+```
+
+Using the `--accurate` flag changes the implementation of Clustal-O to allow the guide-tree and HMM to each undergo 5 iterations. It also changes the cluster-size. For example:
+```
+python -i bin/Align/Input -o bin/Align/Output -a clustalo --threads 8 --accurate
+```
+would result in Clustal-O being executed using the following command-line equivalent:
+
+```
+clustalo -i [input fasta] -o [output alignment] --full --full-iter --iter=5 -v --threads=8 --cluster-size=500 --output-order=tree-order --force
+```
+
+And that's it for Clustal-O options (so far!).
+
+#### MACSE
 
 -----------
 
