@@ -6,6 +6,7 @@
     + [Fasta_Get_Taxa.py](#FGT)
 + [Identifying Taxonomy Conflicts](#ITC)
     + [Taxa_Assessment.py](#TA)
+    + [Taxonomy searches with and without subspecies](#TSS)
 + [Resolving Taxonomy Conflicts](#RTC)
     + [Rename_Merge.py](#RM)
 
@@ -190,7 +191,7 @@ The `Unmatched_Taxon_Names.log` file can be used to create the replacement names
 
 The searches are conducted using SQL (via sqlite3), and a database is constructed from the sequence records. This file is called `Taxa-Assessment.sql.db`, and is also written to the output directory. If this module needs to be re-run using the same fasta file, this database can be used instead of building it again. The path to this database can be specified using the `--sql_db` flag.
 
-### Taxonomy searches with and without subspecies:
+### Taxonomy searches with and without subspecies <a name="TSS"></a>
 
 To understand how the `--no_subspecies` flag can impact analyses, it is important to demonstrate how the taxon list is being parsed. Regardless of the type of names present in this file (species or subspecies), two lists are constructed. One is filled with species (two-part) names, and the other with subspecies (three-part) names.
 
