@@ -6,7 +6,7 @@
     + [How do I know how well my search terms are performing?](#HSTP)
     + [What's the best strategy for recovering mitochondrial genes?](#RMG)
     + [How do I search for UCE loci?](#SFUL)
-+ [Building Fasta Files of Available Loci](#BFF)
++ [Building Fasta Files for Loci Available](#BFF)
     + [Parse_Loci.py](#PL)
 
 ---------------
@@ -233,7 +233,7 @@ The locus abbreviation search terms successfully retrieved the corresponding loc
 
 ---------------
 
-## Building Fasta Files of Available Loci <a name="BFF"></a>
+## Building Fasta Files for Loci Available <a name="BFF"></a>
 
 To implement the locus search terms to find sequences and build fasta files, the `Parse_Loci.py` module can be used. The details of this module are provided below.
 
@@ -242,7 +242,7 @@ To implement the locus search terms to find sequences and build fasta files, the
 ## Parse_Loci.py <a name="PL"></a>
 
 
-This module can be used to find sequences in a fasta file based on a list of taxon names and a locus search terms file, and to write those sequences to locus-specific fasta files. For a sequence to be written to a locus-specific fasta file, it must match either the gene abbreviation or description for that locus AND have a taxon label that is present in the taxon names list. The taxon names list can contain a mix of species (two-part) and subspecies (three-part) names. The `--no_subspecies` flag can be used to only include species names in searches. In this case, only species names will be considered for records, regardless of whether or not they have a valid subspecies name. Details on the taxon list, taxon searches, and subspecies options are provided in the [Assessing Taxonomy](https://github.com/dportik/SuperCRUNCH/wiki/3:-Assessing-Taxonomy) section.
+This module can be used to find sequences in a fasta file based on a list of taxon names and a locus search terms file, and to write those sequences to locus-specific fasta files. For a sequence to be written to a locus-specific fasta file, it must match either the gene abbreviation or description for that locus AND have a taxon label that is present in the taxon names list. The taxon names list can contain a mix of species (two-part) and subspecies (three-part) names. The `--no_subspecies` flag can be used to only include species names in searches. In this case, only species names will be considered for records, regardless of whether or not they have a valid subspecies name. Details on the taxon list, taxon searches, and subspecies options are provided in the [Assessing Taxonomy](https://github.com/dportik/SuperCRUNCH/wiki/3:-Assessing-Taxonomy) section. In particular, the ["Taxonomy searches with and without subspecies" section](https://github.com/dportik/SuperCRUNCH/wiki/3:-Assessing-Taxonomy#taxonomy-searches-with-and-without-subspecies) is helpful.
 
 All searches occur using SQL (via sqlite3), and an SQL database is constructed from the input file (`-i`) in the output directory specified (`-o`). If the database for the input file has already been made, the full path to it can be specified using the `--sql_db` flag, which will save time for multiple runs on very large fasta files. All output fasta files and a summary file are written to their relevant directories within the output directory specified (`-o`). The records written to the locus-specific fasta files will contain modified labels, with details described below.
 
@@ -366,6 +366,6 @@ It is not necessary to understand the exact details of how the record labels are
 
 -----------
 
-Last updated: September, 2019
+Last updated: August, 2019
 
 For SuperCRUNCH v1.2
