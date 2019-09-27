@@ -64,7 +64,7 @@ For the species-level supermatrix, a representative sequence must be selected fo
 
 For population-level datasets, there is no need to select one sequence per taxon per locus - all sequences are retained. However, there are still some filters that can be used to ensure only high-quality sequences are retained. The required `-f ` and `-m ` flags, as well as the optional `--vouchered` flag, can be used to control this filtering. The optional `--randomize` flag will have no effect on population-level datasets.
 
-+ `-f `: The main options for choosing a sequence are by length (`-f length`) or by translation (`-f translate`). For population-level datasets, only the translation option will have any effect. If the `-f length` option is used, all sequences will be retained. If the `-f translate` option is used, all sequences that pass translation will be retained. For the `-f translate` option, the translation table can be specified using the `--table ` flag. If your dataset contains a mix of loci that need to be filtered differently (e.g., coding mtDNA vs. coding nucDNA vs. noncoding), the `--onlyinclude` flag can be used. This requires the full path to a text file containing the names of the fasta files (one file name per line) to be processed for a particular run. A separate output directory (`-o `) should be specified for each distinct run.
++ `-f `: The main options for choosing a sequence are by length (`-f length`) or by translation (`-f translate`). For population-level datasets, only the translation option will have any effect. If the `-f length` option is used, all sequences will be retained. If the `-f translate` option is used, only sequences that pass translation will be retained. For the `-f translate` option, the translation table can be specified using the `--table ` flag. If your dataset contains a mix of loci that need to be filtered differently (e.g., coding mtDNA vs. coding nucDNA vs. noncoding), the `--onlyinclude` flag can be used. This requires the full path to a text file containing the names of the fasta files (one file name per line) to be processed for a particular run. A separate output directory (`-o `) should be specified for each distinct run.
 
 + `-m `: The required `-m ` flag sets a minimum base pair length required to keep sequences. For population-level datasets, this will simply eliminate sequences that are shorter than the base pair value set by the `-m ` flag.
 
@@ -202,15 +202,15 @@ KT277937.1
 NC_028031.1
 ```
 
-+ Directory `/Taxon-Log-Files` - For each locus, this directory contains a summary file `LOCUS_species_log.txt` that contains the following columns: 
++ **Directory** `/Taxon-Log-Files` - For each locus, this directory contains a summary file `LOCUS_species_log.txt` that contains the following columns: 
     + Taxon - The taxon name for this sequence.
     + Acession - The accession number of the sequence selected for this taxon (species-level supermatrix) or simply the sequence in that row (population-level dataset).
     + SeqLength - The length of the sequence corresponding to this accession number.
     + Vouchered - A `yes` or `no` as to whether the sequence contained a Voucher_[ID] tag.
-    + PassedTranslation - A `yes` or `no` as to whether the sequence passed translation for `-f translate` or a `na` for `-f length`.
+    + PassedTranslation - A `yes` or `no` as to whether the sequence passed translation for `-f translate` or a `NA` for `-f length`.
     + SeqsAvailable - The number of alternative sequences available for this taxon.
 
-Here is an example from using the `-f length` method:
+Here is an example from using the `-s oneseq` and `-f length` options:
 ```
 Taxon	Acession	SeqLength	Vouchered	PassedTranslation	SeqsAvailable
 Acanthosaura armata	AB266452.1	833	no	NA	2
@@ -220,7 +220,7 @@ Agama impalearis	KT005791.1	338	yes	NA	2
 Amblyrhynchus cristatus	KT277937.1	944	no	NA	21
 ```
 
-Here is an example from using the `-f length` method:
+Here is an example from using the `-s oneseq` and `-f length` options:
 ```
 Taxon	Acession	SeqLength	Vouchered	PassedTranslation	SeqsAvailable
 Acanthosaura lepidogaster	JF806003.1	630	no	yes	1
@@ -230,7 +230,33 @@ Amphibolurus muricatus	KF871470.1	718	yes	yes	61
 Amphibolurus norrisi	KF871494.1	718	yes	yes	1
 ```
 
-+ Directory `/Filtered-Fasta-Files` - For each locus, this directory contains a fasta file with the sequences that passed the sequence selection filtering. These files should be used for the next steps.
+Here is an example from using the `-s allseqs` and `-f length` options:
+
+```
+Callisaurus draconoides bogerti	DQ001804.1	1087	yes	NA	2
+Callisaurus draconoides bogerti	EU543757.1	1087	no	NA	2
+Callisaurus draconoides brevipes	DQ001803.1	1082	yes	NA	1
+Callisaurus draconoides carmenensis	DQ001780.1	1087	yes	NA	17
+Callisaurus draconoides carmenensis	DQ001782.1	1087	yes	NA	17
+Callisaurus draconoides carmenensis	DQ001784.1	1087	yes	NA	17
+Callisaurus draconoides carmenensis	DQ001785.1	1087	yes	NA	17
+Callisaurus draconoides carmenensis	DQ001790.1	1087	yes	NA	17
+Callisaurus draconoides carmenensis	DQ001793.1	1087	yes	NA	17
+Callisaurus draconoides carmenensis	DQ001781.1	1086	yes	NA	17
+Callisaurus draconoides carmenensis	EU543755.1	1083	no	NA	17
+Callisaurus draconoides carmenensis	DQ001783.1	1076	yes	NA	17
+Callisaurus draconoides carmenensis	DQ001786.1	1076	yes	NA	17
+Callisaurus draconoides carmenensis	DQ001787.1	1076	yes	NA	17
+Callisaurus draconoides carmenensis	DQ001788.1	1076	yes	NA	17
+Callisaurus draconoides carmenensis	DQ001789.1	1076	yes	NA	17
+Callisaurus draconoides carmenensis	DQ001791.1	1076	yes	NA	17
+Callisaurus draconoides carmenensis	DQ001792.1	1076	yes	NA	17
+Callisaurus draconoides carmenensis	DQ001794.1	1076	yes	NA	17
+Callisaurus draconoides carmenensis	DQ001795.1	1076	yes	NA	17
+```
+
+
++ **Directory** `/Filtered-Fasta-Files` - For each locus, this directory contains a fasta file with the sequences that passed the sequence selection filtering. These files should be used for the next steps.
 
 ---------------
 
