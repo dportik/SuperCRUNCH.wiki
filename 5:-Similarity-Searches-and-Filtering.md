@@ -32,7 +32,7 @@ The automatic selection of reference sequences in `Cluster_Blast_Extract.py` is 
 
 `Cluster_Blast_Extract.py` is one of two methods for filtering sequences based on similarity. It is recommended to use for loci composed of *'simple'* sequence records. 
 
-`Cluster_Blast_Extract.py` is designed to work with a directory of locus-specific fasta files. To be recognized, the input fasta files should be labeled as `NAME.fasta` or `NAME.fa`. The NAME portion should not contain any periods or spaces, but can contain underscores. For each locus-specific fasta file included, the following steps will be performed per file:
+`Cluster_Blast_Extract.py` is designed to work with a directory of locus-specific fasta files. To be recognized, the input fasta files should be labeled as `NAME.fasta` or `NAME.fa`. The `NAME` portion should not contain any periods or spaces, but can contain underscores. For each locus-specific fasta file included, the following steps will be performed per file:
 
 + Cluster all sequences using `cd-hit-est`.
 + Identify the largest cluster and use it as the reference sequence set. This cluster is used to create a BLAST database with `makeblastdb`.
@@ -95,15 +95,15 @@ python Cluster_Blast_Extract.py -i bin/cluster-blast/input/ -o bin/cluster-blast
 
 Several outputs are created in the output directory specified. 
 
-+ Directory `/Clustering-Output-Files` - For each locus, this directory contains the output files from cd-hit-est (ex., `LOCUS_Out.clstr`), which delimit the sequence clusters. There will also be a corresponding fasta file composed of the largest sequence cluster, labeled as `LOCUS_clusterDB.fasta`.
++ **Directory** `/Clustering-Output-Files` - For each locus, this directory contains the output files from cd-hit-est (ex., `LOCUS_Out.clstr`), which delimit the sequence clusters. There will also be a corresponding fasta file composed of the largest sequence cluster, labeled as `LOCUS_clusterDB.fasta`.
 
-+ Directory `/Blast-Output-Files` - For each locus, this directory contains the BLASTn results in output format 6. The files are labeled as `LOCUS_blast_results.txt`. 
++ **Directory** `/Blast-Output-Files` - For each locus, this directory contains the BLASTn results in output format 6. The files are labeled as `LOCUS_blast_results.txt`. 
 
-+ Directory `/Blast-Trimming-Log-Files` - For each locus, this directory contains a summary file of the sequence length used for each record, including the starting length, trimmed length, and coordinates used. These files are labeled `Log_File_LOCUS.txt`. If any sequences failed to produce significant hits, those were discarded. For each locus, if there were any discarded sequences, they are written to a fasta file called `Log_BadSeqs_LOCUS.fasta`. These files can be inspected to ensure the discarded sequences are indeed non-target.
++ **Directory** `/Blast-Trimming-Log-Files` - For each locus, this directory contains a summary file of the sequence length used for each record, including the starting length, trimmed length, and coordinates used. These files are labeled `Log_File_LOCUS.txt`. If any sequences failed to produce significant hits, those were discarded. For each locus, if there were any discarded sequences, they are written to a fasta file called `Log_BadSeqs_LOCUS.fasta`. These files can be inspected to ensure the discarded sequences are indeed non-target.
 
-+ Directory `/Filtered-Fasta-Files` - For each locus, this directory contains a fasta file with the trimmed sequences that passed similarity filtering. These files should be used for the next step - sequence selection.
++ **Directory** `/Filtered-Fasta-Files` - For each locus, this directory contains a fasta file with the trimmed sequences that passed similarity filtering. These files should be used for the next step - sequence selection.
 
-+ File `Filtered_Fasta_File_List.txt` - This file is a list of the fasta file names present in the `/Filtered-Fasta-Files` output directory. That is, these are the loci for which some number of sequences passed the filtering step.
++ **File** `Filtered_Fasta_File_List.txt` - This file is a list of the fasta file names present in the `/Filtered-Fasta-Files` output directory. That is, these are the loci for which some number of sequences passed the filtering step.
 
 #### BLAST algorithm choice
 
@@ -310,11 +310,11 @@ python Reference_Blast_Extract.py -i bin/Ref-Blast/Input -o bin/Ref-Blast/Output
 
 Several outputs are created in the output directory specified. 
 
-+ Directory `/Blast-Output-Files` - For each locus, this directory contains the BLASTn results in output format 6. The files are labeled as `LOCUS_blast_results.txt`. 
++ **Directory** `/Blast-Output-Files` - For each locus, this directory contains the BLASTn results in output format 6. The files are labeled as `LOCUS_blast_results.txt`. 
 
-+ Directory `/Blast-Trimming-Log-Files` - For each locus, this directory contains a summary file of the sequence length used for each record, including the starting length, trimmed length, and coordinates used. These files are labeled `Log_File_LOCUS.txt`. If any sequences failed to produce significant hits, those were discarded. For each locus, if there were any discarded sequences, they are written to a fasta file called `Log_BadSeqs_LOCUS.fasta`. These files can be inspected to ensure the discarded sequences are indeed non-target.
++ **Directory** `/Blast-Trimming-Log-Files` - For each locus, this directory contains a summary file of the sequence length used for each record, including the starting length, trimmed length, and coordinates used. These files are labeled `Log_File_LOCUS.txt`. If any sequences failed to produce significant hits, those were discarded. For each locus, if there were any discarded sequences, they are written to a fasta file called `Log_BadSeqs_LOCUS.fasta`. These files can be inspected to ensure the discarded sequences are indeed non-target.
 
-+ Directory `/Filtered-Fasta-Files` - For each locus, this directory contains a fasta file with the trimmed sequences that passed similarity filtering. These files should be used for the next step - sequence selection.
++ **Directory** `/Filtered-Fasta-Files` - For each locus, this directory contains a fasta file with the trimmed sequences that passed similarity filtering. These files should be used for the next step - sequence selection.
 
 #### Run Options
 
@@ -569,11 +569,11 @@ python Contamination_Filter.py -i bin/contamfilter/ND2/Input -o bin/contamfilter
 
 Several outputs are created in the output directory specified. 
 
-+ Directory `/Blast-Output-Files` - For each locus, this directory contains the BLASTn results in output format 6. The files are labeled as `LOCUS_blast_results.txt`. An additional file will be present called `LOCUS_extracted_Contaminated_Seq_Summary.txt`, which contains a summary of the number of sequences passing the filter, and those failing the filter (including the sequence names/descriptions).
++ **Directory** `/Blast-Output-Files` - For each locus, this directory contains the BLASTn results in output format 6. The files are labeled as `LOCUS_blast_results.txt`. An additional file will be present called `LOCUS_extracted_Contaminated_Seq_Summary.txt`, which contains a summary of the number of sequences passing the filter, and those failing the filter (including the sequence names/descriptions).
 
-+ Directory `/Contaminated-Sequences` - If any sequences failed the contamination filter and were discarded, they will be here. For each locus, if there were any discarded sequences, they are written to a fasta file called `LOCUS_extracted_contaminated.fasta`. These files can be inspected to ensure the discarded sequences are indeed non-target.
++ **Directory** `/Contaminated-Sequences` - If any sequences failed the contamination filter and were discarded, they will be here. For each locus, if there were any discarded sequences, they are written to a fasta file called `LOCUS_extracted_contaminated.fasta`. These files can be inspected to ensure the discarded sequences are indeed non-target.
 
-+ Directory `/Filtered-Fasta-Files` - For each locus, this directory contains a fasta file with the trimmed sequences that passed similarity filtering. These files should be used for the next step - sequence selection.
++ **Directory** `/Filtered-Fasta-Files` - For each locus, this directory contains a fasta file with the trimmed sequences that passed similarity filtering. These files should be used for the next step - sequence selection.
 
 #### Run Options
 
