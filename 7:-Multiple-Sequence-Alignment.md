@@ -379,6 +379,8 @@ And that's it for Clustal-O options (so far!).
 
 ### MACSE
 
+IN REVISION FOR V1.2!
+
 -----------
 
 Last updated: September, 2019
