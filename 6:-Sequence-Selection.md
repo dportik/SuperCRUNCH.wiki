@@ -158,9 +158,9 @@ python Filter_Seqs_and_Species.py -i Filter-seqs/Input/ -o Filter-seqs/Output/ -
 
 Several outputs are created in the output directory specified. 
 
-+ Directory `/Accession-Number-Files` - For each locus, this directory contains two files: `LOCUS_accession_list_by_species.txt` and `LOCUS_accessions_for_BatchEntrez.txt`. 
++ **Directory** `/Accession-Number-Files` - For each locus, this directory contains two files: `NAME_accession_list_by_species.txt` and `NAME_accessions_for_BatchEntrez.txt`. 
 
-The `LOCUS_accession_list_by_species.txt` file contains a list of accession numbers for all the sequences available for a given taxon. Here are the partial contents of such a file:
+The `NAME_accession_list_by_species.txt` file contains a list of accession numbers for all the sequences available for a given taxon. Here are the partial contents of such a file:
     
 ```
 Acanthosaura armata	AB266452.1, NC_014175.1
@@ -202,7 +202,7 @@ KT277937.1
 NC_028031.1
 ```
 
-+ **Directory** `/Taxon-Log-Files` - For each locus, this directory contains a summary file `LOCUS_species_log.txt` that contains the following columns: 
++ **Directory** `/Taxon-Log-Files` - For each locus, this directory contains a summary file `NAME_species_log.txt` that contains the following columns: 
     + Taxon - The taxon name for this sequence.
     + Acession - The accession number of the sequence selected for this taxon (species-level supermatrix) or simply the sequence in that row (population-level dataset).
     + SeqLength - The length of the sequence corresponding to this accession number.
@@ -256,20 +256,35 @@ Callisaurus draconoides carmenensis	DQ001795.1	1076	yes	NA	17
 ```
 
 
-+ **Directory** `/Filtered-Fasta-Files` - For each locus, this directory contains a fasta file with the sequences that passed the sequence selection filtering. These files should be used for the next steps.
++ **Directory** `/Filtered-Fasta-Files` - For each locus, this directory contains a fasta file with the sequences that passed the sequence selection filtering. If the `-s oneseq` was used, the file will be called `NAME_oneseq.fasta`. If the `-s allseqs` option was used, the file will be called `NAME_allseqs.fasta`. These files should be used for the downstream steps.
 
 ---------------
 
 ## Enforcing Minimum Sequence/Taxon Requirement <a name="MTR"></a>
 
+Following the sequence selection step, there will likely be a reduction in the number of sequences in the filtered locus-specific fasta files (especially for supermatrices). At this point, there may be loci for which there simply aren't enough data to make them worth including. For a supermatrix, this translates to the number of species present for a locus, but for population-level datasets this is the actual number of retained sequences. It is easy to set a minimum threshold for the number of taxa/sequences and apply it to all loci, removing those which fall below the threshold.
+
 ---------------
 
 ## Fasta_Filter_by_Min_Seqs.py <a name="FBMS"></a>
 
+
+The purpose of the `Fasta_Filter_by_Min_Seqs.py` module is to examine fasta files for the number of sequences contained within. If taxa are represented by a single sequence, this is equivalent to the number of taxa. Running the script with only the `-i ` and `--min_seqs` flags will simply print the number of fasta files passing and failing the minimum sequence filter. The minimum number of sequences is an integer specified using the `--min_seqs` flag. Running this module with the `-i `, `--min_seqs`, and the optional `-o ` flags will copy the fasta files that pass the minimum sequence filter to the output directory specified with the `-o ` flag.
+
+`Fasta_Filter_by_Min_Seqs.py` is designed to work with a directory of locus-specific fasta files. To be recognized, the input fasta files should be labeled as `NAME.fasta` or `NAME.fa`. The `NAME` portion should not contain any periods or spaces, but can contain underscores. 
+
 ### Basic Usage:
 
+To simply show results on screen (no files copied):
+
 ```
-python 
+python Fasta_Filter_by_Min_Seqs.py -i <input directory> --min_seqs <minimum sequences required>
+```
+
+To show results and copy files passing filter to output directory:
+
+```
+python Fasta_Filter_by_Min_Seqs.py -i <input directory> --min_seqs <minimum sequences required> -o <output directory>
 ```
 
 ### Argument Explanations:
@@ -289,20 +304,76 @@ python
 ### Example Usage:
 
 ```
-python 
+python Fasta_Filter_by_Min_Seqs.py -i bin/Min-Seqs/Input --min_seqs 50
 ```
-> Above command will .
+> Above command will assess how many fasta files present in the input directory `bin/Min-Seqs/Input` have greater than or equal to 50 sequences, and print this to the screen.
+
+```
+python Fasta_Filter_by_Min_Seqs.py -i bin/Min-Seqs/Input --min_seqs 50 -o bin/Min-Seqs/Output
+```
+> Above command will assess how many fasta files present in the input directory `bin/Min-Seqs/Input` have greater than or equal to 50 sequences, print this to the screen, and copy the files that passed to the designated output directory `bin/Min-Seqs/Output`.
 
 ### Outputs:
 
-Several outputs are created in the output directory specified. 
+If the module is run without the output directory flag (`-o `), no outputs are produced. The information is simply printed to the screen. If the output directory flag (`-o `) is specified, the following directory will be created in the output directory:
+
++ **Directory** `/Filtered-Fasta-Files` - This directory will contain all the fasta files that passed the minimum sequence threshold.
+
+Here is an example of the information printed to the screen:
+
+```
+python Fasta_Filter_by_Min_Seqs.py -i bin/07-Filter-seqs/Output/Results/Filtered-Fasta-Files --min_seqs 100
+
+
+Found 67 total fasta files.
+Processing...
+
+
+56 fasta files passed the minimum sequence filter (>=100 seqs).
+11 fasta files failed the minimum sequence filter (>=100 seqs).
+
+
+
+
+--------------------------------------------------------------------------------------
+
+Finished. Elapsed time : 0:00:02.740741 (H:M:S)
+
+--------------------------------------------------------------------------------------
+```
+
+If the number of loci retained is too low, it is trivial to re-run the module with different minimum sequence thresholds to find an appropriate value. Here is the same dataset with a lower threshold:
+
+```
+python Fasta_Filter_by_Min_Seqs.py -i bin/07-Filter-seqs/Output/Results/Filtered-Fasta-Files --min_seqs 30
+
+
+Found 67 total fasta files.
+Processing...
+
+
+61 fasta files passed the minimum sequence filter (>=30 seqs).
+6 fasta files failed the minimum sequence filter (>=30 seqs).
+
+
+
+
+--------------------------------------------------------------------------------------
+
+Finished. Elapsed time : 0:00:00.030574 (H:M:S)
+
+--------------------------------------------------------------------------------------
+
+```
+
+
+After the ideal value is found, the `-o ` flag can be used to copy the fasta files passing the filter to the relevant output directory.
 
 ---------------
 
 ## Creating a Table of Accession Numbers From All Loci <a name="CTAN"></a>
 
-
-The table can be created from a dataset which contains one sequence per locus for each taxon. Althoug
+Organizing GenBank accession numbers for large projects can be exceptionally challenging. SuperCRUNCH includes a module called `Make_Acc_Table.py` that automates this process, resulting in a formatted table with rows representing species, subspecies, or vouchered specimens, and the columns representing loci. This table will only be created from a dataset which contains one sequence per locus for each taxon. If multiple sequences exist for a given taxon (species or vouchered specimen) for a given locus (as with some population-level datasets), this will result in an error.
 
 ---------------
 
