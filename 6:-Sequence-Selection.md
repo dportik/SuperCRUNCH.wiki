@@ -15,7 +15,7 @@
 
 ## **Overview** <a name="O"></a>
 
-The sequence selection stage of SuperCRUNCH allows you to construct different types of datasets, including traditional species-level supermatrices as well as population-level datasets. There are a variety of methods for sorting and filtering sequences. These methods are perhaps most important for constructing supermatrices, where a single representative sequence often must be chosen from a pool of available sequences for each taxon for each locus. Here, the longest sequence can be selected or a random selection can be made, and a minimum length filter is applied. Additional filters are also available, which can affect both supermatrix and population-level datasets. These filters include requiring the identification of at least one error-free reading frame to retain a coding sequence, or only including sequences which have associated voucher information. The latter option, which only retains vouchered sequences, is particularly useful for constructing phylogeographic datasets. Extensive documentation for this key step is available in the [Selecting Sequences](#SS) section below.
+The sequence selection stage of SuperCRUNCH allows you to construct different types of datasets, including traditional species-level supermatrices as well as population-level datasets. There are a variety of methods for sorting and filtering sequences. These methods are perhaps most important for constructing supermatrices, where a single representative sequence often must be chosen from a pool of available sequences for each taxon for each locus. For example, the longest sequence can be selected or a random selection can be made, and a minimum length filter can be applied. Additional filters include requiring an error-free reading frame to retain a coding sequence, or only including sequences which have associated voucher information. The latter option, which only retains vouchered sequences, is particularly useful for constructing phylogeographic datasets. Extensive documentation for sequence selection is available in the [Selecting Sequences](#SS) section below.
 
 Following the sequence selection step, there will likely be a reduction in the number of sequences in the filtered locus-specific fasta files (especially for supermatrices). At this point, there may be loci for which there simply aren't enough data to make them worth including. For a supermatrix, this translates to the number of species present for a locus, but for population-level datasets this is the actual number of retained sequences. It is easy to set a minimum threshold for the number of taxa/sequences and apply it to all loci, removing those which fall below the threshold. More details are provided in the [Enforcing Minimum Sequence/Taxon Requirement](#MTR) section below.
 
@@ -29,11 +29,11 @@ Finally, one of the main motivations behind SuperCRUNCH was to construct superma
 
 The selection of sequences ultimately determines the type of dataset produced. There are two fundamentally different datasets produced by this step:
 
-##### Species-level supermatrices
+#### Species-level supermatrices
 
 This type of dataset results from selecting one representative sequence per taxon per locus. The taxa in these datasets can include species and/or subspecies. For a given taxon, this requires selecting a representative sequence for each locus if multiple sequences are available. For a complete supermatrix, this would mean each locus would contain the same number of sequences, which is equal to the number of species included. Species-level supermatrices are typically used for phylogenetic analyses, to reconstruct the evolutionary relationships among the species included in the supermatrix.
     
-##### Population-level datasets 
+#### Population-level datasets 
 
 This type of dataset results from retaining all available sequences per taxon. It is population-level or phylogeographic sampling. These datasets can contain high variation in the number of sequences per locus. A population-level dataset can also be composed of vouchered samples of a single species or a group of closely related species. Although the samples may represent the same species, they come from distinct vouchered specimens. The voucher code will result in an identical label for that sample across loci. This allows sequences to be assigned to the same sample, which can be used to produce phylogeographic supermatrices. Population-level datasets can be used for phylogenetic, phylogeographic, and population genetic analyses.
 
@@ -48,7 +48,7 @@ The `Filter_Seqs_and_Species.py` module is used to filter sequences to produce d
 The available filtering options differ depending on which dataset is selected, so they will be discussed separately to prevent confusion.    
 
 
-##### Species-level supermatrices
+#### Species-level supermatrices
 
 For the species-level supermatrix, a representative sequence must be selected for each taxon for each locus. There are several options for choosing a sequence, which are controlled by a combination of the required `-f ` and `-m ` flags, and the optional `--randomize` and `--vouchered` flags.
 
@@ -60,7 +60,7 @@ For the species-level supermatrix, a representative sequence must be selected fo
 
 + `--vouchered`: If this flag is used, only sequences that have a voucher tag will be considered for the above filtering options. The voucher field is present in the original description line (`voucher`, `isolate`, or `strain`), and produces a `Voucher_[ID]` tag in the description line during the `Parse_Loci.py` module. This is generally not recommended for creating species-level supermatrices, but could be useful under certain circumstances.
 
-##### Population-level datasets 
+#### Population-level datasets 
 
 For population-level datasets, there is no need to select one sequence per taxon per locus - all sequences are retained. However, there are still some filters that can be used to ensure only high-quality sequences are retained. The required `-f ` and `-m ` flags, as well as the optional `--vouchered` flag, can be used to control this filtering. The optional `--randomize` flag will have no effect on population-level datasets.
 
