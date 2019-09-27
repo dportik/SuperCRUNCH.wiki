@@ -160,7 +160,7 @@ Several outputs are created in the output directory specified.
 
 + Directory `/Accession-Number-Files` - For each locus, this directory contains two files: `LOCUS_accession_list_by_species.txt` and `LOCUS_accessions_for_BatchEntrez.txt`. 
 
-    + The `LOCUS_accession_list_by_species.txt` file contains a list of accession numbers for all the sequences available for a given taxon. Here are the partial contents of such a file:
+The `LOCUS_accession_list_by_species.txt` file contains a list of accession numbers for all the sequences available for a given taxon. Here are the partial contents of such a file:
     
 ```
 Acanthosaura armata	AB266452.1, NC_014175.1
@@ -168,10 +168,9 @@ Acanthosaura crucigera	AB031963.1
 Acanthosaura lepidogaster	KR092427.1
 Agama impalearis	AB271238.1, KT005791.1
 Amblyrhynchus cristatus	KR350814.1, KR350815.1, KR350816.1, KR350817.1, KR350823.1, KR350824.1, KR350825.1, KR350826.1, KR350827.1, KR350828.1, KR350829.1, KR350830.1, KR350831.1, KR350832.1, KR350833.1, KR350834.1, KR350835.1, KR350836.1, KR350837.1, KT277937.1, NC_028031.1
-
 ```
 
-    + The `LOCUS_accessions_for_BatchEntrez.txt` file contains a simple list of all accession numbers for all the sequences available for all taxa. Here are the partial contents of such a file:
+The `LOCUS_accessions_for_BatchEntrez.txt` file contains a simple list of all accession numbers for all the sequences available for all taxa. Here are the partial contents of such a file:
 
 ```
 AB266452.1
@@ -203,9 +202,35 @@ KT277937.1
 NC_028031.1
 ```
 
-+ Directory `/Taxon-Log-Files` - For each locus, this directory contains a summary file of the sequence length used for each record, including the starting length, trimmed length, and coordinates used. These files are labeled `Log_File_LOCUS.txt`. If any sequences failed to produce significant hits, those were discarded. For each locus, if there were any discarded sequences, they are written to a fasta file called `Log_BadSeqs_LOCUS.fasta`. These files can be inspected to ensure the discarded sequences are indeed non-target.
++ Directory `/Taxon-Log-Files` - For each locus, this directory contains a summary file `LOCUS_species_log.txt` that contains the following columns: 
+    + Taxon - The taxon name for this sequence.
+    + Acession - The accession number of the sequence selected for this taxon (species-level supermatrix) or simply the sequence in that row (population-level dataset).
+    + SeqLength - The length of the sequence corresponding to this accession number.
+    + Vouchered - A `yes` or `no` as to whether the sequence contained a Voucher_[ID] tag.
+    + PassedTranslation - A `yes` or `no` as to whether the sequence passed translation for `-f translate` or a `na` for `-f length`.
+    + SeqsAvailable - The number of alternative sequences available for this taxon.
 
-+ Directory `/Filtered-Fasta-Files` - For each locus, this directory contains a fasta file with the trimmed sequences that passed similarity filtering. These files should be used for the next step - sequence selection.
+Here is an example from using the `-f length` method:
+```
+Taxon	Acession	SeqLength	Vouchered	PassedTranslation	SeqsAvailable
+Acanthosaura armata	AB266452.1	833	no	NA	2
+Acanthosaura crucigera	AB031963.1	360	no	NA	1
+Acanthosaura lepidogaster	KR092427.1	834	no	NA	1
+Agama impalearis	KT005791.1	338	yes	NA	2
+Amblyrhynchus cristatus	KT277937.1	944	no	NA	21
+```
+
+Here is an example from using the `-f length` method:
+```
+Taxon	Acession	SeqLength	Vouchered	PassedTranslation	SeqsAvailable
+Acanthosaura lepidogaster	JF806003.1	630	no	yes	1
+Agama agama	DQ340698.1	688	yes	yes	4
+Amblyrhynchus cristatus	KR350716.1	620	yes	yes	3
+Amphibolurus muricatus	KF871470.1	718	yes	yes	61
+Amphibolurus norrisi	KF871494.1	718	yes	yes	1
+```
+
++ Directory `/Filtered-Fasta-Files` - For each locus, this directory contains a fasta file with the sequences that passed the sequence selection filtering. These files should be used for the next steps.
 
 ---------------
 
