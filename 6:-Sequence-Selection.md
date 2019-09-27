@@ -73,7 +73,7 @@ For population-level datasets, there is no need to select one sequence per taxon
 ### Basic Usage:
 
 ```
-python 
+python Filter_Seqs_and_Species.py -i <input directory> -o <output directory> -s <choice> -f <dataset choice> -m <minimum base pair length> -t <taxon file>
 ```
 
 ### Argument Explanations:
@@ -130,13 +130,81 @@ python
 ### Example Usage:
 
 ```
-python 
+python Filter_Seqs_and_Species.py -i Filter-seqs/Input/ -o Filter-seqs/Output/ -s oneseq -f length -m 400 -t Filter-seqs/Taxon-List.txt 
 ```
-> Above command will .
+> Above command will create a species-level supermatrix using the length method with a minimum base pair length of 400, using the taxon list `Taxon-List.txt`, with subspecies allowed. 
+
+```
+python Filter_Seqs_and_Species.py -i Filter-seqs/Input/ -o Filter-seqs/Output/ -s oneseq -f length -m 400 -t Filter-seqs/Taxon-List.txt --randomize --no_subspecies
+```
+> Above command will create a species-level supermatrix using the length + randomize method (a true random selection) with a minimum base pair length of 400, using the taxon list `Taxon-List.txt` with the `--no_subspecies` option.
+
+```
+python Filter_Seqs_and_Species.py -i Filter-seqs/Input/ -o Filter-seqs/Output/ -s oneseq -f translate -m 200 -t Filter-seqs/Taxon-List.txt --no_subspecies --table standard --onlyinclude Filter-seqs/Nuc_File_List.txt --quiet 
+```
+> Above command will create a species-level supermatrix using the translation method with standard code and a minimum base pair length of 200, using the taxon list `Taxon-List.txt` with the `--no_subspecies` option. It will only run for the fasta files included in the `Nuc_File_List.txt` file. The `--quiet` flag will make the screen output less verbose.
+
+```
+python Filter_Seqs_and_Species.py -i Filter-seqs/Input/ -o Filter-seqs/Output/ -s allseqs -f length -m 400 -t Filter-seqs/Taxon-List.txt 
+```
+> Above command will create a population-level dataset using the length method with a minimum base pair length of 400, using the taxon list `Taxon-List.txt`, with subspecies allowed. 
+
+```
+python Filter_Seqs_and_Species.py -i Filter-seqs/Input/ -o Filter-seqs/Output/ -s allseqs -f translate -m 200 -t Filter-seqs/Taxon-List.txt --no_subspecies --table vertmtdna --onlyinclude Filter-seqs/mtDNA_File_List.txt
+```
+> Above command will create a population-level dataset using the translation method with vertebrate mitochondrial code and a minimum base pair length of 200, using the taxon list `Taxon-List.txt` with the `--no_subspecies` option. It will only run for the fasta files included in the `mtDNA_File_List.txt` file. 
 
 ### Outputs:
 
 Several outputs are created in the output directory specified. 
+
++ Directory `/Accession-Number-Files` - For each locus, this directory contains two files: `LOCUS_accession_list_by_species.txt` and `LOCUS_accessions_for_BatchEntrez.txt`. 
+
+    + The `LOCUS_accession_list_by_species.txt` file contains a list of accession numbers for all the sequences available for a given taxon. Here are the partial contents of such a file:
+    
+```
+Acanthosaura armata	AB266452.1, NC_014175.1
+Acanthosaura crucigera	AB031963.1
+Acanthosaura lepidogaster	KR092427.1
+Agama impalearis	AB271238.1, KT005791.1
+Amblyrhynchus cristatus	KR350814.1, KR350815.1, KR350816.1, KR350817.1, KR350823.1, KR350824.1, KR350825.1, KR350826.1, KR350827.1, KR350828.1, KR350829.1, KR350830.1, KR350831.1, KR350832.1, KR350833.1, KR350834.1, KR350835.1, KR350836.1, KR350837.1, KT277937.1, NC_028031.1
+```
+
+    + The `LOCUS_accessions_for_BatchEntrez.txt` file contains a simple list of all accession numbers for all the sequences available for all taxa. Here are the partial contents of such a file:
+
+```
+AB266452.1
+NC_014175.1
+AB031963.1
+KR092427.1
+AB271238.1
+KT005791.1
+KR350814.1
+KR350815.1
+KR350816.1
+KR350817.1
+KR350823.1
+KR350824.1
+KR350825.1
+KR350826.1
+KR350827.1
+KR350828.1
+KR350829.1
+KR350830.1
+KR350831.1
+KR350832.1
+KR350833.1
+KR350834.1
+KR350835.1
+KR350836.1
+KR350837.1
+KT277937.1
+NC_028031.1
+```
+
++ Directory `/Taxon-Log-Files` - For each locus, this directory contains a summary file of the sequence length used for each record, including the starting length, trimmed length, and coordinates used. These files are labeled `Log_File_LOCUS.txt`. If any sequences failed to produce significant hits, those were discarded. For each locus, if there were any discarded sequences, they are written to a fasta file called `Log_BadSeqs_LOCUS.fasta`. These files can be inspected to ensure the discarded sequences are indeed non-target.
+
++ Directory `/Filtered-Fasta-Files` - For each locus, this directory contains a fasta file with the trimmed sequences that passed similarity filtering. These files should be used for the next step - sequence selection.
 
 ---------------
 
