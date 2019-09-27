@@ -291,7 +291,7 @@ Unless changed, the aligment methods will either run under the default settings 
 
 #### The simplest execution of Muscle results from the following usage:
 ```
-python -i bin/Align/Input -o bin/Align/Output -a muscle
+python Align.py -i bin/Align/Input -o bin/Align/Output -a muscle
 ```
 When the `-a muscle` option is used as above, MAFFT is executed using the following command-line equivalent:
 
@@ -305,7 +305,7 @@ And that's literally it for Muscle. The `--threads` and `--accurate` flags have 
 
 #### The simplest execution of MAFFT results from the following usage:
 ```
-python -i bin/Align/Input -o bin/Align/Output -a mafft
+python Align.py -i bin/Align/Input -o bin/Align/Output -a mafft
 ```
 When the `-a mafft` option is used as above, MAFFT is executed using the following command-line equivalent:
 
@@ -318,9 +318,9 @@ This uses the auto select setting of MAFFT.
 #### The `--threads` flag can be used to increase the number of threads for MAFFT. 
 For example:
 ```
-python -i bin/Align/Input -o bin/Align/Output -a mafft --threads 8
+python Align.py -i bin/Align/Input -o bin/Align/Output -a mafft --threads 8
 ```
-would result in MAFFT being executed using the following command-line equivalent:
+The above `Align.py` command would result in MAFFT being executed using the following command-line equivalent:
 
 ```
 mafft --thread 8 --auto [input fasta] > [output alignment]
@@ -329,9 +329,9 @@ mafft --thread 8 --auto [input fasta] > [output alignment]
 #### Using the `--accurate` flag changes the implementation of MAFFT to the FFT-NS-i algorithm. 
 For example:
 ```
-python -i bin/Align/Input -o bin/Align/Output -a mafft --threads 8 --accurate
+python Align.py -i bin/Align/Input -o bin/Align/Output -a mafft --threads 8 --accurate
 ```
-would result in MAFFT being executed using the following command-line equivalent:
+The above `Align.py` command would result in MAFFT being executed using the following command-line equivalent:
 
 ```
 mafft --thread 8 --retree 2 --maxiterate 1000 [input fasta] > [output alignment]
@@ -343,7 +343,7 @@ And that's it for MAFFT options (so far!).
 
 #### The simplest execution of MAFFT results from the following usage:
 ```
-python -i bin/Align/Input -o bin/Align/Output -a clustalo
+python Align.py -i bin/Align/Input -o bin/Align/Output -a clustalo
 ```
 When the `-a clustalo` option is used as above, MAFFT is executed using the following command-line equivalent:
 
@@ -356,9 +356,9 @@ This uses the auto select setting of Clustal-O.
 #### The `--threads` flag can be used to increase the number of threads for Clustal-O. 
 For example:
 ```
-python -i bin/Align/Input -o bin/Align/Output -a clustalo --threads 8
+python Align.py -i bin/Align/Input -o bin/Align/Output -a clustalo --threads 8
 ```
-would result in Clustal-O being executed using the following command-line equivalent:
+The above `Align.py` command would result in Clustal-O being executed using the following command-line equivalent:
 
 ```
 clustalo -i [input fasta] -o [output alignment] --auto -v --threads=8 --output-order=tree-order --force
@@ -367,9 +367,9 @@ clustalo -i [input fasta] -o [output alignment] --auto -v --threads=8 --output-o
 #### Using the `--accurate` flag changes the implementation of Clustal-O to allow the guide-tree and HMM to each undergo 5 iterations. It also changes the cluster-size. 
 For example:
 ```
-python -i bin/Align/Input -o bin/Align/Output -a clustalo --threads 8 --accurate
+python Align.py -i bin/Align/Input -o bin/Align/Output -a clustalo --threads 8 --accurate
 ```
-would result in Clustal-O being executed using the following command-line equivalent:
+The above `Align.py` command would result in Clustal-O being executed using the following command-line equivalent:
 
 ```
 clustalo -i [input fasta] -o [output alignment] --full --full-iter --iter=5 -v --threads=8 --cluster-size=500 --output-order=tree-order --force
