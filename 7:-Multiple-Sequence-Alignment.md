@@ -212,7 +212,7 @@ If ultra-large alignments (>5,000 sequences) need to be made then other alignmen
 
 ## Align.py <a name="A"></a>
 
-The `Align.py` module can be used to perform multiple sequence alignment for a directory of unaligned fasta files using *Clustal-O**, **MAFFT**, **Muscle**, and **MACSE**. `Align.py` is designed to work with a directory of locus-specific fasta files. To be recognized, the input fasta files should be labeled as `NAME.fasta` or `NAME.fa`. The `NAME` portion should not contain any periods or spaces, but can contain underscores (but see special case for paired MACSE alignments below). 
+The `Align.py` module can be used to perform multiple sequence alignment for a directory of unaligned fasta files using **Clustal-O**, **MAFFT**, **Muscle**, and **MACSE**. `Align.py` is designed to work with a directory of locus-specific fasta files. To be recognized, the input fasta files should be labeled as `NAME.fasta` or `NAME.fa`. The `NAME` portion should not contain any periods or spaces, but can contain underscores (but see special case for paired MACSE alignments below). 
 
 The `-a ` flag determines which alignment method(s) are used:
 
