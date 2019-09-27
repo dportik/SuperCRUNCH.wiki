@@ -56,7 +56,7 @@ For the species-level supermatrix, a representative sequence must be selected fo
 
 + `-m `: The required `-m ` flag sets a minimum base pair length required to keep sequences. That is, for any sequence to be selected using the `-f length` or `-f translate` method, it must be longer than the base pair value set by the `-m ` flag. If no sequences are long enough, the taxon will be excluded for that locus. 
 
-+ `--randomize`: This option will change how sequences are initially sorted, resulting in a random choice for sequence selection. When used with `-f length`, a random sequence will be selected from the set available, but that sequence must be greater than the minimum base pair length set by the `-m ` flag. When used with `-f translate`, a random sequence will be selected from only the sequences which pass translation, but that sequence must be greater than the minimum base pair length set by the `-m ` flag.
++ `--randomize`: This option will change how sequences are initially sorted, resulting in a random choice for sequence selection. When used with `-f length`, a random sequence will be selected from the set available, but that sequence must be greater than the minimum base pair length set by the `-m ` flag. When used with `-f translate`, a random sequence will be selected from only the sequences which pass translation, but that sequence must be greater than the minimum base pair length set by the `-m ` flag. **The randomize option can be used to generate different permutations of the supermatrix, otherwise the same supermatrix will be recovered every time using a specific combination of the `-f` and `-m` flags. These different sequence combinations for the supermatrix can be used to test the robustness of species relationships.**
 
 + `--vouchered`: If this flag is used, only sequences that have a voucher tag will be considered for the above filtering options. The voucher field is present in the original description line (`voucher`, `isolate`, or `strain`), and produces a `Voucher_[ID]` tag in the description line during the `Parse_Loci.py` module. This is generally not recommended for creating species-level supermatrices, but could be useful under certain circumstances.
 
@@ -156,9 +156,9 @@ python Filter_Seqs_and_Species.py -i Filter-seqs/Input/ -o Filter-seqs/Output/ -
 
 ### Outputs:
 
-Several outputs are created in the output directory specified. 
+Several outputs are created in the output directory specified. A directory called `/Results` is created, which contains several additional directories.
 
-+ **Directory** `/Accession-Number-Files` - For each locus, this directory contains two files: `NAME_accession_list_by_species.txt` and `NAME_accessions_for_BatchEntrez.txt`. 
++ **Directory** `/Results/Accession-Number-Files` - For each locus, this directory contains two files: `NAME_accession_list_by_species.txt` and `NAME_accessions_for_BatchEntrez.txt`. 
 
 The `NAME_accession_list_by_species.txt` file contains a list of accession numbers for all the sequences available for a given taxon. Here are the partial contents of such a file:
     
@@ -202,7 +202,7 @@ KT277937.1
 NC_028031.1
 ```
 
-+ **Directory** `/Taxon-Log-Files` - For each locus, this directory contains a summary file `NAME_species_log.txt` that contains the following columns: 
++ **Directory** `/Results/Taxon-Log-Files` - For each locus, this directory contains a summary file `NAME_species_log.txt` that contains the following columns: 
     + Taxon - The taxon name for this sequence.
     + Acession - The accession number of the sequence selected for this taxon (species-level supermatrix) or simply the sequence in that row (population-level dataset).
     + SeqLength - The length of the sequence corresponding to this accession number.
@@ -256,7 +256,7 @@ Callisaurus draconoides carmenensis	DQ001795.1	1076	yes	NA	17
 ```
 
 
-+ **Directory** `/Filtered-Fasta-Files` - For each locus, this directory contains a fasta file with the sequences that passed the sequence selection filtering. If the `-s oneseq` was used, the file will be called `NAME_oneseq.fasta`. If the `-s allseqs` option was used, the file will be called `NAME_allseqs.fasta`. These files should be used for the downstream steps.
++ **Directory** `/Results/Filtered-Fasta-Files` - For each locus, this directory contains a fasta file with the sequences that passed the sequence selection filtering. If the `-s oneseq` was used, the file will be called `NAME_oneseq.fasta`. If the `-s allseqs` option was used, the file will be called `NAME_allseqs.fasta`. These files should be used for the downstream steps.
 
 ---------------
 
@@ -508,33 +508,123 @@ Trachylepis sulcata AMB4782	GU931442.1	GU931487.1	GU931556.1	GU931624.1
 
 ## Calculating the Possible Number of Supermatrix Combinations <a name="CSC"></a>
 
+When creating a supermatrix, if each taxon had only one sequence per locus then the possible number of supermatrix combinations is one. If there are multiple sequences available per locus, then the number of possible combinations can be incredibly high. The `Infer_Supermatrix_Combinations.py` module can be used to calculate the exact number of sequence combinations for a given supermatrix, given a set of sequences available for filtering. In other words, it will tell you how many possible supermatrices can be constructed based on the starting sequences.
+
 ---------------
 
 ## Infer_Supermatrix_Combinations.py <a name="ISC"></a>
 
+A tool for calculating how many supermatrix combinations are available, given the number of filtered sequences available for each taxon for each locus. If all taxa have only one sequence available, the answer is one, but if taxa have multiple sequences available, this number will be extremely large. Relies on the `NAME_species_log.txt` files produced from the `Filter_Seqs_and_Species.py` module, which are located in the `Results/Taxon-Log-Files/` output directory, to calculate the number of sequences available per taxon. The log files for all loci should be present in the input directory for the calculation to be accurate. No output files are created, rather the information is logged to the screen. **Note - `Infer_Supermatrix_Combinations.py` is unable to process population-level vouchered datasets, it only works for the species/subspecies labels.**
+    
 ### Basic Usage:
 
 ```
-python 
+python -i <input directory>
 ```
 
 ### Argument Explanations:
 
 ##### `-i <path-to-directory>` or `--indir <path-to-directory>` 
 
-> **Required**: The full path to a directory which contains all the [locus]_species_log.txt files. This should be the Results/Taxon-Log-Files/ output directory from the `Filter_Seqs_and_Species.py` module.
+> **Required**: The full path to a directory which contains all the `NAME_species_log.txt` files. This should be the `Results/Taxon-Log-Files/` output directory from the `Filter_Seqs_and_Species.py` module.
 
 ### Example Usage:
 
 ```
-python 
+python Infer_Supermatrix_Combinations.py -i bin/07-Filter-seqs/Output/Results/Taxon-Log-Files 
 ```
-> Above command will .
+> Above command will use the `NAME_species_log.txt` files in the input directory to calculate the number of supermatrix combinations.
 
 ### Outputs:
 
-Several outputs are created in the output directory specified. 
+No outputs are created - the results are written to the screen. 
 
+Here is an example from a very large supermatrix:
+
+```
+Found 67 loci to examine.
+
+
+	Parsing information in 12S_extracted_contfiltered_species_log.txt
+	Parsing information in 16S_extracted_contfiltered_species_log.txt
+	Parsing information in ADNP_extracted_species_log.txt
+	Parsing information in AHR_extracted_species_log.txt
+	Parsing information in AKAP9_extracted_species_log.txt
+	Parsing information in AMEL_extracted_species_log.txt
+	Parsing information in BACH1_extracted_species_log.txt
+	Parsing information in BACH2_extracted_species_log.txt
+	Parsing information in BDNF_extracted_species_log.txt
+	Parsing information in BHLHB2_extracted_species_log.txt
+	Parsing information in BMP2_extracted_species_log.txt
+	Parsing information in CAND1_extracted_species_log.txt
+	Parsing information in CARD4_extracted_species_log.txt
+	Parsing information in CILP_extracted_species_log.txt
+	Parsing information in CMOS_extracted_species_log.txt
+	Parsing information in CO1_extracted_species_log.txt
+	Parsing information in CXCR4_extracted_species_log.txt
+	Parsing information in CYTB_extracted_species_log.txt
+	Parsing information in DLL1_extracted_species_log.txt
+	Parsing information in DNAH3_extracted_species_log.txt
+	Parsing information in ECEL1_extracted_species_log.txt
+	Parsing information in ENC1_extracted_species_log.txt
+	Parsing information in EXPH5_extracted_species_log.txt
+	Parsing information in FSHR_extracted_species_log.txt
+	Parsing information in FSTL5_extracted_species_log.txt
+	Parsing information in GALR1_extracted_species_log.txt
+	Parsing information in GHSR_extracted_species_log.txt
+	Parsing information in GPR37_extracted_species_log.txt
+	Parsing information in HLCS_extracted_species_log.txt
+	Parsing information in INHIBA_extracted_species_log.txt
+	Parsing information in KIAA2018_extracted_species_log.txt
+	Parsing information in KIF24_extracted_species_log.txt
+	Parsing information in LRRN1_extracted_species_log.txt
+	Parsing information in LZTS1_extracted_species_log.txt
+	Parsing information in MC1R_extracted_species_log.txt
+	Parsing information in MKL1_extracted_species_log.txt
+	Parsing information in MLL3_extracted_species_log.txt
+	Parsing information in MSH6_extracted_species_log.txt
+	Parsing information in MXRA5_extracted_species_log.txt
+	Parsing information in ND1_extracted_species_log.txt
+	Parsing information in ND2_extracted_species_log.txt
+	Parsing information in ND4_extracted_species_log.txt
+	Parsing information in NGFB_extracted_species_log.txt
+	Parsing information in NKTR_extracted_species_log.txt
+	Parsing information in NOS1_extracted_species_log.txt
+	Parsing information in NT3_extracted_species_log.txt
+	Parsing information in PDC_extracted_species_log.txt
+	Parsing information in PNN_extracted_species_log.txt
+	Parsing information in PRLR_extracted_species_log.txt
+	Parsing information in PTGER4_extracted_species_log.txt
+	Parsing information in PTPN_extracted_species_log.txt
+	Parsing information in R35_extracted_species_log.txt
+	Parsing information in RAG1p1_extracted_species_log.txt
+	Parsing information in RAG1p2_extracted_species_log.txt
+	Parsing information in RAG2_extracted_species_log.txt
+	Parsing information in REV3L_extracted_species_log.txt
+	Parsing information in RHO_extracted_species_log.txt
+	Parsing information in SLC30A1_extracted_species_log.txt
+	Parsing information in SLC8A1_extracted_species_log.txt
+	Parsing information in SLC8A3_extracted_species_log.txt
+	Parsing information in SNCAIP_extracted_species_log.txt
+	Parsing information in SOCS5_extracted_species_log.txt
+	Parsing information in TRAF6_extracted_species_log.txt
+	Parsing information in UBN1_extracted_species_log.txt
+	Parsing information in VCPIP_extracted_species_log.txt
+	Parsing information in ZEB2_extracted_species_log.txt
+	Parsing information in ZFP36L1_extracted_species_log.txt
+
+
+Found 59,219 total sequences for 1,426 taxa.
+
+
+Number of possible supermatrix combinations (unwieldy integer) = 9,155,211,937,028,784,139,400,729,807,279,775,488,020,851,133,423,680,100,069,848,449,615,916,157,495,787,793,718,608,810,311,404,937,233,000,214,247,836,252,455,768,476,628,861,064,620,200,711,350,158,661,811,743,694,197,397,688,387,145,249,835,198,884,996,018,769,083,230,608,987,218,568,872,312,142,336,848,250,842,612,365,321,530,772,903,030,234,569,416,127,858,213,723,379,748,832,537,328,917,920,565,791,037,157,172,944,443,004,391,099,462,043,175,267,678,305,264,769,042,131,976,141,366,968,096,832,712,391,298,765,975,927,494,157,940,235,330,313,905,291,769,437,463,196,103,934,323,818,989,284,191,519,710,411,868,781,740,939,402,237,791,189,661,891,854,367,398,490,891,577,453,810,697,124,756,345,828,950,561,902,614,727,247,462,339,434,248,981,829,916,772,790,684,231,918,401,408,679,804,593,518,264,530,597,506,699,156,559,180,838,083,697,452,342,693,019,916,934,095,427,926,284,239,186,778,760,537,631,648,689,778,685,028,875,780,934,811,195,903,383,297,325,404,674,321,132,173,191,772,706,976,318,676,694,222,478,165,122,633,462,198,760,623,367,676,347,049,039,942,766,779,185,599,670,242,800,590,746,443,028,479,628,344,624,129,788,986,052,267,044,293,545,467,128,252,676,303,437,334,660,672,457,382,059,030,736,971,425,711,493,163,346,019,711,361,032,544,725,739,717,915,551,166,357,417,654,655,771,689,510,332,660,513,586,187,033,518,591,298,795,741,174,413,719,973,333,787,649,349,315,999,314,507,241,608,217,798,993,354,659,849,179,712,089,626,837,565,629,250,942,040,077,001,508,191,915,175,670,077,378,115,091,776,926,928,482,860,747,377,191,043,304,997,916,940,735,024,551,373,227,109,328,366,639,344,090,890,543,448,467,140,380,695,265,233,745,430,615,945,648,409,727,981,469,031,706,286,879,836,149,901,114,757,957,593,600,527,674,727,143,180,796,022,929,116,545,586,123,339,554,137,359,960,085,564,193,538,396,534,200,757,633,184,200,669,679,266,085,615,357,765,708,228,346,907,859,684,495,445,211,346,974,768,841,479,305,103,785,350,888,613,151,991,051,292,954,691,705,073,714,299,347,256,083,000,951,211,085,722,425,097,834,216,271,773,699,005,376,686,144,260,411,771,234,840,626,714,359,270,153,124,657,096,088,661,332,547,307,732,121,596,668,803,070,074,096,449,199,006,045,247,706,986,924,718,606,717,585,336,204,217,255,444,742,327,718,898,432,886,194,233,760,704,248,970,931,681,940,763,022,191,757,491,596,631,731,120,222,921,779,768,634,166,891,835,935,791,116,498,217,263,382,315,692,521,267,910,732,306,133,095,900,014,405,539,127,600,704,170,287,276,712,651,906,937,442,866,872,818,288,101,368,989,453,287,779,969,318,819,898,191,343,359,904,988,879,067,810,763,926,073,380,355,658,042,061,087,634,040,016,432,163,443,052,335,929,991,158,397,475,416,986,689,641,305,337,653,559,321,620,263,933,413,094,202,049,855,727,193,018,278,271,867,141,665,326,736,449,502,598,153,467,584,350,105,687,056,319,894,338,714,617,001,215,119,927,747,047,282,846,350,464,508,644,061,072,057,356,052,375,610,897,167,524,000,976,693,378,953,815,577,177,018,947,825,769,466,688,174,297,878,405,414,929,748,731,885,698,125,477,079,134,891,381,149,885,821,579,355,476,251,275,796,728,042,602,310,223,150,781,666,995,693,268,999,220,016,697,340,239,326,593,524,625,965,198,899,500,437,113,743,375,571,212,933,192,821,896,601,719,186,689,705,541,886,040,385,798,403,663,116,845,223,343,872,067,947,547,542,713,178,802,957,834,364,493,489,291,999,989,116,740,589,281,208,790,782,373,145,513,713,699,734,975,346,637,798,772,073,453,971,876,231,105,322,349,886,484,465,571,212,532,870,605,116,947,646,621,165,966,290,219,238,774,388,367,531,756,483,014,845,991,343,688,549,851,631,099,727,693,531,221,675,011,436,766,560,256,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000.
+
+
+Number of possible supermatrix combinations (scientific notation) = 9.16E+3219, or 9.16*10^3219.
+
+```
+
+That's an insane number.
 
 -----------
 
