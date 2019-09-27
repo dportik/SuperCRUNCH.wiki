@@ -300,9 +300,9 @@ python Parse_Loci.py -i bin/Loci/Merged.fasta -l bin/Loci/locus_search_terms.txt
 
 Several outputs are created in the output directory specified. 
 
-+ Directory `/Parsed-Fasta-Files` - This folder contains fasta files for all loci included in the locus search terms file, for which at least one sequence was found. 
-+ `[NAME].sql.db` - The SQL database produced from the input fasta file `NAME.fasta`.
-+ Directory `/Summary-File` - This folder contains a single file called `Loci_Record_Counts.txt`. This is a log file summarizing the number of records written per locus. An example of the contents of this file is shown below:
++ **Directory** `/Parsed-Fasta-Files` - This folder contains fasta files for all loci included in the locus search terms file, for which at least one sequence was found. 
++ **File** `[NAME].sql.db` - The SQL database produced from the input fasta file `NAME.fasta`.
++ **Directory** `/Summary-File` - This folder contains a single file called `Loci_Record_Counts.txt`. This is a log file summarizing the number of records written per locus. An example of the contents of this file is shown below:
 
 ```
 Locus_Name	Records_Written
