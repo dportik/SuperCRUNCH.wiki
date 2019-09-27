@@ -168,6 +168,7 @@ Acanthosaura crucigera	AB031963.1
 Acanthosaura lepidogaster	KR092427.1
 Agama impalearis	AB271238.1, KT005791.1
 Amblyrhynchus cristatus	KR350814.1, KR350815.1, KR350816.1, KR350817.1, KR350823.1, KR350824.1, KR350825.1, KR350826.1, KR350827.1, KR350828.1, KR350829.1, KR350830.1, KR350831.1, KR350832.1, KR350833.1, KR350834.1, KR350835.1, KR350836.1, KR350837.1, KT277937.1, NC_028031.1
+
 ```
 
     + The `LOCUS_accessions_for_BatchEntrez.txt` file contains a simple list of all accession numbers for all the sequences available for all taxa. Here are the partial contents of such a file:
