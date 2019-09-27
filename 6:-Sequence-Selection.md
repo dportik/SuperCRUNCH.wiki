@@ -379,10 +379,21 @@ Organizing GenBank accession numbers for large projects can be exceptionally cha
 
 ## Make_Acc_Table.py <a name="MAT"></a>
 
+The `Make_Acc_Table.py` module is a tool for extracting taxon and accession number information from a directory of fasta files, for the purpose of creating a table of GenBank accession numbers.
+
+A comprehensive list of taxa is collected across all fasta files in the directory. The taxon names recovered are two-part by default (e.g., Genus species). To include three-part names (e.g., Genus species subspecies), the optional `-s` flag can be used. This requires the full path to a taxon names file. This taxon names file can contain a mix of two-part and three-part names, and can be the same file used for earlier steps, but only the three-part names are used to aid the searches in `Make_Acc_Table.py`. If this is a vouchered data set (produced from the  `Filter_Seqs_and_Species.py` module using the `--voucherize` option), the `--voucherize` flag should also be used here to construct the taxon labels with the voucher information present. This will produce an accession table where each entry is a taxon + voucher label, rather than just  a taxon label. Examples of both types are shown below. If a vouchered data set is run without the `--voucherize` flag, an error will be thrown indicating duplicate taxon labels are present within a single fasta file, or that multiple sequences are available for the taxon.
+
+The final table is written with species, subspecies, or vouchered specimen labels in the first column (sorted alphabetically) and the remaining columns represent the loci (also sorted alphabetically by fasta file name). The rows will either be filled with accession numbers if the sequence is present, or with dashes if there is missing data.
+
+This tool can be used on unaligned or aligned fasta files, as long as they contain full description lines for sequences.
+
+`Make_Acc_Table.py` is designed to work with a directory of locus-specific fasta files. To be recognized, the input fasta files should be labeled as `NAME.fasta` or `NAME.fa`. The `NAME` portion should not contain any periods or spaces, but can contain underscores. 
+
+
 ### Basic Usage:
 
 ```
-python 
+python -i <input directory> -o <output directory> 
 ```
 
 ### Argument Explanations:
@@ -406,13 +417,92 @@ python
 ### Example Usage:
 
 ```
-python 
+python Make_Acc_Table.py -i bin/Acc-table/Input -o bin/Acc-table/Output
 ```
-> Above command will .
+> Above command will create an accession table from all fasta files present in `bin/Acc-table/Input` and write the outputs to the designated output directory. By default, subspecies labels will be ignored.
+
+```
+python Make_Acc_Table.py -i bin/Acc-table/Input -o bin/Acc-table/Output -s bin/Acc-table/Taxon-list.txt
+```
+> Above command will create an accession table from all fasta files present in `bin/Acc-table/Input` and write the outputs to the designated output directory. The taxon labels will include any subspecies labels present in the file `Taxon-list.txt`.
+
+```
+python Make_Acc_Table.py -i bin/Acc-table/Input -o bin/Acc-table/Output --voucherize
+```
+> Above command will create an accession table from all fasta files present in `bin/Acc-table/Input` and write the outputs to the designated output directory. The taxon labels will include the voucher codes, so that the same species can be represented by many uniquely labeled samples. 
+
 
 ### Outputs:
 
-Several outputs are created in the output directory specified. 
+Several outputs are created in the output directory specified:
+
++ **File** `Taxon_Summary.txt` - A two-column file which contains the taxon label and the number of sequences present in the supermatrix. In other words, the taxon and the number of loci for that taxon.
+
+Example output for a species-level supermatrix dataset:
+```
+Taxon	Loci
+Acanthocercus_adramitanus	4
+Acanthocercus_annectens	6
+Acanthocercus_atricollis	6
+Acanthocercus_cyanogaster	6
+Acanthocercus_yemensis	8
+Acanthosaura_armata	7
+Acanthosaura_capra	2
+Acanthosaura_crucigera	5
+Acanthosaura_lepidogaster	44
+```
+Example output for a population-level vouchered dataset:
+```
+Taxon	Loci
+Trachylepis_aurata_ZFMK75837	4
+Trachylepis_aurata_ZFMK84085	4
+Trachylepis_punctulata_MBUR00322	4
+Trachylepis_punctulata_MCZA38906	4
+Trachylepis_punctulata_MCZA38924	4
+Trachylepis_sulcata_AMB4288	4
+Trachylepis_sulcata_AMB4291	1
+Trachylepis_sulcata_AMB4596	4
+Trachylepis_sulcata_AMB4620	4
+Trachylepis_sulcata_AMB4693	3
+Trachylepis_sulcata_AMB4766	4
+Trachylepis_sulcata_AMB4767	4
+Trachylepis_sulcata_AMB4782	4
+```
+
++ **File** `GenBank_Accession_Table.txt` - The actual table of taxa and accession numbers.
+
+Example output for a species-level supermatrix dataset:
+```
+Taxon	12S	16S	ADNP	AHR	AKAP9	BACH1
+Acanthocercus adramitanus	-	KU097507.1	-	-	-	-
+Acanthocercus annectens	-	JX668129.1	-	-	-	-
+Acanthocercus atricollis	-	JX668132.1	-	-	-	-
+Acanthocercus cyanogaster	-	JX668135.1	-	-	-	-
+Acanthocercus yemensis	-	JX668140.1	-	-	-	-
+Acanthosaura armata	AB266452.1	AB266452.1	-	-	-	-
+Acanthosaura capra	-	-	-	-	-	-
+Acanthosaura crucigera	AB031963.1	MG935713.1	-	-	-	-
+Acanthosaura lepidogaster	KR092427.1	KR092427.1	JF818219.1	JF818274.1	JF805815.1	JF805886.1
+```
+
+Example output for a population-level vouchered dataset:
+```
+Taxon	EXPH5_extracted_allseqs	KIF24_extracted_allseqs	ND2_extracted_allseqs	RAG1_extracted_allseqs	
+Trachylepis aurata ZFMK75837	GU931406.1	GU931476.1	GU931545.1	GU931613.1
+Trachylepis aurata ZFMK84085	GU931407.1	GU931477.1	GU931546.1	GU931614.1
+Trachylepis punctulata MBUR00322	GU931414.1	GU931543.1	GU931612.1	GU931679.1
+Trachylepis punctulata MCZA38906	GU931413.1	GU931542.1	GU931611.1	GU931678.1
+Trachylepis punctulata MCZA38924	GU931415.1	GU931541.1	GU931610.1	GU931677.1
+Trachylepis sulcata AMB4288	HQ829667.1	HQ829699.1	HQ829735.1	HQ829771.1
+Trachylepis sulcata AMB4291	-	-	HQ829736.1	-
+Trachylepis sulcata AMB4596	GU931439.1	GU931483.1	GU931552.1	GU931620.1
+Trachylepis sulcata AMB4620	GU931440.1	GU931484.1	GU931553.1	GU931621.1
+Trachylepis sulcata AMB4693	-	HQ829700.1	HQ829737.1	HQ829772.1
+Trachylepis sulcata AMB4766	GU931437.1	GU931485.1	GU931554.1	GU931622.1
+Trachylepis sulcata AMB4767	GU931438.1	GU931486.1	GU931555.1	GU931623.1
+Trachylepis sulcata AMB4782	GU931442.1	GU931487.1	GU931556.1	GU931624.1
+```
+
 
 ---------------
 
