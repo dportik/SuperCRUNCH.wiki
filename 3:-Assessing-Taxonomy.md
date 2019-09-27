@@ -114,8 +114,8 @@ python Fasta_Get_Taxa.py -i bin/FastaSet/ -o bin/FastaSet/Output/ --numerical
 
 Two output files are created in the specified output directory, including:
 
-+ `Species_Names.txt`: List of unique two-part names constructed from record descriptions. If records are labeled correctly this should correspond to the genus and species. This file should be inspected.
-+ `Subspecies_Names.txt`: List of unique three-part names constructed from record descriptions. If records actually contain subspecies labels they will be captured in this list, however if the records only contain a typical species (two-part) names then spurious names may be produced. This file should be VERY carefully inspected. If the `--numerical` flag is used, the third component may also be museum or field codes, or other alpha-numerical identifiers.
++ **File** `Species_Names.txt`: List of unique two-part names constructed from record descriptions. If records are labeled correctly this should correspond to the genus and species. This file should be inspected.
++ **File** `Subspecies_Names.txt`: List of unique three-part names constructed from record descriptions. If records actually contain subspecies labels they will be captured in this list, however if the records only contain a typical species (two-part) names then spurious names may be produced. This file should be VERY carefully inspected. If the `--numerical` flag is used, the third component may also be museum or field codes, or other alpha-numerical identifiers.
 
 
 ---------------
@@ -176,16 +176,16 @@ python Taxa_Assessment.py -i bin/Analysis/Start_Seqs.fasta -t bin/Analysis/Taxa_
 ### Outputs
 
 Two output fasta files are written to the specified output directory: 
-+ `Matched_Taxa.fasta` - A fasta file containing only records with matched taxon names.
-+ `Unmatched_Taxa.fasta` - A fasta file containing only records with invalid taxon names (those that couldn't be matched to a name in the taxon list). 
++ **File** `Matched_Taxa.fasta` - A fasta file containing only records with matched taxon names.
++ **File** `Unmatched_Taxa.fasta` - A fasta file containing only records with invalid taxon names (those that couldn't be matched to a name in the taxon list). 
 
 In addition, the accession numbers of the records in each file are written to the following files:
-+ `Matched_Records_Accession_Numbers.log`
-+ `Unmatched_Records_Accession_Numbers.log`
++ **File** `Matched_Records_Accession_Numbers.log`
++ **File** `Unmatched_Records_Accession_Numbers.log`
 
 Two log files are written which contain lists of the matched or unmatched names: 
-+ `Matched_Taxon_Names.log`
-+ `Unmatched_Taxon_Names.log`
++ **File** `Matched_Taxon_Names.log`
++ **File** `Unmatched_Taxon_Names.log`
 
 The `Unmatched_Taxon_Names.log` file can be used to create the replacement names file needed to relabel taxa in the `Rename_Merge.py` script. 
 
@@ -405,10 +405,10 @@ python Rename_Merge.py -i bin/02-Taxon-assess/Unmatched_Taxa.fasta -r bin/03-Ren
 
 ### Outputs:
 
-+ `Renamed.fasta` - A fasta file with sequence records that have been successfully relabeled. 
-+ `Renaming_Summary.txt` - A tab-delimited text file that summarizes the number of records that were relabeled for each name pair supplied.
-+ `Rename-Merge.sql.db` - The SQL database constructed from the input fasta file to perform the search and relabeling steps. 
-+ `Merged.fasta` - A fasta file of relabeled sequence records and the records of the fasta file specified by the `-m ` flag. This file is created only if the `-m ` flag is used.
++ **File** `Renamed.fasta` - A fasta file with sequence records that have been successfully relabeled. 
++ **File** `Renaming_Summary.txt` - A tab-delimited text file that summarizes the number of records that were relabeled for each name pair supplied.
++ **File** `Rename-Merge.sql.db` - The SQL database constructed from the input fasta file to perform the search and relabeling steps. 
++ **File** `Merged.fasta` - A fasta file of relabeled sequence records and the records of the fasta file specified by the `-m ` flag. This file is created only if the `-m ` flag is used.
 
 ### Examples of relabeling 
 
