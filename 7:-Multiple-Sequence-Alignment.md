@@ -219,12 +219,11 @@ The `Align.py` module can be used to perform multiple sequence alignment for a d
 
 The `-a ` flag determines which alignment method(s) are used:
 
-+ `-a clustalo` - Runs Clustal-O. An executable called `clustalo` must be installed in path.
-+ `-a mafft` - Runs MAFFT. An executable called `mafft` must be installed in path.
-+ `-a muscle` - Runs Muscle. An executable called `muscle` must be installed in path.
-+ `-a all` - Runs Clustal-O, MAFFT, and Muscle sequentially. Executables called `clustalo`, `mafft`, and `muscle` must be installed in path.
-+ `-a macse` - Runs MACSE. The full path to a MACSE jar file must be specified with the `--mpath` flag, and the translation table must be specified using the `--table` flag. The optional `--mem`, and `--pass_fail` flags can also be used with the MACSE alignment method. These usages are explained in the Alignment Methods Implementation section below.
-
++ `-a clustalo` - Runs Clustal-O. An executable called `clustalo` must be installed in path. See the [Clustal-O Usage](#CL) section for implementation details. 
++ `-a mafft` - Runs MAFFT. An executable called `mafft` must be installed in path. See the [MAFFT Usage](#MAF) section for implementation details.
++ `-a muscle` - Runs Muscle. An executable called `muscle` must be installed in path. See the [Muscle Usage](#MU) section for implementation details.
++ `-a all` - Runs Clustal-O, MAFFT, and Muscle sequentially. Executables called `clustalo`, `mafft`, and `muscle` must be installed in path. 
++ `-a macse` - Runs MACSE. The full path to a MACSE jar file must be specified with the `--mpath` flag, and the translation table must be specified using the `--table` flag. The optional `--mem`, and `--pass_fail` flags can also be used with the MACSE alignment method. See the [MACSE Usage](#MAC) section for implementation details.
 
 
 ### Basic Usage:
