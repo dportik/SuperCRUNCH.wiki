@@ -7,7 +7,10 @@
     + [Coding_Translation_Tests.py](#CTT)
 + [Perform Multiple Sequence Alignment](#MSA)
     + [Align.py](#A)
-
+        + [Muscle Usage](#MU)
+        + [MAFFT Usage](#MAF)
+        + [Clustal-O Usage](#CL)
+        + [MACSE Usage](#MAC)
 
 ---------------
 
@@ -287,7 +290,7 @@ Outputs are created in the output directory specified, and depend on the alignme
 Unless changed, the aligment methods will either run under the default settings (Muscle) or the auto select settings (MAFFT, Clustal-O). The optional `--threads` and `--accurate` flags can be used for MAFFT and Clustal-O, but not for Muscle. These alignment method implementations, along with all the MACSE options, are explained in detail below.
 
 
-### Muscle
+### Muscle Usage <a name="MU"></a>
 
 #### The simplest execution of Muscle results from the following usage:
 ```
@@ -301,7 +304,7 @@ muscle -in [input fasta] -out [output alignment]
 
 And that's literally it for Muscle. The `--threads` and `--accurate` flags have no effect on Muscle.
 
-### MAFFT
+### MAFFT Usage <a name="MAF"></a>
 
 #### The simplest execution of MAFFT results from the following usage:
 ```
@@ -339,7 +342,7 @@ mafft --thread 8 --retree 2 --maxiterate 1000 [input fasta] > [output alignment]
 
 And that's it for MAFFT options (so far!).
 
-### Clustal-O
+### Clustal-O Usage <a name="CL"></a>
 
 #### The simplest execution of MAFFT results from the following usage:
 ```
@@ -377,11 +380,11 @@ clustalo -i [input fasta] -o [output alignment] --full --full-iter --iter=5 -v -
 
 And that's it for Clustal-O options (so far!).
 
-### MACSE
+### MACSE Usage <a name="MAC"></a>
 
 MACSE is a translation aligner and can be using with any set of coding sequences. One of the major benefits of using MACSE is that it aligns coding nucleotide sequences with respect to their amino-acid translation while allowing those sequences to contain multiple frameshifts and/or stop codons. There are two main ways that MACSE can be run using the `Align.py` module:
-+ Single alignment - Takes a single set of sequences and performs translation alignment. This requires a single input fasta file.
-+ Dual alignment - Takes a set of high quality sequences and a set of lower quality sequences (containing frameshifts and/or stop codons) and performs a translation alignment using different parameter settings. This requires two input fasta files, one containing the high quality sequences and the other containing the lower quality sequences. Although it is possible to include a mix of higher and lower quality sequences and run the single alignment option, it will apply the same set of parameters to all sequences. This can result in lower quality alignments if there are many sequences with errors. The dual alignment performs much better in this circumstance.
++ **Single alignment** - Takes a single set of sequences and performs translation alignment. This requires a single input fasta file.
++ **Dual alignment** - Takes a set of high quality sequences and a set of lower quality sequences (containing frameshifts and/or stop codons) and performs a translation alignment using different parameter settings. This requires two input fasta files, one containing the high quality sequences and the other containing the lower quality sequences. Although it is possible to include a mix of higher and lower quality sequences and run the single alignment option, it will apply the same set of parameters to all sequences. This can result in lower quality alignments if there are many sequences with errors. The dual alignment performs much better in this circumstance.
 
 For both options, all sequences must begin in the same reading frame and must have complete final codons. For the dual alignment option, this requires identifying higher and lower quality sequences and putting them in two different fasta files. The [Coding_Translation_Tests.py](#CTT) module automates all of these tasks, preparing all of the necessary input files for running MACSE. 
 
@@ -450,7 +453,7 @@ java -jar -Xmx10g bin/programs/macse_v2.03.jar -prog alignSequences -gc_def 2 -s
 
 #### Automatically detect single or dual alignment
 
-The [Coding_Translation_Tests.py](#CTT) module produces `NAME_Passed.fasta` and `NAME_Failed.fasta` files in separate directories, and will only create a `NAME_Failed.fasta` file for a locus if there are sequences that fail translation. With a handful of loci, it is easy to determine which would require dual alignment (the locus has a corresponding `NAME_Passed.fasta` AND `NAME_Failed.fasta` file) and which can be run using single alignment (the locus ONLY has a corresponding `NAME_Passed.fasta` file). However, with dozens or hundreds of loci, it is not easy to find file pairs. To overcome this issue, the `--pass_fail` option will automatically determine whether a single or paired alignment should be created for a given locus. To use this feature, you can simply 
+The [Coding_Translation_Tests.py](#CTT) module produces `NAME_Passed.fasta` and `NAME_Failed.fasta` files in separate directories, and will only create a `NAME_Failed.fasta` file for a locus if there are sequences that fail translation. Thus, not all loci will produce a corresponding `NAME_Passed.fasta` and `NAME_Failed.fasta` file, many may only produce a `NAME_Passed.fasta`(meaning no sequence failed translation). The latter results in a `NAME_Passed.fasta` in the `Translation-Passed-Seqs` directory, but no `NAME_Failed.fasta` in the `Translation-Failed-Seqs` directory. To identify loci requiring dual alignment, one could look in each directory to see if both files were writted. With a handful of loci, it is relatively easy to do this and determine which loci would require dual alignment (the locus has a corresponding `NAME_Passed.fasta` AND `NAME_Failed.fasta` file), and which can be run using single alignment (the locus ONLY has a corresponding `NAME_Passed.fasta` file). However, with dozens or hundreds of loci, this task becomes burdensome or impossible. To overcome this issue, the `--pass_fail` option can automatically determine whether a single alignment or dual alignment should be carried out for a given locus. To use this feature, you can simply 
 copy and paste all of the fasta files from the `Translation-Failed-Seqs` directory and the  `Translation-Passed-Seqs` directory to an input directory for `Align.py`. 
 
 To illustrate how this works, let's first look at an example output from the [Coding_Translation_Tests.py](#CTT) module:
@@ -482,7 +485,7 @@ Coding-tests
 │		├── FSTL5_extracted_oneseq_Adjusted_Passed.fasta
 │		└── KIF24_extracted_oneseq_Adjusted_Passed.fasta
 ```
-In the above example, there were five loci used to perform translation tests. Of those five, two of the loci (ADNP, KIF24) did not have any sequences fail translation. These loci have `NAME_Passed.fasta` files in the `Translation-Passed-Seqs` directory, but do not have any `NAME_Failed.fasta` files in the `Translation-Failed-Seqs` directory. Three of the loci (BDNF, EXPH5, FSTL5) had some sequences that failed translation, and therefore each of these loci has a `NAME_Passed.fasta` and a `NAME_Failed.fasta` file in the relevant directory.
+In the above example, there were five loci used to perform translation tests. Of those five, two of the loci (ADNP, KIF24) did not have any sequences that failed translation. These two loci have a `NAME_Passed.fasta` file in the `Translation-Passed-Seqs` directory, but do not have a `NAME_Failed.fasta` file in the `Translation-Failed-Seqs` directory. Three of the loci (BDNF, EXPH5, FSTL5) had some sequences that failed translation, and therefore each of these loci has a `NAME_Passed.fasta` and a `NAME_Failed.fasta` file in the relevant directory.
 
 You can copy all of the files from the `Translation-Passed-Seqs` directory and the `Translation-Failed-Seqs` directory into an input directory for `Align.py`:
 
@@ -498,11 +501,15 @@ Align│
 │	├── FSTL5_extracted_oneseq_Adjusted_Passed.fasta  <- Pass/Fail combo
 │	└── KIF24_extracted_oneseq_Adjusted_Passed.fasta  <- Pass only!
 ```
-The `NAME_Passed.fasta` and `NAME_Failed.fasta` file naming scheme must be used for the automatic detection to work. Then the following command can be used:
+
+The `NAME_Passed.fasta` and `NAME_Failed.fasta` file naming scheme must be used for the automatic detection feature to work. Then the following command can be used:
+
 ```
 python Align.py -i bin/Align/macse-input -o bin/Align/macse-output -a macse --mpath bin/programs/macse_v2.03.jar --table standard --pass_fail
 ```
+
 The program will automatically identify which loci are represented by only `NAME_Passed.fasta` files, and which loci are represented by both `NAME_Passed.fasta` and `NAME_Failed.fasta` files. For loci that are found with pass only files, the following will be executed:
+
 ```
 java -jar -Xmx1g bin/programs/macse_v2.03.jar -prog alignSequences -gc_def 1 -seq [NAME_Passed.fasta] 
 ```
@@ -513,7 +520,9 @@ For loci that are found with pass and fail files, the following will be executed
 java -jar -Xmx10g bin/programs/macse_v2.03.jar -prog alignSequences -gc_def 1 -seq [NAME_Passed.fasta] -seq_lr [NAME_Failed.fasta]
 ```
 
-This feature will remove any need to find file pairs on your own - you can simply copy/paste the relevant outputs from the [Coding_Translation_Tests.py](#CTT) module and begin alignments immediately! The optional `--mem` and `--accurate` flags will work the same as described above for the single and dual alignments, and can be used with this auto-detect feature. 
+This feature will remove any need to manually identify file pairs - you can simply copy/paste the relevant outputs from the [Coding_Translation_Tests.py](#CTT) module and let the auto-detect feature figure it out. The only requirement is adherence to the `NAME_Passed.fasta` and `NAME_Failed.fasta` file naming scheme. The optional `--mem` and `--accurate` flags will work the same as described above for the single and dual alignments, and can be used with this auto-detect feature. 
+
+The combination of the `Coding_Translation_Tests.py` module and the MACSE implementation of `Align.py` should make performing translation alignments much, much easier. 
 
 
 -----------
