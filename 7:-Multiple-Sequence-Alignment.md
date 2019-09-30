@@ -452,10 +452,10 @@ java -jar -Xmx10g bin/programs/macse_v2.03.jar -prog alignSequences -gc_def 2 -s
 
 #### Automatically detect single or dual alignment
 
-The [Coding_Translation_Tests.py](#CTT) module produces `NAME_Passed.fasta` and `NAME_Failed.fasta` files in separate directories, and will only create a `NAME_Failed.fasta` file for a locus if there are sequences that fail translation. Thus, not all loci will produce a corresponding `NAME_Passed.fasta` and `NAME_Failed.fasta` file, many may only produce a `NAME_Passed.fasta`(meaning no sequence failed translation). The latter results in a `NAME_Passed.fasta` in the `Translation-Passed-Seqs` directory, but no `NAME_Failed.fasta` in the `Translation-Failed-Seqs` directory. To identify loci requiring dual alignment, one could look in each directory to see if both files were writted. With a handful of loci, it is relatively easy to do this and determine which loci would require dual alignment (the locus has a corresponding `NAME_Passed.fasta` AND `NAME_Failed.fasta` file), and which can be run using single alignment (the locus ONLY has a corresponding `NAME_Passed.fasta` file). However, with dozens or hundreds of loci, this task becomes burdensome or impossible. To overcome this issue, the `--pass_fail` option can automatically determine whether a single alignment or dual alignment should be carried out for a given locus. To use this feature, you can simply 
+The [Coding_Translation_Tests.py](#CTT) module produces `NAME_Passed.fasta` and `NAME_Failed.fasta` files in separate directories, and will only create a `NAME_Failed.fasta` file for a locus if there are sequences that fail translation. Thus, not all loci will produce a corresponding `NAME_Passed.fasta` and `NAME_Failed.fasta` file, many may only produce a `NAME_Passed.fasta`(meaning no sequences failed translation). The latter results in a `NAME_Passed.fasta` in the `Translation-Passed-Seqs` directory, but no `NAME_Failed.fasta` in the `Translation-Failed-Seqs` directory. To identify loci requiring dual alignment, one could look in each directory to see if both files were written. With a handful of loci, it is relatively easy to do this and determine which loci would require dual alignment (the locus has a corresponding `NAME_Passed.fasta` AND `NAME_Failed.fasta` file), and which can be run using single alignment (the locus ONLY has a corresponding `NAME_Passed.fasta` file). However, with dozens or hundreds of loci, this task becomes burdensome or impossible. To overcome this issue, the `--pass_fail` option can automatically determine whether a single alignment or dual alignment should be carried out for a given locus. To use this feature, you can simply 
 copy and paste all of the fasta files from the `Translation-Failed-Seqs` directory and the  `Translation-Passed-Seqs` directory to an input directory for `Align.py`. 
 
-To illustrate how this works, let's first look at an example output from the [Coding_Translation_Tests.py](#CTT) module:
+To illustrate how this works, let's first look at an example output from the `Coding_Translation_Tests.py` module:
 
 ```
 Coding-tests
@@ -489,7 +489,7 @@ In the above example, there were five loci used to perform translation tests. Of
 You can copy all of the files from the `Translation-Passed-Seqs` directory and the `Translation-Failed-Seqs` directory into an input directory for `Align.py`:
 
 ```
-Align│
+Align
 ├── macse-input
 │	├── ADNP_extracted_oneseq_Adjusted_Passed.fasta   <- Pass only!
 │	├── BDNF_extracted_oneseq_Adjusted_Failed.fasta	  <- Pass/Fail combo
@@ -519,9 +519,9 @@ For loci that are found with pass and fail files, the following will be executed
 java -jar -Xmx10g bin/programs/macse_v2.03.jar -prog alignSequences -gc_def 1 -seq [NAME_Passed.fasta] -seq_lr [NAME_Failed.fasta]
 ```
 
-This feature will remove any need to manually identify file pairs - you can simply copy/paste the relevant outputs from the [Coding_Translation_Tests.py](#CTT) module and let the auto-detect feature figure it out. The only requirement is adherence to the `NAME_Passed.fasta` and `NAME_Failed.fasta` file naming scheme. The optional `--mem` and `--accurate` flags will work the same as described above for the single and dual alignments, and can be used with this auto-detect feature. 
+This feature will remove any need to manually identify file pairs. You can simply copy/paste all the outputs in the `Translation-Failed-Seqs` directory and the  `Translation-Passed-Seqs` directory to a new directory, and let the auto-detect feature figure it out for you. The only requirement is adherence to the `NAME_Passed.fasta` and `NAME_Failed.fasta` file naming scheme. The optional `--mem` and `--accurate` flags will work the same as described above for the single and dual alignments, and can be used with this auto-detect feature. 
 
-The combination of the `Coding_Translation_Tests.py` module and the MACSE implementation of `Align.py` should make performing translation alignments much, much easier. 
+The combination of the `Coding_Translation_Tests.py` module and the MACSE implementation of `Align.py` should make performing translation alignments much, much easier!
 
 
 -----------
