@@ -6,7 +6,7 @@
 ### Python Packages
 
 **Required:**
-+ [**BioPython**]((https://biopython.org/)
++ [**BioPython**](https://biopython.org/)
 + numpy
 + sqlite3 
 
