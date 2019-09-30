@@ -5,22 +5,32 @@
 
 ### Python Packages
 
-**Required:**
+SuperCRUNCH uses several Python packages, including: 
+
 + [**BioPython**](https://biopython.org/)
+
 + numpy
+
 + sqlite3 
 
 SuperCRUNCH is written in Python (for 2.7 and 3.7). It requires having the [BioPython]((https://biopython.org/)), numpy, and sqlite3 python packages installed. Depending on your system, you may already have several of the Python packages. Numpy is a package for scientific computing, and it is generally included with the Python library in newer platforms. Numpy can also be installed as part of the SciPy package collection and instructions for doing so can be found [here](http://www.numpy.org/). The sqlite3 package is generally shipped with most versions of Python, and is used to conduct SQL tasks. BioPython is used to read and write sequence data files and perform various functions. It does not come standard with Python, and must be installed. BioPython can be installed using pip or installed from source, and instructions for doing so can be found [here](https://biopython.org/wiki/Download). SuperCRUNCH has been tested for BioPython v1.7.2 and 1.7.3.
 
 ### External Dependencies
 
-SuperCRUNCH also relies on several additional programs, including: 
+SuperCRUNCH also relies on several external dependencies, including: 
+
 + [**NCBI-BLAST+**](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=Download)
+
 + [**CD-HIT-EST**](http://weizhongli-lab.org/cd-hit/) 
+
 + [**MAFFT**](https://mafft.cbrc.jp/alignment/software/) 
+
 + [**Muscle**](https://www.drive5.com/muscle/) 
+
 + [**Clustal-O**](http://www.clustal.org/omega/) 
-+ [**MACSE**](https://bioweb.supagro.inra.fr/macse/) (v2)
+
++ [**MACSE v2**](https://bioweb.supagro.inra.fr/macse/)
+
 + [**trimAl**](http://trimal.cgenomics.org/) 
 
 Download and installation instructions can be found using the above links for each program. With the exception of MACSE, which is a jar file (java executable), all other programs need to be in PATH to work properly for SuperCRUNCH. This can be accomplished by putting all the executables in a directory and setting it in PATH (quick guide [here](http://osxdaily.com/2014/08/14/add-new-path-to-path-command-line/)). 
