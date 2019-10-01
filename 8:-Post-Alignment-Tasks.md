@@ -126,7 +126,7 @@ For any of the above directories created, two subdirectories will also be create
 
 + **Directory** `Relabeling-key-files` - This directory will contain all the relabeling keys, called `NAME_label_key.txt`. This summary file contains three columns:
 
-    + Accession - The name of the input fasta file.
+    + Accession - The accession number of the sequence.
     
     + Taxon - The taxon name used for relabeling - note that this could be different for a given sample when the subspecies option is included (`-s `).
     
