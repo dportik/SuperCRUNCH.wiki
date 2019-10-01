@@ -20,7 +20,7 @@
 
 After multiple sequence alignment, there are several tasks that can be help prepare datasets for downstream analyses. One important task involves relabeling sequences, such that sequence labels are composed of taxon labels, accession numbers, voucher codes, or some combination of the above. This allows sequences to be readily identified with a unique name, making them compatible with concatenation. Details on sequence relabeling are provided in the [Relabel Sequence Records](#RSR) section. After relabeling, alignment trimming can be performed. Multiple options are available for trimming, with details provided in the [Trim Sequence Alignments](#TSA) section. Files with relabeled sequences can be readily converted into other common formats (such as nexus and phylip), and supermatrices can be created by concatenating alignments. Details for these tasks can be found in the [Convert to Nexus and Phylip Format](#CNP) and [Concatenate Alignments](#CA) sections below.
 
-**NEW** - Alignments can be assessed for sequence length variation. For each alignment, the sequence lengths are used to calculate the mean, minimum, maximum, standard deviation, and coefficient of variation. The aligned sequence length coefficient of variation (ASL-CV; Portik & Wiens, in review) is a standardized measure for comparing length variation across alignments, with higher ASL-CV values indicating greater variability in sequence lengths. More details are provided in the [Calculate Sequence Length Heterogeneity Statistics](#CSLH) section.
+**NEW** - Alignments can be assessed for sequence length variation. For each alignment, the sequence lengths are used to calculate the mean, minimum, maximum, standard deviation, and coefficient of variation. These metrics can be calculated from the aligned sequence lengths (start and stop position in the alignment), or from the unaligned sequence lengths (just the number of base pairs in a sequence). The aligned sequence lengths coefficient of variation (ASL-CV; Portik & Wiens, in review) is a standardized measure for comparing length variation across alignments, with higher ASL-CV values indicating greater variability in sequence lengths. More details are provided in the [Calculate Sequence Length Heterogeneity Statistics](#CSLH) section.
 
 
 ---------------
@@ -37,19 +37,34 @@ Up to this point, the sequences used in other SuperCRUNCH steps have been labele
 
 + A combination of a voucher code and any of the above three options. The `taxon + voucher` names could allow for concatenation (e.g., for phylogeographic studies), but the `accession + voucher` names or `voucher + taxon + accession` names will not. 
 
-The relabeling strategy selected will depend on the type of dataset being produced. For example, a species-level supermatrix would require all sequences be labeled with a taxon name to allow for concatenation. A population-level dataset for a single species could be labeled by accession number, or by taxon + accession number. This will ensure all sequences within an alignment are given a unique name, but it will not allow them to be linked across loci. To link samples in a population-level dataset, the voucher option can be used in combination with the taxon name option. Clear examples for all options are provided below.
+The relabeling strategy selected will depend on the type of dataset being produced. For example, a species-level supermatrix would require all sequences be labeled with a taxon name to allow for concatenation. A population-level dataset for a single species could be labeled by accession number, or by taxon + accession number. This will ensure all sequences within an alignment are given a unique name, but it will not allow them to be linked across loci. To link samples in a population-level dataset, the voucher option can be used in combination with the taxon name option. Given that there are many possible ways to relabel sequences, instructions for usage and clear examples of all options are provided in the section below.
 
 
 ---------------
 
 ## Fasta_Relabel_Seqs.py <a name="FRS"></a>
 
-This module will relabel the sequences within fasta files based on the naming scheme chosen. 
+The `Fasta_Relabel_Seqs.py` module will relabel the sequences within fasta files based on the relabeling option chosen. Three base options are available, and are used with the `-r ` flag:
+
++ `-r species` - Relabel using a taxon name. This option can include species (two-part) and subspecies (three-part) names. This will allow alignments to be concatenated.
+
++ `-r accession` - Relabel using an accession number. This will NOT allow alignments to be concatenated, but guarantees all sequences present in a particular alignment will have a unique name.
+
++ `-r species_acc` - Relabel using a combination of a taxon name (species, subspecies) and an accession number. This will NOT allow alignments to be concatenated, but guarantees all sequences present in a particular alignment will have a unique name.
+
+By default, only species (two-part) names are constructed for the `-r species` and `-r species_acc` options. Subspecies can be included by using the `-s ` flag. The full path to a text file containing the subspecies to include must be provided with this flag. This can be the same taxon list file used in previous steps - it can include a full list of taxa (species and subspecies). However, due to how this feature is implemented, only the subspecies names are pulled from this taxon list file. 
+
+The `--voucherize` flag can be used to append a voucher code (if present) to the end of the name produced by any of the three base options listed above. This option is generally recommended only if you used the `--vouchered` feature in the `Filter_Seqs_and_Species.py` module. This previous step would have only allowed sequences that had voucher information to be selected. This guarantees all sequences have a voucher code. If sequences have the same voucher code, using the `--voucherize` flag with the `-r species` option for relabeling will produce a consistent name for a given sample across all loci it is found in. In other words, this feature can be used to link samples in phylogeographic datasets. This can allow for concatenation downstream, or sample cohesion in various phylogeographic analyses.
+
+Specific examples of using each of the relabeling options are provided below.
+
+`Fasta_Relabel_Seqs.py` is designed to work with a directory of alignment files in fasta format. To be recognized, the input fasta files should be labeled as `NAME.fasta` or `NAME.fa`. The `NAME` portion should not contain any periods or spaces, but can contain underscores. 
+
 
 ### Basic Usage:
 
 ```
-python 
+python <input directory> -o <output directory> -r <relabeling option>
 ```
 
 ### Argument Explanations:
@@ -68,7 +83,7 @@ python
 
 ##### `-s <path-to-file>` or `--subspecies <path-to-file>`
 
-> **Optional**: Allows subspecies names to be included in the relabeling. This flag requires a full path to a text file containing all subspecies names to cross-reference in the fasta file(s).
+> **Optional**: Allows subspecies names to be included in the relabeling. This flag requires a full path to a text file containing all subspecies names to cross-reference in the fasta file(s). This can be the same taxon list file used in previous steps, which likely contains a mix of species and subspecies labels.
 
 ##### `--voucherize`
 
