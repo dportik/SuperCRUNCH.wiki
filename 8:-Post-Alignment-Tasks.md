@@ -151,7 +151,7 @@ GQ921671.1	Brookesia therezieni	Brookesia therezieni Voucher_DRV5924 DESCRIPTION
 
 ### Usage Examples 
 
-To illustrate the effect of using the various relabeling options, two datasets will be shown. The first is a species-level dataset, which is intended to be used to create a supermatrix, and the second is a population-level dataset, which is intended to be used for phylogeographic analyses. 
+To illustrate the effect of using the various relabeling options, two datasets will be shown. The first is a species-level dataset, which is intended to be used to create a supermatrix, and the second is a vouchered population-level dataset, which is intended to be used for phylogeographic analyses. 
 
 ### Relabeling a species-level dataset
 
