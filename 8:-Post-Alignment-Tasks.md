@@ -189,7 +189,7 @@ Three of the five sequences have voucher numbers. Here are the outcomes of each 
 
 ---------------
 
-##### species-level dataset `-r species` 
+##### Species-level dataset: `-r species` 
 
 ```
 >Arthroleptis_poecilonotus
@@ -207,7 +207,7 @@ These taxon names will be consistent across loci, and will allow these alignment
 
 ---------------
 
-##### species-level dataset `-r accession`
+##### Species-level dataset: `-r accession`
 
 ```
 >JX564853.1
@@ -225,7 +225,7 @@ Using accession numbers guarantees there will not be any duplicate names WITHIN 
 
 ---------------
 
-##### species-level dataset `-r species_acc`
+##### Species-level dataset: `-r species_acc`
 
 ```
 >Arthroleptis_poecilonotus_JX564853.1
@@ -243,7 +243,7 @@ Here we see the taxon name, followed by the accession number. This produces a un
 
 ---------------
 
-##### species-level dataset `-r species` + `--voucherize`
+##### Species-level dataset: `-r species` + `--voucherize`
 
 ```
 >Arthroleptis_poecilonotus
@@ -266,7 +266,7 @@ In general, for a species-level dataset produced from GenBank there is no expect
 
 ---------------
 
-##### species-level dataset `-r accession` + `--voucherize`
+##### Species-level dataset: `-r accession` + `--voucherize`
 
 ```
 >JX564853.1
@@ -284,7 +284,7 @@ Here we see the accession, followed by the voucher number if it is available. I'
 
 ---------------
 
-##### species-level dataset `-r species_acc` + `--voucherize`
+##### Species-level dataset: `-r species_acc` + `--voucherize`
 
 ```
 >Arthroleptis_poecilonotus_JX564853.1
@@ -338,7 +338,7 @@ These sequences come from a single phylogeographic study. They all have voucher 
 
 ---------------
 
-##### vouchered population-level dataset `-r species` 
+##### Vouchered population-level dataset: `-r species` 
 
 ```
 >Trachylepis_aurata
@@ -356,7 +356,7 @@ The taxon name is written for each sequence. However, because multiple sequences
 
 ---------------
 
-##### vouchered population-level dataset `-r accession`
+##### Vouchered population-level dataset: `-r accession`
 
 ```
 >GU931545.1
@@ -374,7 +374,7 @@ The accession numbers are written for each sequence. This solves the problem of 
 
 ---------------
 
-##### vouchered population-level dataset `-r species_acc`
+##### Vouchered population-level dataset: `-r species_acc`
 
 ```
 >Trachylepis_aurata_GU931545.1
@@ -392,7 +392,7 @@ Here we see the taxon name, followed by the accession number. This solves the pr
 
 ---------------
 
-##### vouchered population-level dataset `-r species` + `--voucherize`
+##### Vouchered population-level dataset: `-r species` + `--voucherize`
 
 ```
 >Trachylepis_aurata_ZFMK75837
@@ -410,7 +410,7 @@ Here we see the taxon name, followed by the voucher number if it is available. T
 
 ---------------
 
-##### vouchered population-level dataset `-r accession` + `--voucherize`
+##### Vouchered population-level dataset: `-r accession` + `--voucherize`
 
 ```
 >GU931545.1_ZFMK75837
@@ -427,7 +427,7 @@ Here we see the accession number, followed by the voucher number if it is availa
 
 ---------------
 
-##### vouchered population-level dataset `-r species_acc` + `--voucherize`
+##### Vouchered population-level dataset: `-r species_acc` + `--voucherize`
 
 ```
 >Trachylepis_aurata_GU931545.1_ZFMK75837
