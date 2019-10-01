@@ -46,15 +46,17 @@ The relabeling strategy selected will depend on the type of dataset being produc
 
 The `Fasta_Relabel_Seqs.py` module will relabel the sequences within fasta files based on the relabeling option chosen. Three base options are available, and are used with the `-r ` flag:
 
-+ `-r species` - Relabel using a taxon name. This option can include species (two-part) and subspecies (three-part) names. This will allow alignments to be concatenated.
++ `-r species` - Relabel using a taxon name. This option can include species (two-part) and subspecies (three-part) names. This will allow alignments to be concatenated. Example: `Hyperolius_viridiflavus`, `Hyperolius_viridiflavus_pantherinus`.
 
-+ `-r accession` - Relabel using an accession number. This will NOT allow alignments to be concatenated, but guarantees all sequences present in a particular alignment will have a unique name.
++ `-r accession` - Relabel using an accession number. This will NOT allow alignments to be concatenated, but guarantees all sequences present in a particular alignment will have a unique name. Example: `AF338336.1`.
 
-+ `-r species_acc` - Relabel using a combination of a taxon name (species, subspecies) and an accession number. This will NOT allow alignments to be concatenated, but guarantees all sequences present in a particular alignment will have a unique name.
++ `-r species_acc` - Relabel using a combination of a taxon name (species, subspecies) and an accession number. This will NOT allow alignments to be concatenated, but guarantees all sequences present in a particular alignment will have a unique name. Example: `Draco_volans_AB023748.1`.
 
 By default, only species (two-part) names are constructed for the `-r species` and `-r species_acc` options. Subspecies can be included by using the `-s ` flag. The full path to a text file containing the subspecies to include must be provided with this flag. This can be the same taxon list file used in previous steps - it can include a full list of taxa (species and subspecies). However, due to how this feature is implemented, only the subspecies names are pulled from this taxon list file. 
 
-The `--voucherize` flag can be used to append a voucher code (if present) to the end of the name produced by any of the three base options listed above. This option is generally recommended only if you used the `--vouchered` feature in the `Filter_Seqs_and_Species.py` module. This previous step would have only allowed sequences that had voucher information to be selected. This guarantees all sequences have a voucher code. If sequences have the same voucher code, using the `--voucherize` flag with the `-r species` option for relabeling will produce a consistent name for a given sample across all loci it is found in. In other words, this feature can be used to link samples in phylogeographic datasets. This can allow for concatenation downstream, or sample cohesion in various phylogeographic analyses.
+The `--voucherize` flag can be used to append a voucher code (if present) to the end of the name produced by any of the three base options listed above. This option is generally recommended only if you used the `--vouchered` feature in the `Filter_Seqs_and_Species.py` module. This previous step would have only allowed sequences that had voucher information to be selected. This guarantees all sequences have a voucher code. If sequences have the same voucher code, using the `--voucherize` flag with the `-r species` option for relabeling will produce a consistent name for a given sample across all loci it is found in. In other words, this feature can be used to link samples in phylogeographic datasets. This can allow for concatenation downstream, or sample cohesion in various phylogeographic analyses. Here are some examples of what the `--voucherize` feature can produce:
+
++ `-r species` + `--voucherize` - 
 
 Specific examples of using each of the relabeling options are provided below.
 
@@ -130,7 +132,7 @@ For any of the above directories created, two subdirectories will also be create
     
     + Taxon - The taxon name used for relabeling - note that this could be different for a given sample when the subspecies option is included (`-s `).
     
-    + Description - The original description of the sequence that was used for relabeling.
+    + Description - The original description of the sequence (minus accession number) that was used for relabeling.
 
 Here is an example of the contents of a `NAME_label_key.txt` file:
 
