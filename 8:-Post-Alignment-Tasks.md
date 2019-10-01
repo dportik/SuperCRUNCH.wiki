@@ -187,6 +187,8 @@ For simplicity, the sequence descriptions are shown here without the intervening
 
 Three of the five sequences have voucher numbers. Here are the outcomes of each relabeling option (note - sequence data not shown for simplicity!):
 
+---------------
+
 ##### `-r species` 
 
 ```
@@ -202,6 +204,8 @@ Three of the five sequences have voucher numbers. Here are the outcomes of each 
 ```
 
 These taxon names will be consistent across loci, and will allow these alignments to be concatenated. Because this is a species-level dataset (one sequence per taxon), there will not be any duplicate names WITHIN any given alignment. 
+
+---------------
 
 ##### `-r accession`
 
@@ -219,6 +223,8 @@ These taxon names will be consistent across loci, and will allow these alignment
 
 Using accession numbers guarantees there will not be any duplicate names WITHIN an alignment, but we cannot concatenate alignments labeled this way. 
 
+---------------
+
 ##### `-r species_acc`
 
 ```
@@ -234,6 +240,8 @@ Using accession numbers guarantees there will not be any duplicate names WITHIN 
 ```
 
 Here we see the taxon name, followed by the accession number. This produces a unique name for each sequence WITHIN an alignment, but we cannot concatenate alignments labeled this way. 
+
+---------------
 
 ##### `-r species` + `--voucherize`
 
@@ -256,6 +264,8 @@ Even one taxon with a mismatch of voucher numbers would interfere with concatena
 
 In general, for a species-level dataset produced from GenBank there is no expectation that the sequences for each taxon come from the same sample. The `--voucherize` option in this case would prevent alignment concatenation, because sequences of the same taxon would likely be labeled differently. If concatenation is not the goal, then labeling species with voucher codes could be useful (e.g., for constructing a particular gene tree). If you are using local sequences and all samples have consistent voucher codes, then this labeling option should work great for concatenation.
 
+---------------
+
 ##### `-r accession` + `--voucherize`
 
 ```
@@ -272,6 +282,8 @@ In general, for a species-level dataset produced from GenBank there is no expect
 
 Here we see the accession, followed by the voucher number if it is available. I'm not sure why you would want to do it this way, but it's available!
 
+---------------
+
 ##### `-r species_acc` + `--voucherize`
 
 ```
@@ -287,6 +299,8 @@ Here we see the accession, followed by the voucher number if it is available. I'
 ```
 
 Here we see the taxon name, followed by the accession number, followed by the voucher number if it is available. I'm not sure why you would want to do it this way, but it's available!
+
+---------------
 
 ### Relabeling a population-level dataset
 
@@ -322,6 +336,8 @@ For simplicity, the sequence descriptions are shown here without the intervening
 
 These sequences come from a single phylogeographic study. They all have voucher IDs, and were filtered accordingly using the `Filter_Seqs_and_Species.py` module. For this project, we know each sample can be linked across loci using their unique voucher code. Here are the outcomes of each relabeling option (note - sequence data not shown for simplicity!):
 
+---------------
+
 ##### `-r species` 
 
 ```
@@ -337,6 +353,8 @@ These sequences come from a single phylogeographic study. They all have voucher 
 ```
 
 The taxon name is written for each sequence. However, because multiple sequences come from each taxon, this will create duplicate names in the file. This is problematic for many programs (including RAxML), and makes it impossible to identify which sequence belongs to which sample within a given species.
+
+---------------
 
 ##### `-r accession`
 
@@ -354,6 +372,8 @@ The taxon name is written for each sequence. However, because multiple sequences
 
 The accession numbers are written for each sequence. This solves the problem of duplicate names within the file, but there is no way to link samples across loci.
 
+---------------
+
 ##### `-r species_acc`
 
 ```
@@ -370,6 +390,8 @@ The accession numbers are written for each sequence. This solves the problem of 
 
 Here we see the taxon name, followed by the accession number. This solves the problem of duplicate names within the file, but there is no way to link samples across loci.
 
+---------------
+
 ##### `-r species` + `--voucherize`
 
 ```
@@ -384,7 +406,9 @@ Here we see the taxon name, followed by the accession number. This solves the pr
 >Trachylepis_varia_MCZZ23277
 ```
 
-Here we see the taxon name, followed by the voucher number if it is available. This will allow identification of each unique sample, and allow the samples to be linked across loci. For a vouchered population-level dataset, this relabeling scheme will allow for alignment concatenation with 
+Here we see the taxon name, followed by the voucher number if it is available. This will allow identification of each unique sample, and allow the samples to be linked across loci. For a vouchered population-level dataset, this relabeling scheme will allow for alignment concatenation. 
+
+---------------
 
 ##### `-r accession` + `--voucherize`
 
@@ -400,6 +424,8 @@ Here we see the taxon name, followed by the voucher number if it is available. T
 >GU931603.1_MCZZ23277
 ```
 Here we see the accession number, followed by the voucher number if it is available. This won't allow concatenation, but all sequence IDs will be unique WITHIN an alignment.
+
+---------------
 
 ##### `-r species_acc` + `--voucherize`
 
