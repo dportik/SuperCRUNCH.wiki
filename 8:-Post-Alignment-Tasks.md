@@ -58,6 +58,8 @@ The `--voucherize` flag can be used to append a voucher code (if present) to the
 
 Specific examples of using each of the relabeling options are provided below.
 
+Regardless of the relabeling scheme selected, an output table is generated that shows the original description line for a sequence and its relabeled name. This allows you to lookup relabeled sequences to find all the information present in the original description. This could be particularly useful if you decide to relabel sequences using accession numbers, which are devoid of all taxonomic and voucher information.
+
 `Fasta_Relabel_Seqs.py` is designed to work with a directory of alignment files in fasta format. To be recognized, the input fasta files should be labeled as `NAME.fasta` or `NAME.fa`. The `NAME` portion should not contain any periods or spaces, but can contain underscores. 
 
 
