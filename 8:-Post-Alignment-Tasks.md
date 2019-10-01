@@ -54,11 +54,17 @@ The `Fasta_Relabel_Seqs.py` module will relabel the sequences within fasta files
 
 By default, only species (two-part) names are constructed for the `-r species` and `-r species_acc` options. Subspecies can be included by using the `-s ` flag. The full path to a text file containing the subspecies to include must be provided with this flag. This can be the same taxon list file used in previous steps - it can include a full list of taxa (species and subspecies). However, due to how this feature is implemented, only the subspecies names are pulled from this taxon list file. 
 
-The `--voucherize` flag can be used to append a voucher code (if present) to the end of the name produced by any of the three base options listed above. This option is generally recommended only if you used the `--vouchered` feature in the `Filter_Seqs_and_Species.py` module. This previous step would have only allowed sequences that had voucher information to be selected. This guarantees all sequences have a voucher code. If sequences have the same voucher code, using the `--voucherize` flag with the `-r species` option for relabeling will produce a consistent name for a given sample across all loci it is found in. In other words, this feature can be used to link samples in phylogeographic datasets. This can allow for concatenation downstream, or sample cohesion in various phylogeographic analyses. Here are some examples of what the `--voucherize` feature can produce:
+The `--voucherize` flag can be used to append a voucher code (if present) to the end of the name produced by any of the three base options listed above. This option is generally recommended only if you used the `--vouchered` feature in the `Filter_Seqs_and_Species.py` module. This previous step would have only allowed sequences that had voucher information to be selected. This guarantees all sequences have a voucher code. If sequences have the same voucher code, using the `--voucherize` flag with the `-r species` option for relabeling will produce a consistent name for a given sample across all loci it is found in. In other words, this feature can be used to link samples in phylogeographic datasets. This can allow for concatenation downstream, or sample cohesion in various phylogeographic analyses. Here are some examples of what the `--voucherize` feature can produce, based on a record with an accession of `GU931545.1`, taxon name of `Trachylepis aurata`, and voucher ID tag of `Voucher_ZFMK75837`:
 
-+ `-r species` + `--voucherize` - 
++ `-r species` + `--voucherize`: `Trachylepis_aurata_ZFMK75837`
 
-Specific examples of using each of the relabeling options are provided below.
++ `-r accession` + `--voucherize`: `GU931545.1_ZFMK75837`
+
++ `-r species_acc` + `--voucherize`: `Trachylepis_aurata_GU931545.1_ZFMK75837`
+
+
+
+More empirical examples of the relabeling options are provided below.
 
 Regardless of the relabeling scheme selected, an output key (tab-delimited table) is generated that shows the original description line for a sequence and its relabeled name. This allows you to lookup relabeled sequences to find all the information present in the original description. This could be particularly useful if you decide to relabel sequences using accession numbers, which are devoid of all taxonomic and voucher information.
 
