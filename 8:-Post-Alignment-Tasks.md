@@ -149,11 +149,11 @@ GQ921666.1	Brookesia superciliaris	Brookesia superciliaris Voucher_ZCMV150 DESCR
 GQ921671.1	Brookesia therezieni	Brookesia therezieni Voucher_DRV5924 DESCRIPTION voucher drv5924 12s ribosomal rna rrns gene partial sequence mitochondrial
 ```
 
-### Relabeling examples:
+### Usage Examples 
 
 To illustrate the effect of using the various relabeling options, two datasets will be shown. The first is a species-level dataset, which is intended to be used to create a supermatrix, and the second is a population-level dataset, which is intended to be used for phylogeographic analyses. 
 
-#### Species-level dataset
+### Relabeling a species-level dataset
 
 This dataset contains the following sequences in an alignment (16S):
 
@@ -288,7 +288,7 @@ Here we see the accession, followed by the voucher number if it is available. I'
 
 Here we see the taxon name, followed by the accession number, followed by the voucher number if it is available. I'm not sure why you would want to do it this way, but it's available!
 
-#### Population-level dataset
+### Relabeling a population-level dataset
 
 This dataset contains the following sequences in an alignment (ND2):
 
