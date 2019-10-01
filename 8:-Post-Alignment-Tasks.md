@@ -151,6 +151,270 @@ GQ921671.1	Brookesia therezieni	Brookesia therezieni Voucher_DRV5924 DESCRIPTION
 
 ### Relabeling examples:
 
+To illustrate the effect of using the various relabeling options, two datasets will be shown. The first is a species-level dataset, which is intended to be used to create a supermatrix, and the second is a population-level dataset, which is intended to be used for phylogeographic analyses. 
+
+#### Species-level dataset
+
+This dataset contains the following sequences in an alignment (16S):
+
+```
+>JX564853.1 Arthroleptis poecilonotus DESCRIPTION mitochondrion partial genome
+---TATAAGAGGCCCAGCCTGCCCAGTGATAATTTCAACGGCCGCGGTATCCTAACCGTGCAAAGGTAGCACAATAACTTGT-TCTTTC
+>EF621774.1 Cardioglossa gracilis Voucher_MCZ_A136796 DESCRIPTION voucher mcz a136796 16s ribosomal rna gene partial sequence mitochondrial
+---TACAAAAGGCCTAGCCTGCCCAGTGATTATTTCAACGGCCGCGGTACCCTAACCGTGCAAAGGTAGCACAATCACTTGT-TCTTTAA
+>JQ711164.1 Cardioglossa melanogaster Voucher_4628 DESCRIPTION isolate 4628 16s ribosomal rna gene partial sequence mitochondrial
+---TATAAGAGGCCCCGCCTGCCCAGTGATTATTTCAACGGCCGCAGTAACCTAACCGCGCAAAGGTAGCACAATCACTTGT-TCTCTAA
+>EF621776.1 Cardioglossa elegans Voucher_AMCC_117611 DESCRIPTION voucher amcc 117611 16s ribosomal rna gene partial sequence mitochondrial
+----ATAAGAGGCCACGCCTGCCCAGTGATCATTTCAACGGCCACGGTACCCTAACCGCGCGAAGGTAGCACAATCACTTGT-TCTCTAA
+>JX564856.1 Cardioglossa leucomystax DESCRIPTION mitochondrion partial genome
+---TATAAGAGGCCCCGCCTGCCCAGTGATTATTTCAACGGCCACGGTACCCTAACCGCGCGAAGGTAGCACAATCACTTGT-TCTCTAA
+```
+
+For simplicity, the sequence descriptions are shown here without the intervening sequence data:
+
+```
+>JX564853.1 Arthroleptis poecilonotus DESCRIPTION mitochondrion partial genome
+
+>EF621774.1 Cardioglossa gracilis Voucher_MCZ_A136796 DESCRIPTION voucher mcz a136796 16s ribosomal rna gene partial sequence mitochondrial
+
+>JQ711164.1 Cardioglossa melanogaster Voucher_4628 DESCRIPTION isolate 4628 16s ribosomal rna gene partial sequence mitochondrial
+
+>EF621776.1 Cardioglossa elegans Voucher_AMCC_117611 DESCRIPTION voucher amcc 117611 16s ribosomal rna gene partial sequence mitochondrial
+
+>JX564856.1 Cardioglossa leucomystax DESCRIPTION mitochondrion partial genome
+```
+
+
+Three of the five sequences have voucher numbers. Here are the outcomes of each relabeling option (note - sequence data not shown for simplicity!):
+
+##### `-r species` 
+
+```
+>Arthroleptis_poecilonotus
+
+>Cardioglossa_gracilis
+
+>Cardioglossa_melanogaster
+
+>Cardioglossa_elegans
+
+>Cardioglossa_leucomystax
+```
+
+These taxon names will be consistent across loci, and will allow these alignments to be concatenated. Because this is a species-level dataset (one sequence per taxon), there will not be any duplicate names WITHIN any given alignment. 
+
+##### `-r accession`
+
+```
+>JX564853.1
+
+>EF621774.1
+
+>JQ711164.1
+
+>EF621776.1
+
+>JX564856.1
+```
+
+Using accession numbers guarantees there will not be any duplicate names WITHIN an alignment, but we cannot concatenate alignments labeled this way. 
+
+##### `-r species_acc`
+
+```
+>Arthroleptis_poecilonotus_JX564853.1
+
+>Cardioglossa_gracilis_EF621774.1
+
+>Cardioglossa_melanogaster_JQ711164.1
+
+>Cardioglossa_elegans_EF621776.1
+
+>Cardioglossa_leucomystax_JX564856.1
+```
+
+Here we see the taxon name, followed by the accession number. This produces a unique name for each sequence WITHIN an alignment, but we cannot concatenate alignments labeled this way. 
+
+##### `-r species` + `--voucherize`
+
+```
+>Arthroleptis_poecilonotus
+
+>Cardioglossa_gracilis_MCZ_A136796
+
+>Cardioglossa_melanogaster_4628
+
+>Cardioglossa_elegans_AMCC_117611
+
+>Cardioglossa_leucomystax
+```
+Here we see the taxon name, followed by the voucher number if it is available. We might be able to concatenate alignments labeled this way - but it requires:
+1. a taxon to be missing voucher information for all sequences 
+or 
+2. a taxon to have the exact same voucher number for all sequences
+Even one taxon with a mismatch of voucher numbers would interfere with concatenation. So, this is kind of a special case scenario.
+
+In general, for a species-level dataset produced from GenBank there is no expectation that the sequences for each taxon come from the same sample. The `--voucherize` option in this case would prevent alignment concatenation, because sequences of the same taxon would likely be labeled differently. If concatenation is not the goal, then labeling species with voucher codes could be useful (e.g., for constructing a particular gene tree). If you are using local sequences and all samples have consistent voucher codes, then this labeling option should work great for concatenation.
+
+##### `-r accession` + `--voucherize`
+
+```
+>JX564853.1
+
+>EF621774.1_MCZ_A136796
+
+>JQ711164.1_4628
+
+>EF621776.1_AMCC_117611
+
+>JX564856.1
+```
+
+Here we see the accession, followed by the voucher number if it is available. I'm not sure why you would want to do it this way, but it's available!
+
+##### `-r species_acc` + `--voucherize`
+
+```
+>Arthroleptis_poecilonotus_JX564853.1
+
+>Cardioglossa_gracilis_EF621774.1_MCZ_A136796
+
+>Cardioglossa_melanogaster_JQ711164.1_4628
+
+>Cardioglossa_elegans_EF621776.1_AMCC_117611
+
+>Cardioglossa_leucomystax_JX564856.1
+```
+
+Here we see the taxon name, followed by the accession number, followed by the voucher number if it is available. I'm not sure why you would want to do it this way, but it's available!
+
+#### Population-level dataset
+
+This dataset contains the following sequences in an alignment (ND2):
+
+```
+>GU931545.1 Trachylepis aurata Voucher_ZFMK75837 DESCRIPTION isolate zfmk75837 nadh dehydrogenase subunit 2 nd2 gene complete cds mitochondrial
+CCTTCCTATACTAATGAATCCACTTATATATTCACTTATCATATCGAGCATTGCAATGGGAACAATTATTACAATATCAAGCTTCCACTG
+>GU931546.1 Trachylepis aurata Voucher_ZFMK84085 DESCRIPTION transcaucasica isolate zfmk84085 nadh dehydrogenase subunit 2 nd2 gene complete cds mitochondrial
+CCTTCCTATACTAATGAACCCACTTATATATTCACTCATTCTGTCAAGCATTGCAACAGGAACAATTATTACAATATCAAGTTTCCACTG
+>GU931601.1 Trachylepis varia Voucher_KHH003 DESCRIPTION isolate khh003 nadh dehydrogenase subunit 2 nd2 gene complete cds mitochondrial
+ATCCTTCCTATACTAATGAACCCTATTATGTCCTCCATCATCCTATCAAGCGTAGCAATTGGTACAATTATTACAATATCAAGCTATCAC
+>GU931602.1 Trachylepis varia Voucher_KHH006 DESCRIPTION isolate khh006 nadh dehydrogenase subunit 2 nd2 gene complete cds mitochondrial
+ATCCTTCCTATACTAATGAACCCTATTATGTCCTCCATCATCCTATCAAGCGTAGCAATTGGTACAATTATTACAATATCAAGCTATCAC
+>GU931603.1 Trachylepis varia Voucher_MCZZ23277 DESCRIPTION isolate mczz23277 nadh dehydrogenase subunit 2 nd2 gene complete cds mitochondrial
+ATCCTTCCTATACTAATGAACCCTATTATGTCCTCCATCATCCTATCAAGCGTAGCAATTGGTACAATTATTACAATATCAAGCTATCAC
+```
+
+For simplicity, the sequence descriptions are shown here without the intervening sequence data:
+
+```
+>GU931545.1 Trachylepis aurata Voucher_ZFMK75837 DESCRIPTION isolate zfmk75837 nadh dehydrogenase subunit 2 nd2 gene complete cds mitochondrial
+
+>GU931546.1 Trachylepis aurata Voucher_ZFMK84085 DESCRIPTION transcaucasica isolate zfmk84085 nadh dehydrogenase subunit 2 nd2 gene complete cds mitochondrial
+
+>GU931601.1 Trachylepis varia Voucher_KHH003 DESCRIPTION isolate khh003 nadh dehydrogenase subunit 2 nd2 gene complete cds mitochondrial
+
+>GU931602.1 Trachylepis varia Voucher_KHH006 DESCRIPTION isolate khh006 nadh dehydrogenase subunit 2 nd2 gene complete cds mitochondrial
+
+>GU931603.1 Trachylepis varia Voucher_MCZZ23277 DESCRIPTION isolate mczz23277 nadh dehydrogenase subunit 2 nd2 gene complete cds mitochondrial
+```
+
+
+These sequences come from a single phylogeographic study. They all have voucher IDs, and were filtered accordingly using the `Filter_Seqs_and_Species.py` module. For this project, we know each sample can be linked across loci using their unique voucher code. Here are the outcomes of each relabeling option (note - sequence data not shown for simplicity!):
+
+##### `-r species` 
+
+```
+>Trachylepis_aurata
+
+>Trachylepis_aurata
+
+>Trachylepis_varia
+
+>Trachylepis_varia
+
+>Trachylepis_varia
+```
+
+The taxon name is written for each sequence. However, because multiple sequences come from each taxon, this will create duplicate names in the file. This is problematic for many programs (including RAxML), and makes it impossible to identify which sequence belongs to which sample within a given species.
+
+##### `-r accession`
+
+```
+>GU931545.1
+
+>GU931546.1
+
+>GU931601.1
+
+>GU931602.1
+
+>GU931603.1
+```
+
+The accession numbers are written for each sequence. This solves the problem of duplicate names within the file, but there is no way to link samples across loci.
+
+##### `-r species_acc`
+
+```
+>Trachylepis_aurata_GU931545.1
+
+>Trachylepis_aurata_GU931546.1
+
+>Trachylepis_varia_GU931601.1
+
+>Trachylepis_varia_GU931602.1
+
+>Trachylepis_varia_GU931603.1
+```
+
+Here we see the taxon name, followed by the accession number. This solves the problem of duplicate names within the file, but there is no way to link samples across loci.
+
+##### `-r species` + `--voucherize`
+
+```
+>Trachylepis_aurata_ZFMK75837
+
+>Trachylepis_aurata_ZFMK84085
+
+>Trachylepis_varia_KHH003
+
+>Trachylepis_varia_KHH006
+
+>Trachylepis_varia_MCZZ23277
+```
+
+Here we see the taxon name, followed by the voucher number if it is available. This will allow identification of each unique sample, and allow the samples to be linked across loci. For a vouchered population-level dataset, this relabeling scheme will allow for alignment concatenation with 
+
+##### `-r accession` + `--voucherize`
+
+```
+>GU931545.1_ZFMK75837
+
+>GU931546.1_ZFMK84085
+
+>GU931601.1_KHH003
+
+>GU931602.1_KHH006
+
+>GU931603.1_MCZZ23277
+```
+Here we see the accession number, followed by the voucher number if it is available. This won't allow concatenation, but all sequence IDs will be unique WITHIN an alignment.
+
+##### `-r species_acc` + `--voucherize`
+
+```
+>Trachylepis_aurata_GU931545.1_ZFMK75837
+
+>Trachylepis_aurata_GU931546.1_ZFMK84085
+
+>Trachylepis_varia_GU931601.1_KHH003
+
+>Trachylepis_varia_GU931602.1_KHH006
+
+>Trachylepis_varia_GU931603.1_MCZZ23277
+```
+Here we see the taxon name, followed by the accession number, followed by the voucher number if it is available. This won't allow concatenation, but all sequence IDs will be unique WITHIN an alignment.
 
 
 ---------------
