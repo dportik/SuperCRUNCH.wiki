@@ -189,7 +189,7 @@ Three of the five sequences have voucher numbers. Here are the outcomes of each 
 
 ---------------
 
-##### `-r species` 
+##### species-level dataset `-r species` 
 
 ```
 >Arthroleptis_poecilonotus
@@ -207,7 +207,7 @@ These taxon names will be consistent across loci, and will allow these alignment
 
 ---------------
 
-##### `-r accession`
+##### species-level dataset `-r accession`
 
 ```
 >JX564853.1
@@ -225,7 +225,7 @@ Using accession numbers guarantees there will not be any duplicate names WITHIN 
 
 ---------------
 
-##### `-r species_acc`
+##### species-level dataset `-r species_acc`
 
 ```
 >Arthroleptis_poecilonotus_JX564853.1
@@ -243,7 +243,7 @@ Here we see the taxon name, followed by the accession number. This produces a un
 
 ---------------
 
-##### `-r species` + `--voucherize`
+##### species-level dataset `-r species` + `--voucherize`
 
 ```
 >Arthroleptis_poecilonotus
@@ -266,7 +266,7 @@ In general, for a species-level dataset produced from GenBank there is no expect
 
 ---------------
 
-##### `-r accession` + `--voucherize`
+##### species-level dataset `-r accession` + `--voucherize`
 
 ```
 >JX564853.1
@@ -284,7 +284,7 @@ Here we see the accession, followed by the voucher number if it is available. I'
 
 ---------------
 
-##### `-r species_acc` + `--voucherize`
+##### species-level dataset `-r species_acc` + `--voucherize`
 
 ```
 >Arthroleptis_poecilonotus_JX564853.1
@@ -302,7 +302,7 @@ Here we see the taxon name, followed by the accession number, followed by the vo
 
 ---------------
 
-### Relabeling a population-level dataset
+### Relabeling a vouchered population-level dataset
 
 This dataset contains the following sequences in an alignment (ND2):
 
@@ -338,7 +338,7 @@ These sequences come from a single phylogeographic study. They all have voucher 
 
 ---------------
 
-##### `-r species` 
+##### vouchered population-level dataset `-r species` 
 
 ```
 >Trachylepis_aurata
@@ -356,7 +356,7 @@ The taxon name is written for each sequence. However, because multiple sequences
 
 ---------------
 
-##### `-r accession`
+##### vouchered population-level dataset `-r accession`
 
 ```
 >GU931545.1
@@ -374,7 +374,7 @@ The accession numbers are written for each sequence. This solves the problem of 
 
 ---------------
 
-##### `-r species_acc`
+##### vouchered population-level dataset `-r species_acc`
 
 ```
 >Trachylepis_aurata_GU931545.1
@@ -392,7 +392,7 @@ Here we see the taxon name, followed by the accession number. This solves the pr
 
 ---------------
 
-##### `-r species` + `--voucherize`
+##### vouchered population-level dataset `-r species` + `--voucherize`
 
 ```
 >Trachylepis_aurata_ZFMK75837
@@ -410,7 +410,7 @@ Here we see the taxon name, followed by the voucher number if it is available. T
 
 ---------------
 
-##### `-r accession` + `--voucherize`
+##### vouchered population-level dataset `-r accession` + `--voucherize`
 
 ```
 >GU931545.1_ZFMK75837
@@ -427,7 +427,7 @@ Here we see the accession number, followed by the voucher number if it is availa
 
 ---------------
 
-##### `-r species_acc` + `--voucherize`
+##### vouchered population-level dataset `-r species_acc` + `--voucherize`
 
 ```
 >Trachylepis_aurata_GU931545.1_ZFMK75837
@@ -442,6 +442,13 @@ Here we see the accession number, followed by the voucher number if it is availa
 ```
 Here we see the taxon name, followed by the accession number, followed by the voucher number if it is available. This won't allow concatenation, but all sequence IDs will be unique WITHIN an alignment.
 
+---------------
+
+### Relabeling recommendations
+
+Hopefully the above examples illustrate how the relabeling options work, and why you might choose one over another. In general, names within an alignment must be unique. Whether or not you want names to be consistent across loci is another topic, and depends on your goals. For a species-level dataset being used to construct a supermatrix, you will want to relabel by taxon (`-r species`). This will make the names unique within an alignment and consistent across alignments, allowing for concatenation. For a vouchered population-level dataset, you may want to relabel by taxon and voucher (`-r species` + `--voucherize`). This will also make the names unique within an alignment and consistent across alignments, allowing for concatenation or samples to be linked in other analyses. 
+
+For other datasets, it may not be necessary or possible to link names across loci. A good example is a population-level dataset that is produced from many studies. There may be great disparity in the number of samples sequenced for different loci, and it may be that each study used a separate set of samples. In this case, it is more important that sample names be unique within alignments, as it is unlikely that any name combinations will be consistent across loci. For this type of dataset, the `-r accession` or `-r species_acc` options would work well. 
 
 ---------------
 
