@@ -1,4 +1,4 @@
-# Parsing Loci
+# Parsing Loci <a name="TOP"></a>
 
 + [Overview](#O)
 + [Obtaining Loci Search Terms](#OLST)
@@ -44,8 +44,11 @@ PTPN	PTPN;PTPN12	protein tyrosine phosphatase;tyrosine phosphatase non-receptor 
 ```
 
 In this example:
+
 + CMOS contains two abbreviations and one description search term. 
+
 + EXPH5 contains one abbreviation and four description search terms.
+
 + PTPN contains two abbreviations and two description search terms. 
 
 The above example is a subset of loci from a locus search terms file I used for squamate reptiles. The complete locus search terms file (`Locus-Search-Terms_Squamate_Markers.txt`) is provided in the example data folder [here](https://github.com/dportik/SuperCRUNCH/tree/master/data/locus-search-terms).
@@ -230,12 +233,15 @@ CCATTTTATGCACTCTATTTTAAAATGCAGACAGTGGTAGAACAGATGTGTTTTTTTTAACCCCATA...
 
 The locus abbreviation search terms successfully retrieved the corresponding loci in this sequence set. If the sequence records you are working with contain a UCE label that follows `uce-number`, then the 5K UCE search terms file should also work for your dataset.
 
+[Back to top](#TOP)
 
 ---------------
 
 ## Building Fasta Files for Loci Available <a name="BFF"></a>
 
 To implement the locus search terms to find sequences and build fasta files, the `Parse_Loci.py` module can be used. The details of this module are provided below.
+
+[Back to top](#TOP)
 
 ---------------
 
@@ -301,7 +307,9 @@ python Parse_Loci.py -i bin/Loci/Merged.fasta -l bin/Loci/locus_search_terms.txt
 Several outputs are created in the output directory specified. 
 
 + **Directory** `/Parsed-Fasta-Files` - This folder contains fasta files for all loci included in the locus search terms file, for which at least one sequence was found. 
+
 + **File** `[NAME].sql.db` - The SQL database produced from the input fasta file `NAME.fasta`.
+
 + **Directory** `/Summary-File` - This folder contains a single file called `Loci_Record_Counts.txt`. This is a log file summarizing the number of records written per locus. An example of the contents of this file is shown below:
 
 ```
@@ -362,7 +370,7 @@ Notice that the fourth record did not receive a `Voucher_` flag because it lacke
 
 It is not necessary to understand the exact details of how the record labels are modified, but it is important to understand they will no longer be identical to the original labels. These modifications allow SuperCRUNCH to quickly find information in downstream steps.
 
-
+[Back to top](#TOP)
 
 -----------
 
