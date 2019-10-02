@@ -696,16 +696,30 @@ Note that any alignment with a `**Failed**` tag in the Trimmed_Length column fai
 
 ## Calculate Sequence Length Heterogeneity Statistics <a name="CSLH"></a>
 
+Alignments can be assessed for sequence length variation. For each alignment, the sequence lengths are used to calculate the mean, minimum, maximum, standard deviation, and coefficient of variation (the ratio of the standard deviation to the mean). These metrics can be calculated from the aligned sequence lengths (start and stop position in the alignment), or from the unaligned sequence lengths (just the number of base pairs in a sequence). The aligned sequence lengths coefficient of variation (ASL-CV; Portik & Wiens, in review) is a standardized measure for comparing length variation across alignments, with higher ASL-CV values indicating greater variability in sequence lengths. 
+
 [Back to top](#TOP)
 
 ---------------
 
 ## Seq_Length_Heterogeneity.py <a name="SLH"></a>
 
+The `Seq_Length_Heterogeneity.py` module calculates several metrics in an effort to quantify sequence length variation within alignments. The user must select the sequence type to calculate metrics from (`-s`), with two choices:
+
++ `-s bases` - Only actual nucleotides are counted for a sequence (gaps ignored). The sequence length is obtained from the sum of the number of real bases present.
+
++ `-s alns` - The position number of the first nucleotide and last nucleotide in the sequence alignment are used to calculate the length of a sequence. This can include gapped positions in the length calculation.
+
+From the lengths obtained for all the sequences in an alignment, the following metrics are calculated: mean, minimum, maximum, standard deviation, and the coefficient of variation. 
+
+The results for all alignments are written to a tab-delimited output file in the output directory specified using the `-o ` flag. 
+
+`Seq_Length_Heterogeneity.py` is designed to work for a directory that contains either phylip or fasta alignment files, with the format specified by the `-f` flag. The input alignment files must be labeled with one of the  following extensions to be read: `NAME.fasta`, `NAME.fa`, `NAME.phylip`, or `NAME.phy`.  
+
 ### Basic Usage:
 
 ```
-python 
+python Seq_Length_Heterogeneity.py -i <input directory> -o <output directory> -f <input format> -s <sequence length type> 
 ```
 
 ### Argument Explanations:
@@ -729,13 +743,52 @@ python
 ### Example Usage:
 
 ```
-python 
+python Seq_Length_Heterogeneity.py -i bin/SeqHet/input -o bin/SeqHet/output -f fasta -s bases
 ```
-> Above command will .
+> Above command will calculate sequence length heterogeneity metrics for all fasta files in directory `bin/SeqHet/input` based on the actual number of bases in each sequence.
+
+```
+python Seq_Length_Heterogeneity.py -i bin/SeqHet/input -o bin/SeqHet/output -f fasta -s alns
+```
+> Above command will calculate sequence length heterogeneity metrics for all fasta files in directory `bin/SeqHet/input` based on the start and stop position of each sequence in the alignment.
 
 ### Outputs:
 
-Several outputs are created in the output directory specified. 
+Outputs are created in the output directory specified, and depend on the length method selected. The outputs can include:
+
++ **File** `Sequence_Length_Heterogeneity_Results_BasePairLengths.txt` - The output file created when option `-s bases` is used.
+
++ **File** `Sequence_Length_Heterogeneity_Results_AlignedLengths.txt` - The output file created when option `-s alns` is used.
+
+Both files will contain the following columns:
+
++ Alignment_File - The name of the input alignment file.
+
++ MeanLength - The average length of the sequences contained in the alignment.
+
++ MinLength - The minimum sequence length contained in the alignment.
+
++ MaxLength - The maximum sequence length contained in the alignment.
+
++ SD - The standard deviation of the sequence lengths.
+
++ CoV - The coefficient of variation (the ratio of the standard deviation to the mean) of the sequence lengths.
+
+Here is an example of the contents: 
+
+```
+Alignment_File	MeanLength	MinLength	MaxLength	SD	CoV
+UCE-1003_trimmed.phy	486.6	203	989	300.9	0.618
+UCE-1004_trimmed.phy	510.3	202	1073	366.2	0.718
+UCE-1005_trimmed.phy	517.8	208	1039	308.8	0.596
+UCE-1008_trimmed.phy	583.7	198	1079	313.4	0.537
+UCE-1010_trimmed.phy	526.1	228	1081	338.2	0.643
+UCE-1012_trimmed.phy	540.6	213	1103	340.5	0.63
+UCE-1013_trimmed.phy	1082.7	883	1121	58.7	0.054
+UCE-1014_trimmed.phy	537.4	211	1078	351.2	0.653
+UCE-1017_trimmed.phy	500.9	200	1084	332.2	0.663
+UCE-1018_trimmed.phy	555.0	200	1087	377.1	0.68
+```
 
 [Back to top](#TOP)
 
