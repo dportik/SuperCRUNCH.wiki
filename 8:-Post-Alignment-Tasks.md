@@ -835,7 +835,7 @@ A traditional supermatrix is created by combining the sequence alignments from a
 
 ---------------
 
-## Concatenation.py <a name="C"></a>
+## Concatenation.py <a name="CA"></a>
 
 The `Concatenation.py` module can be used to combine multiple sequence alignments into a single concatenated alignment. The input file format can be non-interleaved fasta or phylip, and is selected using the `--informat` flag. The input alignment files must be labeled with one of the following extensions to be read: `NAME.fasta`, `NAME.fa`, `NAME.phylip`, or `NAME.phy`. The complete set of sequence names (generally corresponding to taxon or taxon + voucher labels) that will be used to create the final alignment is gathered from all alignments. All sequence labels must be unique within each alignment (no duplicate names) or an error will be thrown. If a sequence label is absent from an alignment, a missing sequence is generated using the symbol selected with the `-s` flag (`N`, `-`, or `?`). The output format can be fasta or phylip and must be specified as fasta or phylip using the `--outformat` flag. Output files are written to the specified output directory specified with the `-o`.
 
@@ -953,7 +953,6 @@ Trachylepis_sulcata_AMB6837	2
 Trachylepis_sulcata_AMB6838	4
 Trachylepis_sulcata_AMB6839	4
 ```
-
 
 [Back to top](#TOP)
 
