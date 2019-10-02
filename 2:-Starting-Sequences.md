@@ -1,4 +1,4 @@
-# Starting Sequences
+# Starting Sequences <a name="TOP"></a>
 
 + [Overview](#O)
 + [Obtaining GenBank Sequence Data](#OGSD)
@@ -27,6 +27,7 @@ The downloaded fasta files may be quite large in size (several GB) and it is unl
 The starting fasta file can be in the interleaved format or sequential format, as demonstrated below: 
 
 **Interleaved format:**
+
 ```
 >KP820543.1 Callisaurus draconoides voucher MVZ265543 aryl hydrocarbon receptor (anr) gene, partial cds
 TAAAATTTCCTTTGAAAGGAACCTTTTTGTGGACACCAGGGATGAATTGGGTAATGTAATGGCGAGCGAT
@@ -41,6 +42,7 @@ AAACTAATTTAATGCTTCCTGAAGACAGTATGGGTATTTTTCAGGATAACAAAAATAATGAACTGTACAA
 ```
 
 **Sequential format:**
+
 ```
 >KP820543.1 Callisaurus draconoides voucher MVZ265543 aryl hydrocarbon receptor (anr) gene, partial cds
 TAAAATTTCCTTTGAAAGGAACCTTTTTGTGGACACCAGGGATGAATTGGGTAATGTAATGGCGAGCGATTGGCAGGAAAATATTTTGCCAGTGAGGAATAACAGCATTCTCAAACAAGAGCAGACAGAGTGCCCCCAGGAAAATAATTTAATGCTTCCTGAAGACAGCATGGGCATTTTTCAGGATAACAAAAATAATGAACTGTACAA
@@ -85,6 +87,8 @@ AATCCGGAGGACCCGTGGTTACACGGCTCACCGTGGCTTTGCTCTCGTGGTGAACCCGGTTTGCGACCGG
 
 This format cannot be used with SuperCRUNCH, and because the elements of the description line are out of order it cannot be easily reformatted to run in SuperCRUNCH. 
 
+[Back to top](#TOP)
+
 ---------------
 
 ## Using Local Sequences <a name="ULS"></a>
@@ -107,6 +111,7 @@ CACAATGAGAAAGCCTTGATAAACCGTGATCGGACTTTGCCACTCGTTGAAGAAATAGATCAGAGGTATT
 + To generate a vouchered dataset, there must be a voucher, strain, or isolate identifier followed by a code. For example, `voucher MVZ249370`, `strain MVZ249370`, and `isolate MVZ249370` in the description line would all produce a voucher code of `Voucher_MVZ249370`. See [Parsing Loci](https://github.com/dportik/SuperCRUNCH/wiki/4:-Parsing-Loci) for more details on this topic.
 
 Given these requirements, a local sequence record could look like this:
+
 ```
 >MVZ249370 Hyperolius nitidulus RAG1
 CACAATGAGAAAGCCTTGATAAACCGTGATCGGACTTTGCCACTCGTTGAAGAAATAGATCAGAGGTATT
@@ -139,6 +144,7 @@ If local sequences follow the general format described above, they can be combin
 For one phylogenomics project, I extracted UCE data from multiple published genomes. This created a local sequence set. These sequences did not contain typical GenBank record descriptions. In addition, I downloaded UCE sequence data directly from GenBank. Given that there were close to 5,000 loci to parse, filter, and align, I wanted to analyze these data together. 
 
 Using a relabeling script for this project (available [here](https://github.com/dportik/phyluce-genomes-to-supercrunch)), I relabeled the genome-extracted UCE sequences. They were labeled like this:
+
 ```
 >Vipera_berus.genome.uce-3517 Vipera berus ultra conserved element uce-3517
 TAAGAATGTCGATACCGCTGAACAATCTAAGGGGCTTGGGAAGTGGGGAGCATAAAGTTTAATCTACTTATGCTGGAGTACTTACCT...
@@ -153,6 +159,7 @@ ACTCACCACTGGCCAATGAGAGTTGAAGTTCATCAACATCTAGTACTTCATTAATTTCCCAACTAAAAGGTATTATGTTT
 The main features of these records are a unique accession identifier, the taxon label, and the appropriate UCE abbreviation/description. In this case, the accession number was a combination of the taxon label, the phrase 'genome', and uce locus, separated by periods (e.g., `Taxon.genome.uce-number`). This ensured all the accession numbers were unique. 
 
 After relabeling the local sequence records in this fashion, I combined them with the GenBank records I had downloaded. The GenBank records looked like this:
+
 ```
 >KR354177.2 Phrynosoma hernandesi voucher MVZ245875 ultra conserved element uce-1980 genomic sequence
 TATCTTCACTGCTACAATTAAAGTAAATTGCAGTTATCTTGTGAGTATCATGTTAGTCTGGTGTTAGAAC
@@ -169,16 +176,21 @@ ACATTTATTTCAAGTTGCATCACCACATAAATCTGAGCATGCTAAAATGTATTTCTTTTCCTTATAG...
 
 There are clear differences between the labels from the two datasets. However, both include all the key features of the record description line (accession, taxon label, gene abbreviation/description). The resulting combined fasta file ran perfectly in SuperCRUNCH. Also, the custom records were in sequential format, and the GenBank records were in interleaved format - this did not affect the ability of SuperCRUNCH to correctly read the fasta file. 
 
+[Back to top](#TOP)
+
 ---------------
 
 ## Resolving Duplicate Records <a name="RDR"></a>
 
 Sometimes combining multiple fasta files can result in the presence of duplicate entries, in other words records that have identical accession numbers. In some steps, SuperCRUNCH relies on BioPython to load sequence records (via a dictionary data structure), and because of this the presence of duplicate accessions will cause the module to crash. You will know this is the case if you try to run a module and it produces the following error:
+
 ```
 ValueError: Duplicate key 'AF443291.2'
 ```
 
 In this instance, there are two records each containing the accession number AF443291.2 somewhere in this fasta file. In order to use this particular fasta file with SuperCRUNCH, you will need to remove all instances of duplicate accession numbers - keeping in mind there may be more than just one duplicate. For large files, this is not easily performed without an automated method. The module below, `Remove_Duplicate_Accessions.py`, can be used to easily accomplish this.
+
+[Back to top](#TOP)
 
 ---------------
 
@@ -214,8 +226,10 @@ python Remove_Duplicate_Accessions.py -i /bin/starting_material/Iguania_GenBank.
 
 A filtered fasta file (free of any duplicate accessions) is written to the output directory specified using the `-o ` flag. The output file is named based on the input file. If the input file is called `Hyperoliid-seqs.fasta`, the output will be called `Hyperoliid-seqs-Cleaned.fasta`. That is, the `NAME` component of `NAME.fasta` is used to create an output file called `NAME-Cleaned.fasta`.
 
+[Back to top](#TOP)
+
 -----------
 
-Last updated: September, 2019
+Last updated: August, 2019
 
 For SuperCRUNCH v1.2
