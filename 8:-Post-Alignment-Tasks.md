@@ -753,6 +753,9 @@ Fasta-formatted alignment files can be quickly converted into nexus and phylip f
 
 The `Fasta_Convert.py` module converts a directory of aligned fasta files into both phylip and nexus formats. This conversion should only be performed after records have been relabeled, as the original longer description lines containing whitespace will cause problems. Please use the [Fasta_Relabel_Seqs.py](#FRS) module for this task.
 
+`Fasta_Convert.py` is designed to work with a directory of fasta files. To be recognized, the input fasta files should be labeled as `NAME.fasta` or `NAME.fa`. The `NAME` portion should not contain any periods or spaces, but can contain underscores. 
+
+
 ### Basic Usage:
 
 ```
@@ -838,9 +841,11 @@ A traditional supermatrix is created by combining the sequence alignments from a
 
 ## Concatenation.py <a name="C"></a>
 
-The `Concatenation.py` module can be used to combine multiple sequence alignments into a single concatenated alignment. The input file format can be non-interleaved fasta or phylip, and is selected using the `--informat` flag. The input alignment files must be labeled with one of the following extensions to be read: `NAME.fasta`, `NAME.fa`, `NAME.phylip`, or `NAME.phy`. The complete set of sequence names (generally corresponding to taxon or taxon + voucher labels) that will be used to create the final alignment is gathered from all alignments. All sequence labels must be unique within each alignment (no duplicate names) or an error will be thrown. If a sequence label is absent from an alignment, a missing sequence is generated using the symbol selected with the `-s` flag (`N`, `-`, or `?`). The output format can be fasta or phylip and must be specified as fasta or phylip using the `--outformat` flag. Output files are written to the specified output directory specified with the `-o`.
+The `Concatenation.py` module can be used to combine multiple sequence alignments into a single concatenated alignment. The input file format can be fasta or phylip, and is selected using the `--informat` flag. The input alignment files must be labeled with one of the following extensions to be read: `NAME.fasta`, `NAME.fa`, `NAME.phylip`, or `NAME.phy`. The `NAME` portion should not contain any periods or spaces, but can contain underscores. 
 
-Concatenation will only work properly if samples have names that are consistent across loci. This includes species-level supermatrix datasets, where sequences are labeled using a taxon name, and vouchered population-level datasets, where sequences are labeled using a taxon name + voucher code. For more details about how this works, please read through the [Fasta_Relabel_Seqs.py](#FRS) section.
+The complete set of sequence names (generally corresponding to taxon or taxon + voucher labels) that will be used to create the final alignment is gathered from all alignments. All sequence labels must be unique within each alignment (no duplicate names) or an error will be thrown. If a sequence label is absent from an alignment, a missing sequence is generated using the symbol selected with the `-s` flag (`N`, `-`, or `?`). The output format can be fasta or phylip and must be specified as fasta or phylip using the `--outformat` flag. Output files are written to the specified output directory specified with the `-o`.
+
+Concatenation will only work properly if samples have names that are consistent across loci. This includes species-level supermatrix datasets, where sequences are labeled using a taxon name, and vouchered population-level datasets, where sequences are labeled using a taxon name + voucher code. For more details about how this works, please read through the [Relabel Sequence Records](#RSR) and [Fasta_Relabel_Seqs.py](#FRS) sections.
 
 ### Basic Usage:
 
