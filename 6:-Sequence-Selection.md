@@ -1,4 +1,4 @@
-# Sequence Selection
+# Sequence Selection <a name="TOP"></a>
 
 + [Overview](#O)
 + [Selecting Sequences](#SS)
@@ -10,7 +10,6 @@
 + [Calculating the Possible Number of Supermatrix Combinations](#CSC)
     + [Infer_Supermatrix_Combinations.py](#ISC)
     
-
 ---------------
 
 ## **Overview** <a name="O"></a>
@@ -38,6 +37,8 @@ This type of dataset results from selecting one representative sequence per taxo
 This type of dataset results from retaining all available sequences per taxon. It is population-level or phylogeographic sampling. These datasets can contain high variation in the number of sequences per locus. A population-level dataset can also be composed of vouchered samples of a single species or a group of closely related species. Although the samples may represent the same species, they come from distinct vouchered specimens. The voucher code will result in an identical label for that sample across loci. This allows sequences to be assigned to the same sample, which can be used to produce phylogeographic supermatrices. Population-level datasets can be used for phylogenetic, phylogeographic, and population genetic analyses.
 
 The `Filter_Seqs_and_Species.py` module can be used to produce both of the above datasets. The filtering options associated with both types of datasets is explained in greater detail below.
+
+[Back to top](#TOP)
 
 ---------------
 
@@ -203,14 +204,21 @@ NC_028031.1
 ```
 
 + **Directory** `/Results/Taxon-Log-Files` - For each locus, this directory contains a summary file `NAME_species_log.txt` that contains the following columns: 
+
     + Taxon - The taxon name for this sequence.
+    
     + Acession - The accession number of the sequence selected for this taxon (species-level supermatrix) or simply the sequence in that row (population-level dataset).
+    
     + SeqLength - The length of the sequence corresponding to this accession number.
+    
     + Vouchered - A `yes` or `no` as to whether the sequence contained a Voucher_[ID] tag.
+    
     + PassedTranslation - A `yes` or `no` as to whether the sequence passed translation for `-f translate` or a `NA` for `-f length`.
+    
     + SeqsAvailable - The number of alternative sequences available for this taxon.
 
 Here is an example from using the `-s oneseq` and `-f length` options:
+
 ```
 Taxon	Acession	SeqLength	Vouchered	PassedTranslation	SeqsAvailable
 Acanthosaura armata	AB266452.1	833	no	NA	2
@@ -221,6 +229,7 @@ Amblyrhynchus cristatus	KT277937.1	944	no	NA	21
 ```
 
 Here is an example from using the `-s oneseq` and `-f length` options:
+
 ```
 Taxon	Acession	SeqLength	Vouchered	PassedTranslation	SeqsAvailable
 Acanthosaura lepidogaster	JF806003.1	630	no	yes	1
@@ -255,14 +264,17 @@ Callisaurus draconoides carmenensis	DQ001794.1	1076	yes	NA	17
 Callisaurus draconoides carmenensis	DQ001795.1	1076	yes	NA	17
 ```
 
-
 + **Directory** `/Results/Filtered-Fasta-Files` - For each locus, this directory contains a fasta file with the sequences that passed the sequence selection filtering. If the `-s oneseq` was used, the file will be called `NAME_oneseq.fasta`. If the `-s allseqs` option was used, the file will be called `NAME_allseqs.fasta`. These files should be used for the downstream steps.
+
+[Back to top](#TOP)
 
 ---------------
 
 ## Enforcing Minimum Sequence/Taxon Requirement <a name="MTR"></a>
 
 Following the sequence selection step, there will likely be a reduction in the number of sequences in the filtered locus-specific fasta files (especially for supermatrices). At this point, there may be loci for which there simply aren't enough data to make them worth including. For a supermatrix, this translates to the number of species present for a locus, but for population-level datasets this is the actual number of retained sequences. It is easy to set a minimum threshold for the number of taxa/sequences and apply it to all loci, removing those which fall below the threshold.
+
+[Back to top](#TOP)
 
 ---------------
 
@@ -369,11 +381,15 @@ Finished. Elapsed time : 0:00:00.030574 (H:M:S)
 
 After the ideal value is found, the `-o ` flag can be used to copy the fasta files passing the filter to the relevant output directory.
 
+[Back to top](#TOP)
+
 ---------------
 
 ## Creating a Table of Accession Numbers From All Loci <a name="CTAN"></a>
 
 Organizing GenBank accession numbers for large projects can be exceptionally challenging. SuperCRUNCH includes a module called `Make_Acc_Table.py` that automates this process, resulting in a formatted table with rows representing species, subspecies, or vouchered specimens, and the columns representing loci. This table will only be created from a dataset which contains one sequence per locus for each taxon. If multiple sequences exist for a given taxon (species or vouchered specimen) for a given locus (as with some population-level datasets), this will result in an error.
+
+[Back to top](#TOP)
 
 ---------------
 
@@ -439,6 +455,7 @@ Several outputs are created in the output directory specified:
 + **File** `Taxon_Summary.txt` - A two-column file which contains the taxon label and the number of sequences present in the supermatrix. In other words, the taxon and the number of loci for that taxon.
 
 Example output for a species-level supermatrix dataset:
+
 ```
 Taxon	Loci
 Acanthocercus_adramitanus	4
@@ -451,7 +468,9 @@ Acanthosaura_capra	2
 Acanthosaura_crucigera	5
 Acanthosaura_lepidogaster	44
 ```
+
 Example output for a population-level vouchered dataset:
+
 ```
 Taxon	Loci
 Trachylepis_aurata_ZFMK75837	4
@@ -472,6 +491,7 @@ Trachylepis_sulcata_AMB4782	4
 + **File** `GenBank_Accession_Table.txt` - The actual table of taxa and accession numbers.
 
 Example output for a species-level supermatrix dataset:
+
 ```
 Taxon	12S	16S	ADNP	AHR	AKAP9	BACH1
 Acanthocercus adramitanus	-	KU097507.1	-	-	-	-
@@ -486,6 +506,7 @@ Acanthosaura lepidogaster	KR092427.1	KR092427.1	JF818219.1	JF818274.1	JF805815.1
 ```
 
 Example output for a population-level vouchered dataset:
+
 ```
 Taxon	EXPH5_extracted_allseqs	KIF24_extracted_allseqs	ND2_extracted_allseqs	RAG1_extracted_allseqs	
 Trachylepis aurata ZFMK75837	GU931406.1	GU931476.1	GU931545.1	GU931613.1
@@ -503,12 +524,15 @@ Trachylepis sulcata AMB4767	GU931438.1	GU931486.1	GU931555.1	GU931623.1
 Trachylepis sulcata AMB4782	GU931442.1	GU931487.1	GU931556.1	GU931624.1
 ```
 
+[Back to top](#TOP)
 
 ---------------
 
 ## Calculating the Possible Number of Supermatrix Combinations <a name="CSC"></a>
 
 When creating a supermatrix, if each taxon had only one sequence per locus then the possible number of supermatrix combinations is one. If there are multiple sequences available per locus, then the number of possible combinations can be incredibly high. The `Infer_Supermatrix_Combinations.py` module can be used to calculate the exact number of sequence combinations for a given supermatrix, given a set of sequences available for filtering. In other words, it will tell you how many possible supermatrices can be constructed based on the starting sequences.
+
+[Back to top](#TOP)
 
 ---------------
 
@@ -674,6 +698,8 @@ Number of possible supermatrix combinations (scientific notation) = 9.16E+3219, 
 ```
 
 That's an insane number.
+
+[Back to top](#TOP)
 
 -----------
 
