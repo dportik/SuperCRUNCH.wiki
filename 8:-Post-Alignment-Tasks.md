@@ -443,8 +443,6 @@ Here we see the accession number, followed by the voucher number if it is availa
 ```
 Here we see the taxon name, followed by the accession number, followed by the voucher number if it is available. This won't allow concatenation, but all sequence IDs will be unique WITHIN an alignment.
 
----------------
-
 ### Relabeling recommendations
 
 Hopefully the above examples illustrate how the relabeling options work, and why you might choose one over another. In general, names within an alignment must be unique. Whether or not you want names to be consistent across loci is another topic, and depends on your goals. For a species-level dataset being used to construct a supermatrix, you will want to relabel by taxon (`-r species`). This will make the names unique within an alignment and consistent across alignments, allowing for concatenation. For a vouchered population-level dataset, you may want to relabel by taxon and voucher (`-r species` + `--voucherize`). This will also make the names unique within an alignment and consistent across alignments, allowing for concatenation or samples to be linked in other analyses. 
@@ -745,16 +743,20 @@ Several outputs are created in the output directory specified.
 
 ## Convert to Nexus and Phylip Format <a name="CNP"></a>
 
+Fasta-formatted alignment files can be quickly converted into nexus and phylip formats using SuperCRUNCH. These are two commonly used formats for many phylogenetic and population-genetic analyses. 
+
 [Back to top](#TOP)
 
 ---------------
 
 ## Fasta_Convert.py <a name="FC"></a>
 
+The `Fasta_Convert.py` module converts a directory of aligned fasta files into both phylip and nexus formats. This conversion should only be performed after records have been relabeled, as the original longer description lines containing whitespace will cause problems. Please use the [Fasta_Relabel_Seqs.py](#FRS) module for this task.
+
 ### Basic Usage:
 
 ```
-python 
+python -i <input directory> -o <output directory> 
 ```
 
 ### Argument Explanations:
@@ -770,13 +772,56 @@ python
 ### Example Usage:
 
 ```
-python 
+python Fasta_Convert.py -i bin/Convert/input -o bin/Convert/output
 ```
-> Above command will .
+> Above command will convert all aligned fasta files found in the directory `bin/Convert/input` into nexus and phylip format, and write them in corresponding output directories in the `bin/Convert/output` directory.
 
 ### Outputs:
 
 Several outputs are created in the output directory specified. 
+
++ **Directory** `Nexus-Files` - For each input fasta alignment file, this directory will contain an corresponding nexus file named `NAME.nex`.
+
++ **Directory** `Phylip-Files` - For each input fasta alignment file, this directory will contain an corresponding phylip file named `NAME.phy`.
+
+Let's assume a file called `ND2_Trachy.fasta` is included in the input directory. The contents contain four aligned sequences in fasta format:
+
+```
+>Trachylepis_aurata
+--CCTTCCTATACTAATGAATCCACTTATATATTCACTTATCATATCGAGCATTGCAATGGGAACAATTATTACAATATCAAGCTTCCAC
+>Trachylepis_punctulata
+GTCCTTCCTATACTAATGAACCGTATCATATACTCAATTATCTTATCAAACGTAGCAACCGGCACAATTATTACAATAACAAGCTTCCAT
+>Trachylepis_sulcata
+ATCCTTCCTATACTAATGAACCCCACCATATATTCCATTATCCTTTCAAATGTAGCAATCGGCACCATCATTACAATAACAAGCCACCAC
+>Trachylepis_varia
+ATCCTTCCTATACTAATGAACCCTATTATGTCCTCCATCATCCTATCAAGCGTAGCAATTGGTACAATTATTACAATATCAAGCTATCAC
+```
+
+Running `Fasta_Convert.py` would produce a corresponding phylip file `ND2_Trachy.phy` in the `Phylip-Files` directory. The contents will look like this:
+
+```
+4 90
+Trachylepis_aurata --CCTTCCTATACTAATGAATCCACTTATATATTCACTTATCATATCGAGCATTGCAATGGGAACAATTATTACAATATCAAGCTTCCAC
+Trachylepis_punctulata GTCCTTCCTATACTAATGAACCGTATCATATACTCAATTATCTTATCAAACGTAGCAACCGGCACAATTATTACAATAACAAGCTTCCAT
+Trachylepis_sulcata ATCCTTCCTATACTAATGAACCCCACCATATATTCCATTATCCTTTCAAATGTAGCAATCGGCACCATCATTACAATAACAAGCCACCAC
+Trachylepis_varia ATCCTTCCTATACTAATGAACCCTATTATGTCCTCCATCATCCTATCAAGCGTAGCAATTGGTACAATTATTACAATATCAAGCTATCAC```
+
+And a corresponding nexus file `ND2_Trachy.nex` would be written to the `Phylip-Files` directory. The contents will look like this:
+
+```
+#NEXUS 
+BEGIN DATA;
+	DIMENSIONS  NTAX=4 NCHAR=90;
+	FORMAT DATATYPE=DNA  MISSING=N GAP=-;
+MATRIX
+
+Trachylepis_aurata --CCTTCCTATACTAATGAATCCACTTATATATTCACTTATCATATCGAGCATTGCAATGGGAACAATTATTACAATATCAAGCTTCCAC
+Trachylepis_punctulata GTCCTTCCTATACTAATGAACCGTATCATATACTCAATTATCTTATCAAACGTAGCAACCGGCACAATTATTACAATAACAAGCTTCCAT
+Trachylepis_sulcata ATCCTTCCTATACTAATGAACCCCACCATATATTCCATTATCCTTTCAAATGTAGCAATCGGCACCATCATTACAATAACAAGCCACCAC
+Trachylepis_varia ATCCTTCCTATACTAATGAACCCTATTATGTCCTCCATCATCCTATCAAGCGTAGCAATTGGTACAATTATTACAATATCAAGCTATCAC
+;
+End;
+```
 
 [Back to top](#TOP)
 
@@ -784,16 +829,22 @@ Several outputs are created in the output directory specified.
 
 ## Concatenate Alignments <a name="CA"></a>
 
+A traditional supermatrix is created by combining the sequence alignments from all loci into a single sequence alignment, a process called concatenation. The concatenated alignment is created by matching the names of sequences across loci. SuperCRUNCH can be used to create a concatenated alignment, and offers some unique features for concatenation.
+
 [Back to top](#TOP)
 
 ---------------
 
 ## Concatenation.py <a name="C"></a>
 
+The `Concatenation.py` module can be used to combine multiple sequence alignments into a single concatenated alignment. The input file format can be non-interleaved fasta or phylip, and is selected using the `--informat` flag. The input alignment files must be labeled with one of the following extensions to be read: `NAME.fasta`, `NAME.fa`, `NAME.phylip`, or `NAME.phy`. The complete set of sequence names (generally corresponding to taxon or taxon + voucher labels) that will be used to create the final alignment is gathered from all alignments. All sequence labels must be unique within each alignment (no duplicate names) or an error will be thrown. If a sequence label is absent from an alignment, a missing sequence is generated using the symbol selected with the `-s` flag (`N`, `-`, or `?`). The output format can be fasta or phylip and must be specified as fasta or phylip using the `--outformat` flag. Output files are written to the specified output directory specified with the `-o`.
+
+Concatenation will only work properly if samples have names that are consistent across loci. This includes species-level supermatrix datasets, where sequences are labeled using a taxon name, and vouchered population-level datasets, where sequences are labeled using a taxon name + voucher code. For more details about how this works, please read through the [Fasta_Relabel_Seqs.py](#FRS) section.
+
 ### Basic Usage:
 
 ```
-python 
+python Concatenation.py i <input directory> -o <output directory> --informat <format> --outformat <format> -s <missing data symbol>
 ```
 
 ### Argument Explanations:
@@ -821,13 +872,87 @@ python
 ### Example Usage:
 
 ```
-python 
+python Concatenation.py -i /bin/Concat/Input -o /bin/Concat/output --in_format fasta --out_format phylip -s dash 
 ```
-> Above command will .
+> Above command will concatenate all the fasta alignments in the directory `/bin/Concat/Input` and produce a concatenated phylip alignment in `/bin/Concat/output`. Missing data are represented with the `-` symbol.
+
+```
+python Concatenation.py -i /bin/Concat/Input -o /bin/Concat/output --in_format phylip --out_format fasta -s ?
+```
+> Above command will concatenate all the phylip alignments in the directory `/bin/Concat/Input` and produce a concatenated fasta alignment in `/bin/Concat/output`. Missing data are represented with the `?` symbol.
+
 
 ### Outputs:
 
 Several outputs are created in the output directory specified. 
+
++ **File** `Concatenated_Alignment.fasta` or `Concatenated_Alignment.phylip` - The final concatenated alignment in the output format specified.
+
++ **File** `Data_Partitions.txt` - A text file displaying the order in which loci were concatenated and their corresponding base pairs within the alignment. These are the data partitions or charsets, and can be used for model testing or partitioning in analyses. Here is an example of the contents:
+
+```
+[data_blocks]
+12S_CLUSTALO_Aligned_relabeled_trimmed.fasta = 1-985;
+16S_CLUSTALO_Aligned_relabeled_trimmed.fasta = 986-2416;
+ADNP_MACSE_Aligned_relabeled_trimmed.fasta = 2417-3259;
+AHR_MACSE_Aligned_relabeled_trimmed.fasta = 3260-3856;
+AKAP9_MACSE_Aligned_relabeled_trimmed.fasta = 3857-5335;
+BACH1_MACSE_Aligned_relabeled_trimmed.fasta = 5336-6589;
+BACH2_MACSE_Aligned_relabeled_trimmed.fasta = 6590-8020;
+BDNF_MACSE_Aligned_relabeled_trimmed.fasta = 8021-8725;
+BHLHB2_MACSE_Aligned_relabeled_trimmed.fasta = 8726-9493;
+BMP2_MACSE_Aligned_relabeled_trimmed.fasta = 9494-10183;
+```
+
++ **File** `Taxa_Loci_Count.log` - A count of the number of sequences that were available for each sequence label. in other words the number of alignments the sequence label was present in. If a species-level dataset was used, sequences are labeled using taxon names and this file will be a full list of the species included in the concatenated alignment. If a vouchered population-level dataset was used, it will be a list of all the samples (taxon name + voucher code) in the concatenated alignment. 
+
+Here is an example of the contents from a species-level supermatrix:
+
+```
+Taxon	Loci
+Acanthocercus_adramitanus	4
+Acanthocercus_annectens	6
+Acanthocercus_atricollis	6
+Acanthocercus_cyanogaster	6
+Acanthocercus_yemensis	8
+Acanthosaura_armata	7
+Acanthosaura_capra	2
+Acanthosaura_crucigera	5
+Acanthosaura_lepidogaster	44
+Agama_aculeata	7
+Agama_africana	5
+Agama_agama	51
+Agama_anchietae	9
+Agama_armata	6
+Agama_atra	8
+Agama_boensis	5
+Agama_bottegi	5
+Agama_boueti	7
+Agama_boulengeri	7
+```
+
+Here is an example of the contents from a vouchered population-level supermatrix:
+
+```
+Taxon	Loci
+Trachylepis_aurata_ZFMK75837	4
+Trachylepis_aurata_ZFMK84085	4
+Trachylepis_punctulata_MBUR00322	4
+Trachylepis_punctulata_MCZA38906	4
+Trachylepis_punctulata_MCZA38924	4
+Trachylepis_sulcata_AMB4288	4
+Trachylepis_sulcata_AMB4291	1
+Trachylepis_sulcata_AMB4596	4
+Trachylepis_sulcata_AMB4620	4
+Trachylepis_sulcata_AMB4693	3
+Trachylepis_sulcata_AMB4766	4
+Trachylepis_sulcata_AMB4767	4
+Trachylepis_sulcata_AMB4782	4
+Trachylepis_sulcata_AMB4790	3
+Trachylepis_sulcata_AMB6837	2
+Trachylepis_sulcata_AMB6838	4
+Trachylepis_sulcata_AMB6839	4
+```
 
 
 [Back to top](#TOP)
