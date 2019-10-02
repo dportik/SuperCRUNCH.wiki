@@ -454,14 +454,32 @@ For other datasets, it may not be necessary or possible to link names across loc
 
 ## Trim Sequence Alignments <a name="TSA"></a>
 
+Trimming alignments can remove poorly aligned and gap-rich regions, and may be desirable under some circumstances. There are a variety of methods that perform some type of automated trimming. SuperCRUNCH offers two different approaches for trimming. The first approach uses trimAl to trim alignments ([Trim_Alignments_Trimal.py](#TAT)), and specifically implements three of the options in trimAl (gap-threshold trimming, the gappyout algorithm, and remove columns of only gaps). The second approach is more customizable ([Trim_Alignments_Custom.py](#TAC)), and is largely based on the trimming routine included in [**phyluce**](https://github.com/faircloth-lab/phyluce). The implementation of this routine in SuperCRUNCH allows for edge trimming, row trimming, or a combination of edge and row trimming. Parameters controlling each of these settings can be run using default values, or tuned to particular datasets.
+
+There is always a tradeoff between keeping missing data (and potential phylogenetically informative sites) versus eliminating missing data. Running the trimming routines available in SuperCRUNCH is fast and easy, so it is worth generating untrimmed and trimmmed alignments to investigate what the downstream effects may be. 
+
 ---------------
 
 ## Trim_Alignments_Trimal.py <a name="TAT"></a>
 
+The `Trim_Alignments_Trimal.py` module relies on the program trimAl to batch trim all alignment files in a directory. There are four options (`-a`) for using trimAl in this script:
+ 
++ `-a gt` - Implements the gap-threshold algorithm (`trimal -gt`). A gap-threshold is the minimum fraction of sequences without a gap that you require to keep a column. A value of 1 would only keep columns that are free of gaps, and a value of 0.6 would remove columns with gaps in more than 40% of the sequences. In other words, at least 60% of the sequences must have data in the column for it to be kept. The default value is set to 0.05, meaning any column with gaps in more than 95% of the sequences will be removed. This default value is intended to remove very poorly aligned regions and long, overhanging edges produced by a few sequences in an alignment. You can change the value assigned by using the optional `--gt` flag with any value from 0-1. 
+
++ `-a noallgaps` - Implements the noallgaps algorithm (`trimal -noallgaps`). This simply removes all columns that contain only gaps (100% missing data). This is equivalent to running the gap-threshold algorithm with a value of 1. 
+
++ `-a both` - Runs the gap-threshold algorithm, followed by the noallgaps algorithm. This ensures that there will not be any columns composed of only gaps after trimming. The optional `--gt` flag can be used with this option.
+
++ `-a gappyout` - Implements the gappyout algorithm (`trimal -gappyout`). This automated method calculates a minimum gap-score cut-off based on the input alignment characteristics and trims all alignment columns falling below the threshold value. This method adapts parameters for each input alignment, rather than apply the same fixed parameters to all alignments (like the gap-threshold method).
+
+`Trim_Alignments_Trimal.py` is designed to work with a directory of alignment files. Unlike most other steps in SuperCRUNCH, multiple types of input formats can be used. The input alignment file formats are auto-detected and can be include fasta, nexus, or phylip formats. The input alignment files must be labeled with one of the following extensions to be read: `NAME.fasta`, `NAME.fa`, `NAME.nexus`, `NAME.nex`, `NAME.phylip`, or `NAME.phy`. The output format must be specified using the `-f ` flag, and includes fasta, nexus, and phylip formats.
+
+**It is essential that you relabel your sequences prior to trimming.** If sequences are relabeled, trimAl will label output sequences using only the accession number. Please use the [Fasta_Relabel_Seqs.py](#FRS) module for this task.
+
 ### Basic Usage:
 
 ```
-python 
+python Trim_Alignments_Trimal.py -i <input directory> -o <output directory> -a <trimming method in trimal> -f <output format>
 ```
 
 ### Argument Explanations:
@@ -489,22 +507,79 @@ python
 ### Example Usage:
 
 ```
-python 
+python Trim_Alignments.py -i /bin/Trim/input -o /bin/Trim/output -f fasta -a gt
 ```
-> Above command will .
+> Above command will trim all alignments present in the directory `/bin/Trim/input` using the gap threshold method with a default value of 0.05, and output files in fasta format.
+
+```
+python Trim_Alignments.py -i /bin/Trim/input -o /bin/Trim/output -f nexus -a gt --gt 0.3
+```
+> Above command will trim all alignments present in the directory `/bin/Trim/input` using the gap threshold method with a value of 0.3, and output files in nexus format.
+
+```
+python Trim_Alignments.py -i /bin/Trim/input -o /bin/Trim/output -f phylip -a noallgaps
+```
+> Above command will trim alignments present in the directory `/bin/Trim/input` using the noallgaps method and output files in phylip format.
+
+```
+python Trim_Alignments.py -i /bin/Trim/input -o /bin/Trim/output -f nexus -a both --gt 0.08
+```
+> Above command will trim alignments present in the directory `/bin/Trim/input` using the gap threshold method with a value of 0.08, then run the noallgaps method, and output files in nexus format.
+
+```
+python Trim_Alignments.py -i /bin/Trim/input -o /bin/Trim/output -f fasta -a gappyout
+```
+> Above command will trim alignments present in the directory `/bin/Trim/input` using the gappyout method and output files in fasta format.
+
 
 ### Outputs:
 
-Several outputs are created in the output directory specified. 
+Outputs are created in the output directory specified, and depend on the output file format selected. The output directories can include:
+
++ **Directory** `/Trimmed-fasta-Files` - A directory containing a fasta-formatted trimmed alignment in for each input alignment, labeled as `NAME_trimmed.fasta`.
+
++ **Directory** `/Trimmed-nexus-Files` - A directory containing a nexus-formatted trimmed alignment in for each input alignment, labeled as `NAME_trimmed.nex`.
+
++ **Directory** `/Trimmed-phylip-Files` - A directory containing a phylip-formatted trimmed alignment in for each input alignment, labeled as `NAME_trimmed.phy`.
 
 ---------------
 
 ## Trim_Alignments_Custom.py <a name="TAC"></a>
 
+The `Trim_Alignments_Custom.py` module uses a custom trimming function to batch trim all input alignments. This custom trimming function is a heavily modified version of the `generic_align.py` module of [**phyluce**](https://github.com/faircloth-lab/phyluce). There are three main options, which can be specified using the required `-a ` flag:
+
++ `-a edges_internal` - Executes edge (block) trimming and internal (row) trimming.
+
++ `-a edges` - Executes edge (block) trimming only.
+
++ `-a internal` - Executes internal (row) trimming only.
+
+The trimming for each of these options is guided by the optional flags:
+
++ `-w` - window: Sliding window size for trimming. Default is 20 base pairs.
+
++ `-p` - proportion: The proportion of taxa required to have sequence at alignment ends. Default is 0.65.
+
++ `-t` - threshold: The proportion of residues required across the window in proportion of taxa. Default is 0.65.
+
++ `-d` - max_divergence: The max proportion of sequence divergence allowed between any row of the alignment and the consensus sequence. Default is 0.20.
+
++ `-l` - min_length: The minimum length of alignments to keep. Default is 100 base pairs.
+
+These optional flags have set default values, but they can be changed by using the relevant flags with a user-supplied value. After custom trimming, the alignments are 'cleaned up' using  trimAl. 
+
+The output format must be specified using the required `-f ` flag, and includes fasta, nexus, and phylip). 
+	
+In general, this trimming function is very aggressive in removing columns, particularly when sequence length heterogeneity is relatively high. An output file called `Trimming_Summary.txt` is created, which has information about the starting lengths and trimmed lengths for every input alignment. If too many columns are being removed, you can adjust the optional arguments and inspect this output file to see the effect on the number of columns removed, and further adjust parameters accordingly.
+ 
+`Trim_Alignments_Custom.py` is designed to work with a directory of fasta-formatted alignment files. To be recognized, the input fasta files should be labeled as `NAME.fasta` or `NAME.fa`. The `NAME` portion should not contain any periods or spaces, but can contain underscores. 
+
+**It is essential that you relabel your sequences prior to trimming.** Please use the [Fasta_Relabel_Seqs.py](#FRS) module for this task.
+
 ### Basic Usage:
 
 ```
-python 
+python Trim_Alignments_Custom.py -i <input directory> -o <output directory> -a <custom trimming method> -f <output format>
 ```
 
 ### Argument Explanations:
@@ -531,7 +606,7 @@ python
 
 ##### `-p <float>` or `--proportion <float>`
 
-> **Optional**: Sliding window size for trimming. Default = 0.65.
+> **Optional**: The proportion of taxa required to have sequence at alignment ends. Default = 0.65.
 
 ##### `-t <float>` or `--threshold <float>`
 
@@ -548,13 +623,67 @@ python
 ### Example Usage:
 
 ```
-python 
+python Trim_Alignments_Custom.py -i bin/Trim/input -o bin/Trim/output -a edges_internal -f fasta 
 ```
-> Above command will .
+> Above command will trim all alignments present in the directory `/bin/Trim/input` using the edge and internal trimming methods with all default values, and produce output files in fasta format.
+
+```
+python Trim_Alignments_Custom.py -i bin/Trim/input -o bin/Trim/output -a edges -f nexus 
+```
+> Above command will trim all alignments present in the directory `/bin/Trim/input` using only the edge trimming method with all default values, and produce output files in nexus format.
+
+
+```
+python Trim_Alignments_Custom.py -i bin/Trim/input -o bin/Trim/output -a internal -f phylip 
+```
+> Above command will trim all alignments present in the directory `/bin/Trim/input` using only the internal trimming method with all default values, and produce output files in phylip format.
+
+```
+python Trim_Alignments_Custom.py -i bin/Trim/input -o bin/Trim/output -a edges_internal -f fasta -w 50 -d 0.3 -l 500
+```
+> Above command will trim all alignments present in the directory `/bin/Trim/input` using the edge and internal trimming methods. Some default values are changed. The window size is set to 50 (vs. 20), the max divergence between seqs and consensus is set to 0.3 (vs. 0.2), and the minimum length of alignments must be 500 bp to keep them. This will produce output files in fasta format.
+
+
 
 ### Outputs:
 
-Several outputs are created in the output directory specified. 
+Outputs are created in the output directory specified, and depend on the output file format selected. The output directories can include:
+
++ **Directory** `/Trimmed-fasta-Files` - A directory containing a fasta-formatted trimmed alignment in for each input alignment, labeled as `NAME_trimmed.fasta`.
+
++ **Directory** `/Trimmed-nexus-Files` - A directory containing a nexus-formatted trimmed alignment in for each input alignment, labeled as `NAME_trimmed.nex`.
+
++ **Directory** `/Trimmed-phylip-Files` - A directory containing a phylip-formatted trimmed alignment in for each input alignment, labeled as `NAME_trimmed.phy`.
+
+In addition, the following directory will always be created:
+
++ **Directory** `Summary-File` - A directory containing a single summary file called `Trimming_Summary.txt`. This summary file contains four columns:
+
+    + Fasta - The name of the input fasta file.
+    
+    + Start_Length - The starting length of the alignment.
+    
+    + Trimmed_Length - The length of the alignment after trimming.
+
+    + Bases_Trimmed - The number of columns trimmed from the alignment.
+    
+Here is an example of the contents of `Trimming_Summary.txt`:
+
+```
+Fasta	Start_Length	Trimmed_Length	Bases_Trimmed
+12S_CLUSTALO_Aligned_relabeled.fasta	1435	696	739
+16S_CLUSTALO_Aligned_relabeled.fasta	1829	**FAILED**	**NA**
+ADNP_MACSE_Aligned_relabeled.fasta	918	561	357
+AHR_MACSE_Aligned_relabeled.fasta	648	424	224
+AKAP9_MACSE_Aligned_relabeled.fasta	1479	458	1021
+BACH2_MACSE_Aligned_relabeled.fasta	1446	1437	9
+BDNF_MACSE_Aligned_relabeled.fasta	897	624	273
+CO1_CLUSTALO_Aligned_relabeled.fasta	1602	**FAILED**	**NA**
+CXCR4_MACSE_Aligned_relabeled.fasta	720	529	191
+CYTB_CLUSTALO_Aligned_relabeled.fasta	1183	**FAILED**	**NA**
+```
+
+Note that any alignment with a `**Failed**` tag in the Trimmed_Length column failed the minimum length filter. In the above example, the 1,829 base pair 16S alignment was reduced to less than 100 bp. Similarly, the 1,602 bp CO1 and the 1,183 bp CYTB alignments were also reduced to less than 100 bp. This is what I mean when I say that this trimming function is rather aggressive in removing columns, especially for divergent or hard to align sequences (such as the mtDNA loci here). Many of the nuclear loci alignments were also reduced to half of their starting length. This is the built-in, default trimming routine for UCE loci processed using phyluce. I strongly recommend manipulating the optional parameter values to see their effects, and also comparing the results of `Trim_Alignments_Custom.py` to `Trim_Alignments_Trimal.py` - the trimAl methods are likely to be far less aggressive in removing useful data. 
 
 ---------------
 
