@@ -698,9 +698,9 @@ Note that any alignment with a `**Failed**` tag in the Trimmed_Length column fai
 
 Alignments can be assessed for sequence length variation. For each alignment, the sequence lengths are used to calculate the mean, minimum, maximum, standard deviation, and coefficient of variation (the ratio of the standard deviation to the mean). These metrics can be calculated from:
 
-+ Aligned sequence lengths - For each sequence, this is the difference between the start and stop position of the sequence in the alignment. This can include gapped positions in the length calculation.
++ Unaligned sequence lengths - For each sequence, this is the number of actual bases in the sequence. This obtained by stripping all gaps from the sequence, and simply counting the number of bases.
 
-+ Unaligned sequence length - For each sequence, this is the number of actual bases in the sequence. This obtained by stripping all gaps from the sequence, and simply counting the number of bases.
++ Aligned sequence lengths - For each sequence, this is the difference between the start and stop position of the sequence in the alignment. This can include gapped positions in the length calculation.
 
 The aligned sequence lengths coefficient of variation (ASL-CV; Portik & Wiens, in review) is a standardized measure for comparing length variation across alignments, with higher ASL-CV values indicating greater variability in sequence lengths. 
 
