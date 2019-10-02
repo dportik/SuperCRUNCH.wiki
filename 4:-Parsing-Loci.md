@@ -53,6 +53,8 @@ In this example:
 
 The above example is a subset of loci from a locus search terms file I used for squamate reptiles. The complete locus search terms file (`Locus-Search-Terms_Squamate_Markers.txt`) is provided in the example data folder [here](https://github.com/dportik/SuperCRUNCH/tree/master/data/locus-search-terms).
 
+[Back to top](#TOP)
+
 ### How do loci searches work?  <a name="HDLSW"></a>
 
 Searches for loci are conducted using the `Parse_Loci.py` module. The sequence records are parsed to obtain metadata that is entered into an SQL database. Among other information, the description line (minus accession and taxon name) is entered as one column in the database. Before it is entered, the description line is converted to uppercase and stripped of the following characters: `,`, `;`, `:`, `(`, and `)`. Here is an example of how the descriptions of four sequence records are transformed before they are entered into the SQL database.
@@ -149,6 +151,7 @@ And others contain:
  
 In the above example, the search term `kinase anchor protein 9` would be matched in both cases, so including additional terms like `A-kinase anchor protein 9` and `A kinase anchor protein 9` is unnecessary. 
 
+[Back to top](#TOP)
 
 ### How do I know how well my search terms are performing? <a name="HSTP"></a>
 
@@ -173,6 +176,7 @@ This way, you'll know exactly how many records were found for each search term. 
 
 The `Parse_Loci.py` module is trivial to run multiple times after the SQL database is constructed from the records. If you think there are some records not being recovered, you can add search terms to a locus and re-run the search. If the total changes, you'll know you recovered additional records or not. If you choose to re-run this step multiple times, just make sure you specify a different output directory each time!
 
+[Back to top](#TOP)
 
 ### What's the best strategy for recovering mitochondrial genes? <a name="RMG"></a>
 
@@ -194,6 +198,8 @@ mitochondrion partial genome
 ```
 
 This will include ND2-specific records as well as larger mtDNA fragments that may contain partial or full ND2 sequence. We can easily extract the ND2 region from all these record types in a downstream step (see [Similarity Searches and Filtering](https://github.com/dportik/SuperCRUNCH/wiki/5:-Similarity-Searches-and-Filtering)).
+
+[Back to top](#TOP)
 
 ### How do I search for UCE loci? <a name="SFUL"></a> 
 
