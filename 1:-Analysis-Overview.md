@@ -2,7 +2,7 @@
 
 ---------------
 
-# Analysis Overview
+# Analysis Overview <a name="TOP"></a>
 
 **SuperCRUNCH** is a python toolkit for extracting, filtering, and manipulating nucleotide data. It is modular in design, and there are many ways to perform analyses to meet specific research goals. This page provides an overview of the major topics involved in **SuperCRUNCH** analyses. 
 
@@ -81,6 +81,7 @@ There are many ways to perform analyses using SuperCRUNCH, and you may find your
 + **Organization.** Consider how you will organize your starting input files, and how you will manage files generated across steps. 
 
 + **File Management.** SuperCRUNCH requires that you specify the output directory to write new files for every step. It is good practice to create a new output directory for each step, and to direct the output from the corresponding module to that folder. It is best to number these folders so that the progression across steps is easy to follow. For example, one might use this folder structure for an analysis:
+
 ```
 Analysis-Hyperoliids
 │
@@ -109,6 +110,7 @@ Analysis-Hyperoliids
 ├──11-Concatenate
 
 ```
+
 This directory structure makes it clear which step is being run, and where all the relevant output files should be located. For more examples of good file management, please try one of the tutorials.
 
 + **Input File Formats and Example Files.** If you are not planning on using the full pipeline, please pay careful attention to how you format your input files and also how you name them. Refer to the detailed wiki instructions for each module. For examples of various files, see the [example data folder](https://github.com/dportik/SuperCRUNCH/tree/master/data). The OSF [example analyses](https://osf.io/bpt94/) will have all the input and output files from every step of the analysis, and can be referred to for examples of all types of input files.
@@ -117,9 +119,10 @@ This directory structure makes it clear which step is being run, and where all t
 
 + **Error Reporting.** If you encounter any bugs or major problems while running SuperCRUNCH, please post them to the [issues](https://github.com/dportik/SuperCRUNCH/issues) page on github so they can be addressed. 
 
+[Back to top](#TOP)
 
 -----------
 
-Last updated: August, 2019
+Last updated: September, 2019
 
 For SuperCRUNCH v1.2
