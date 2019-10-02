@@ -1,4 +1,4 @@
-# Similarity Searches and Filtering
+# Similarity Searches and Filtering <a name="TOP"></a>
 
 + [Overview](#O)
 + [Filtering 'Simple' Sequence Records](#FSSR)
@@ -26,6 +26,8 @@ The *'simple'* sequence records generally contain a single gene region, with min
 
 The automatic selection of reference sequences in `Cluster_Blast_Extract.py` is an important feature, as it allows thousands of loci to be filtered with limited guidance. For example, it can be used to filter sequence capture data sets (including UCEs), in which specific regions have been targeted for each locus. This approach also works well for traditional Sanger sequenced loci, such as commonly used nuclear genes. It is important to highlight that the success of `Cluster_Blast_Extract.py` relies on a majority of the sequence records being *'simple'* records (same gene region, minor length variation). If a majority of the records are *'complex'*, or a particular locus has an even mix of *'simple'* and *'complex'* records, you should not use this method - see the [Filtering *'Complex'* Sequence Records](#FCSR) section instead.
 
+[Back to top](#TOP)
+
 ---------------
 
 ## Cluster_Blast_Extract.py <a name="CBE"></a>
@@ -35,9 +37,13 @@ The automatic selection of reference sequences in `Cluster_Blast_Extract.py` is 
 `Cluster_Blast_Extract.py` is designed to work with a directory of locus-specific fasta files. To be recognized, the input fasta files should be labeled as `NAME.fasta` or `NAME.fa`. The `NAME` portion should not contain any periods or spaces, but can contain underscores. For each locus-specific fasta file included, the following steps will be performed per file:
 
 + Cluster all sequences using `cd-hit-est`.
+
 + Identify the largest cluster and use it as the reference sequence set. This cluster is used to create a BLAST database with `makeblastdb`.
+
 + BLAST *all* sequences to the reference set using nucleotide BLAST. This includes the sequences present in the reference set.
+
 + For each sequence with significant matches - obtain BLAST coordinates, merge coordinates based on merge strategy selected by the user, and use the final coordinates to extract the sequence region. Any self-hits are excluded during these steps.
+
 + Write the extracted sequences to a new filtered fasta file. Any sequences failing the similarity filtering step are excluded and written to a separate fasta file.
 
 Several important decisions need to be made concerning the BLASTn searches and how the BLAST results are used. This includes the choice of BLAST algorithm using the `-b ` flag. The options include blastn, blastn-short, dc-megablast, and megablast. Recommendations are provided in the BLAST algorithm choice section below. For each sequence with a significant BLAST result, the coordinates of all BLAST hits (excluding self-hits) are merged. This action often results in a single interval, but non-overlapping coordinates can also be produced. The `-m ` and `--bp_bridge` flags both control how coordinates are merged. The concept of coordinate merging and the different strategies available are discussed in greater detail below in the BLAST coordinates section. 
@@ -118,6 +124,7 @@ The optional `-m ` flag specifies the strategy to use for merging BLAST coordina
 [27, 380]
 [30, 500]
 ```
+
 After BLAST searches are finished, the coordinates for each input sequence are merged. The above results for query sequence 'X' can be combined to one set of coordinates: `[2, 500]`. If sequence 'X' is 510 bp, this means position 1 and positions 501-510 did not match any regions of the reference sequences. As a result, positions 2-500 would be extracted from sequence 'X' and written to the filtered fasta file. 
 
 Often, merging coordinates is straightforward and results in a single continuous interval (as in the above example). However, sometimes merging coordinates can produce multiple non-overlapping coordinates, such as: `[2, 70], [100, 500]`. 
@@ -214,6 +221,8 @@ Although this seems like a desirable outcome, the same strategy will severely ba
 
 Overall, you can easily compare the effects of the options for the `-m ` flag, as the coordinates used to extract sequences are readily available in the log files produced (e.g., `Log_File_LOCUS.txt`).
 
+[Back to top](#TOP)
+
 ---------------
 
 ## Filtering *'Complex'* Sequence Records <a name="FCSR"></a>
@@ -222,6 +231,7 @@ The *'complex'* records generally contain multiple gene regions (e.g., long mtDN
 
 The `Reference_Blast_Extract.py` module requires more input than the `Cluster_Blast_Extract.py` module, as reference sequences must be supplied by the user. However, this offers extremely fine-control over the filtering stage and outcome. For example, by supplying a reference sequence set for a particular mtDNA gene, that *exact* target region can be extracted from a set of records which include partial sequences for that gene, long mtDNA fragments, and entire mitogenomes. There are also several reference sequence sets available in the Data folder [here](https://github.com/dportik/SuperCRUNCH/tree/master/data/reference-sequence-sets). Many of these were created by extracting the annotated regions of the mitogenomes using Geneious, and a similar approach can be taken for your organism of interest.
 
+[Back to top](#TOP)
 
 ---------------
 
@@ -238,8 +248,11 @@ The `Reference_Blast_Extract.py` module requires more input than the `Cluster_Bl
 For each locus-specific fasta included, the following steps will be performed per file:
 
 + The reference sequence set designated by the user is used to create a BLAST database with `makeblastdb`.
+
 + Sequences from the locus-specific fasta file are blasted to the reference set using nucleotide BLAST.
+
 + For each sequence with significant matches - BLAST coordinates are obtained, coordinates are merged based on the merge strategy selected by the user, and the final coordinates are used to extract the sequence region. Any self-hits are excluded during these steps.
+
 + The extracted sequences are written to a new filtered fasta file. Any sequences failing the similarity filtering step are excluded and written to a separate fasta file.
 
 Several important decisions need to be made concerning the BLASTn searches and how the BLAST results are used. This includes the choice of BLAST algorithm using the `-b ` flag. The options include blastn, blastn-short, dc-megablast, and megablast. Recommendations are provided in the BLAST algorithm choice section below. For each sequence with a significant BLAST result, the coordinates of all BLAST hits (excluding self-hits) are merged. This action often results in a single interval, but non-overlapping coordinates can also be produced. The `-m ` and `--bp_bridge` flags both control how coordinates are merged. The concept of coordinate merging and the different strategies available are discussed in greater detail below in the BLAST coordinates section. 
@@ -330,13 +343,14 @@ RefBlast
 ├── Inputs
 │	├── ND2.fasta
 │	└── Squamate-ND2-References.fasta
-
 ```
 
 Here you would use the following command structure:
+
 ```
 python Reference_Blast_Extract.py -i RefBlast/Inputs -o RefBlast/Outputs -d Squamate-ND2-References.fasta -e ND2.fasta -b dc-megablast -m span 
 ```
+
 Note that the full path to the fasta files is NOT used, just their names. It is assumed they are within `RefBlast/Inputs/` and an error will occur if they are not. This option can be used to execute `Reference_Blast_Extract.py` for a single pair of files (a locus-specific fasta file and reference fasta file).
 
 ##### Option 2 - Multiple Files
@@ -358,12 +372,15 @@ RefBlast
 ```
 
 To use the multisearch feature, you will need to create a map file. It is a two column (tab-delimited) text file that contains the name of the locus-specific fasta file (`-e `) in column one and the name of the reference fasta file (`-d `) in column two. Based on the above example, the contents of the file would look like this:
+
 ```
 12S.fasta	Squamate-12S-References.fasta
 ND2.fasta	Squamate-ND2-References.fasta
 ND4.fasta	Squamate-ND4-References.fasta
 ```
+
 Note that the full path to these files is not used. Similar to the single file option, these files are assumed to be in the input directory specified with the `-i ` flag. If they are not, an error will be thrown. Let's say this file is called `multisearch-key.txt` and is present in the `RefBlast/` directory:
+
 ```
 RefBlast
 ├── multisearch-key.txt
@@ -378,6 +395,7 @@ RefBlast
 ```
 
 Here you would use the following command structure:
+
 ```
 python Reference_Blast_Extract.py -i RefBlast/Inputs -o RefBlast/Outputs --multisearch RefBlast/multisearch-key.txt -b dc-megablast -m span 
 ```
@@ -397,6 +415,7 @@ The optional `-m ` flag specifies the strategy to use for merging BLAST coordina
 [27, 380]
 [30, 500]
 ```
+
 After BLAST searches are finished, the coordinates for each input sequence are merged. The above results for query sequence 'X' can be combined to one set of coordinates: `[2, 500]`. If sequence 'X' is 510 bp, this means position 1 and positions 501-510 did not match any regions of the reference sequences. As a result, positions 2-500 would be extracted from sequence 'X' and written to the filtered fasta file. 
 
 Often, merging coordinates is straightforward and results in a single continuous interval (as in the above example). However, sometimes merging coordinates can produce multiple non-overlapping coordinates, such as: `[2, 70], [100, 500]`. 
@@ -493,12 +512,15 @@ Although this seems like a desirable outcome, the same strategy will severely ba
 
 Overall, you can easily compare the effects of the options for the `-m ` flag, as the coordinates used to extract sequences are readily available in the log files produced (e.g., `Log_File_LOCUS.txt`).
 
+[Back to top](#TOP)
+
 ---------------
 
 ## Identifying 'Contaminated' Sequences <a name="ICS"></a>
 
 Similarity filtering will generally allow sequences containing homologous regions of the same gene to pass through the filters. One potential drawback is that these filters do not distinguish between organisms - they are based purely on sequence distance. In some cases, there can be 'contaminated' sequences present in datasets where the gene region was sequenced for a non-target organism. A common example is human DNA contamination. Given the conserved primer regions for many mtDNA loci, human-contaminated DNA for a given organism could produce a human 12S or 16S sequence rather than the sequence of the target organism. For example, a human-contaminated frog DNA extract could produce a human 12S sequence and this could pass through similarity filtering. As a side note, these types of sequences are definitely on GenBank - we identified several while working with Iguanian lizards for the SuperCRUNCH publication! To identify and remove this source of contamination, you can use the following `Contamination_Filter.py` module.
 
+[Back to top](#TOP)
 
 ---------------
 
@@ -561,7 +583,6 @@ python Contamination_Filter.py -i <input directory> -o <output directory> --mult
 ```
 python Contamination_Filter.py -i bin/contamfilter/ND2/Input -o bin/contamfilter/ND2/Output -d Human_ND2.fasta -e ND2.fasta -b megablast
 ```
-
 > Above command will form a BLAST database from `Human_ND2.fasta` and BLAST sequences from `ND2.fasta` to the database using the *megablast* algorithm. Both files are in the `bin/Ref-Blast/` directory, where output files are also written.
 
 
@@ -595,9 +616,11 @@ Contamination
 ```
 
 Here you would use the following command structure:
+
 ```
 python Contamination_Filter.py -i Contamination/Inputs/ -o Contamination/Outputs/ -d Squamate-ND2-References.fasta -e ND2.fasta -b dc-megablast -m span 
 ```
+
 Note that the full path to the fasta files is NOT used, just their names. It is assumed they are within `Contamination/Inputs/` and an error will occur if they are not. This option can be used to execute `Contamination_Filter.py` for a single pair of files (a locus-specific fasta file and reference fasta file).
 
 ##### Option 2 - Multiple Files
@@ -617,12 +640,15 @@ Contamination
 ```
 
 To use the multisearch feature, you will need to create a map file. It is a two column (tab-delimited) text file that contains the name of the locus-specific fasta file (`-e `) in column one and the name of the reference fasta file (`-d `) in column two. Based on the above example, the contents of the file would look like this:
+
 ```
 12S.fasta	Contamination_Seqs_human_mtDNA.fasta
 ND2.fasta	Contamination_Seqs_human_mtDNA.fasta
 ND4.fasta	Contamination_Seqs_human_mtDNA.fasta
 ```
+
 Note that the full path to these files is not used. Similar to the single file option, these files are assumed to be in the input directory specified with the `-i ` flag. If they are not, an error will be thrown. Let's say this file is called `multisearch-key.txt` and is present in the `Contamination/` directory:
+
 ```
 Contamination
 ├── multisearch-key.txt
@@ -635,11 +661,14 @@ Contamination
 ```
 
 Here you would use the following command structure:
+
 ```
 python Contamination_Filter.py -i Contamination/Inputs -o Contamination/Outputs --multisearch Contamination/multisearch-key.txt -b megablast -m span 
 ```
 
 This would run the `Contamination_Filter.py` for 12s, ND2, and ND4 in succession, using the contamination sequences present in the same reference file (`Contamination_Seqs_human_mtDNA.fasta`).
+
+[Back to top](#TOP)
 
 -----------
 
