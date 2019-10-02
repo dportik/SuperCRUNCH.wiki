@@ -1,4 +1,4 @@
-# Post-Alignment Tasks
+# Post-Alignment Tasks <a name="TOP"></a>
 
 + [Overview](#O)
 + [Relabel Sequence Records](#RSR)
@@ -39,6 +39,7 @@ Up to this point, the sequences used in other SuperCRUNCH steps have been labele
 
 The relabeling strategy selected will depend on the type of dataset being produced. For example, a species-level supermatrix would require all sequences be labeled with a taxon name to allow for concatenation. A population-level dataset for a single species could be labeled by accession number, or by taxon + accession number. This will ensure all sequences within an alignment are given a unique name, but it will not allow them to be linked across loci. To link samples in a population-level dataset, the voucher option can be used in combination with the taxon name option. Given that there are many possible ways to relabel sequences, instructions for usage and clear examples of all options are provided in the section below.
 
+[Back to top](#TOP)
 
 ---------------
 
@@ -450,6 +451,8 @@ Hopefully the above examples illustrate how the relabeling options work, and why
 
 For other datasets, it may not be necessary or possible to link names across loci. A good example is a population-level dataset that is produced from many studies. There may be great disparity in the number of samples sequenced for different loci, and it may be that each study used a separate set of samples. In this case, it is more important that sample names be unique within alignments, as it is unlikely that any name combinations will be consistent across loci. For this type of dataset, the `-r accession` or `-r species_acc` options would work well. 
 
+[Back to top](#TOP)
+
 ---------------
 
 ## Trim Sequence Alignments <a name="TSA"></a>
@@ -457,6 +460,8 @@ For other datasets, it may not be necessary or possible to link names across loc
 Trimming alignments can remove poorly aligned and gap-rich regions, and may be desirable under some circumstances. There are a variety of methods that perform some type of automated trimming. SuperCRUNCH offers two different approaches for trimming. The first approach uses trimAl to trim alignments ([Trim_Alignments_Trimal.py](#TAT)), and specifically implements three of the options in trimAl (gap-threshold trimming, the gappyout algorithm, and remove columns of only gaps). The second approach is more customizable ([Trim_Alignments_Custom.py](#TAC)), and is largely based on the trimming routine included in [**phyluce**](https://github.com/faircloth-lab/phyluce). The implementation of this routine in SuperCRUNCH allows for edge trimming, row trimming, or a combination of edge and row trimming. Parameters controlling each of these settings can be run using default values, or tuned to particular datasets.
 
 There is always a tradeoff between keeping missing data (and potential phylogenetically informative sites) versus eliminating missing data. Running the trimming routines available in SuperCRUNCH is fast and easy, so it is worth generating untrimmed and trimmmed alignments to investigate what the downstream effects may be. 
+
+[Back to top](#TOP)
 
 ---------------
 
@@ -541,6 +546,8 @@ Outputs are created in the output directory specified, and depend on the output 
 + **Directory** `/Trimmed-nexus-Files` - A directory containing a nexus-formatted trimmed alignment for each input alignment, labeled as `NAME_trimmed.nex`.
 
 + **Directory** `/Trimmed-phylip-Files` - A directory containing a phylip-formatted trimmed alignment for each input alignment, labeled as `NAME_trimmed.phy`.
+
+[Back to top](#TOP)
 
 ---------------
 
@@ -685,9 +692,13 @@ CYTB_CLUSTALO_Aligned_relabeled.fasta	1183	**FAILED**	**NA**
 
 Note that any alignment with a `**Failed**` tag in the Trimmed_Length column failed the minimum length filter. The above example was run using `-a edges_internal` with the default parameter values. In this example, the 1,829 base pair 16S alignment was reduced to less than 100 bp. Similarly, the 1,602 bp CO1 and the 1,183 bp CYTB alignments were also reduced to less than 100 bp. Many of the nuclear loci alignments were also reduced to half of their starting length (or more!). This is what I mean when I say that this trimming function is rather aggressive in removing columns, especially for divergent or hard to align sequences (such as the mtDNA loci here). This is the built-in trimming routine (with identical default values) used for UCE loci processed using phyluce. I strongly recommend manipulating the optional parameter values to see their effects, and also comparing the results of `Trim_Alignments_Custom.py` to [Trim_Alignments_Trimal.py](#TAT) - the trimAl methods are likely to be far less aggressive in removing columns. 
 
+[Back to top](#TOP)
+
 ---------------
 
 ## Calculate Sequence Length Heterogeneity Statistics <a name="CSLH"></a>
+
+[Back to top](#TOP)
 
 ---------------
 
@@ -728,9 +739,13 @@ python
 
 Several outputs are created in the output directory specified. 
 
+[Back to top](#TOP)
+
 ---------------
 
 ## Convert to Nexus and Phylip Format <a name="CNP"></a>
+
+[Back to top](#TOP)
 
 ---------------
 
@@ -763,9 +778,13 @@ python
 
 Several outputs are created in the output directory specified. 
 
+[Back to top](#TOP)
+
 ---------------
 
 ## Concatenate Alignments <a name="CA"></a>
+
+[Back to top](#TOP)
 
 ---------------
 
@@ -811,6 +830,7 @@ python
 Several outputs are created in the output directory specified. 
 
 
+[Back to top](#TOP)
 
 -----------
 
