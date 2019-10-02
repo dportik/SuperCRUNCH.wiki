@@ -1,4 +1,4 @@
-# Assessing Taxonomy
+# Assessing Taxonomy <a name="TOP"></a>
 
 + [Overview](#O)
 + [Creating a Taxon List](#CTL)
@@ -63,11 +63,15 @@ Kassina cassinoides JP0056
 
 SuperCRUNCH offers the option to exclude subspecies from searches. If this option is invoked, a three-part name is reduced to a two-part name during searches. Because of this option, a taxon list can contain a mix of species and subspecies names even if subspecies are not desired in the analysis. They can be ignored. The effects of this option with different types of taxon lists is explained in the [Identifying Taxonomy Conflicts](#ITC) section.
 
+[Back to top](#TOP)
+
 ---------------
 
 ## Getting a Taxon List Directly from Fasta Files <a name="GTL"></a>
 
 In some cases it may be desirable to obtain a list of taxon names directly from a fasta file of sequence records. This option is available using the `Fasta_Get_Taxa.py` module, which is described below. This is most useful for files that contain a limited number of taxa, because the names will need to be carefully reviewed for potential errors.
+
+[Back to top](#TOP)
 
 ---------------
 
@@ -115,14 +119,18 @@ python Fasta_Get_Taxa.py -i bin/FastaSet/ -o bin/FastaSet/Output/ --numerical
 Two output files are created in the specified output directory, including:
 
 + **File** `Species_Names.txt`: List of unique two-part names constructed from record descriptions. If records are labeled correctly this should correspond to the genus and species. This file should be inspected.
+
 + **File** `Subspecies_Names.txt`: List of unique three-part names constructed from record descriptions. If records actually contain subspecies labels they will be captured in this list, however if the records only contain a typical species (two-part) names then spurious names may be produced. This file should be VERY carefully inspected. If the `--numerical` flag is used, the third component may also be museum or field codes, or other alpha-numerical identifiers.
 
+[Back to top](#TOP)
 
 ---------------
 
 ## Identifying Taxonomy Conflicts <a name="ITC"></a>
 
 Given the potential for discordance between the supplied taxonomy (the taxon list) and the actual sequence records, it is very important to assess how well the two match. The `Taxa_Assessment.py` module performs this task. It will identify all the taxon names in the sequence records that match names supplied in the taxon list. It will also identify all the taxon names in the sequence records that did not match a name in the supplied taxon list. This allows for major conflicts in taxonomy to be identified, which can be corrected downstream.
+
+[Back to top](#TOP)
 
 ---------------
 
@@ -176,15 +184,21 @@ python Taxa_Assessment.py -i bin/Analysis/Start_Seqs.fasta -t bin/Analysis/Taxa_
 ### Outputs
 
 Two output fasta files are written to the specified output directory: 
+
 + **File** `Matched_Taxa.fasta` - A fasta file containing only records with matched taxon names.
+
 + **File** `Unmatched_Taxa.fasta` - A fasta file containing only records with invalid taxon names (those that couldn't be matched to a name in the taxon list). 
 
 In addition, the accession numbers of the records in each file are written to the following files:
+
 + **File** `Matched_Records_Accession_Numbers.log`
+
 + **File** `Unmatched_Records_Accession_Numbers.log`
 
 Two log files are written which contain lists of the matched or unmatched names: 
+
 + **File** `Matched_Taxon_Names.log`
+
 + **File** `Unmatched_Taxon_Names.log`
 
 The `Unmatched_Taxon_Names.log` file can be used to create the replacement names file needed to relabel taxa in the `Rename_Merge.py` script. 
@@ -247,10 +261,15 @@ Linnaea borealis americana - subspecies
 As you can see above, every subspecies label contains a species label. This allows a series of checks to be performed. If the `--no_subspecies` flag is not used (e.g., a species-only search), the following checks are performed:
 
 1. Is the reconstructed species name in the species list? 
+
     1. If no, the record is ignored.
+    
     2. If yes, the subspecies is examined.
+    
 2. Is the reconstructed subspecies name in the subspecies list? 
+
     1. If no, the species name will be used. 
+    
     2. If yes, the subspecies name will be used instead.
 
 In the example above, `Leycesteria crocothyrsos` is in the species list, but `Leycesteria crocothyrsos voucher` is an obviously incorrect name and is absent from the subspecies list. In this case, the species name `Leycesteria crocothyrsos` will be used for that record. In the other example, `Linnaea borealis` is in the species list, but `Linnaea borealis americana` is also present in the subspecies list, so `Linnaea borealis americana` will be used for that record.
@@ -258,7 +277,9 @@ In the example above, `Leycesteria crocothyrsos` is in the species list, but `Le
 If the `--no_subspecies` flag is used, the following checks are performed:
 
 1. Is the reconstructed species name in the species list? 
+
     1. If no, the record is ignored.
+    
     2. If yes, the species name is used.
 
 In the example above, `Leycesteria crocothyrsos` and `Linnaea borealis` would be the names used. Essentially, the `--no_subspecies` flag eliminates all the subspecies, and they are all lumped under the relevant species label.
@@ -337,17 +358,24 @@ This effectively groups all the subspecies under the species name `Linnaea borea
 **To summarize:**
 
 + If the taxon names list contains only species (two-part names) then searches for subspecies labels cannot occur, and therefore the presence or absence of the `--no_subspecies` flag has no effect.
+
 + If the taxon names list contains a mix of species (two-part) and subspecies (three-part) labels, then the `--no_subspecies` flag can substantially change the outcome. 
+
 + Using the `--no_subspecies` flag eliminates the third component of the subspecies label, which essentially converts it into a species (two-part) label. This is expected to result in less taxa recovered. Depending on your conceptual view of subspecies, you may find this to be an awesome choice, or you may find it to be a terrible choice. The choice is yours, and yours alone.
+
 + Omitting the `--no_subspecies` flag will allow searches for both species and subspecies, and is expected to produce a greater number of taxa. However, this will only occur if valid subspecies labels are actually present in the sequence records.
+
 + There is no downside to having subspecies labels in the taxon list file, because they can effectively be ignored while capturing all relevant species labels. You can always try both types of analyses.
 
+[Back to top](#TOP)
 
 ---------------
 
 ## Resolving Taxonomy Conflicts <a name="RTC"></a>
 
 The `Taxa_Assessment.py` module determines which names in the sequence records match to the user-supplied taxon list, and which names do not. Often times, the names that do not match are the result of spelling errors, changes in taxonomy (for example, being assigned to a new genus), or other correctable errors. These types of names can be relabeled using a new name. This allows them to be matched to a valid taxon name, and to pass various filtering steps in SuperCRUNCH. To relabel invalid taxon names in sequence records, the `Rename_Merge.py` module can be used. 
+
+[Back to top](#TOP)
 
 ---------------
 
@@ -406,8 +434,11 @@ python Rename_Merge.py -i bin/02-Taxon-assess/Unmatched_Taxa.fasta -r bin/03-Ren
 ### Outputs:
 
 + **File** `Renamed.fasta` - A fasta file with sequence records that have been successfully relabeled. 
+
 + **File** `Renaming_Summary.txt` - A tab-delimited text file that summarizes the number of records that were relabeled for each name pair supplied.
+
 + **File** `Rename-Merge.sql.db` - The SQL database constructed from the input fasta file to perform the search and relabeling steps. 
+
 + **File** `Merged.fasta` - A fasta file of relabeled sequence records and the records of the fasta file specified by the `-m ` flag. This file is created only if the `-m ` flag is used.
 
 ### Examples of relabeling 
@@ -491,6 +522,7 @@ These records have been labeled improperly, or the identity of the organism is u
 
 In other cases, taxon names may have been updated and now represent synonymies, or may have been accidentally misspelled. Using a organism-specific taxonomy browser, or tools developed specifically for this purpose ([taxize](https://github.com/ropensci/taxize), [pytaxize](https://github.com/sckott/pytaxize), [Global Names Resolver](https://resolver.globalnames.org/), etc.), can often help clarify these situations. Synonymies, misspellings, and name changes represent examples of records that are worth rescuing through relabeling, and using `Rename_Merge.py` to do so will result in higher quality data. 
 
+[Back to top](#TOP)
 
 -----------
 
