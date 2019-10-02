@@ -474,7 +474,7 @@ The `Trim_Alignments_Trimal.py` module relies on the program trimAl to batch tri
 
 `Trim_Alignments_Trimal.py` is designed to work with a directory of alignment files. Unlike most other steps in SuperCRUNCH, multiple types of input formats can be used. The input alignment file formats are auto-detected and can be include fasta, nexus, or phylip formats. The input alignment files must be labeled with one of the following extensions to be read: `NAME.fasta`, `NAME.fa`, `NAME.nexus`, `NAME.nex`, `NAME.phylip`, or `NAME.phy`. The output format must be specified using the `-f ` flag, and includes fasta, nexus, and phylip formats.
 
-**It is essential that you relabel your sequences prior to trimming.** If sequences are relabeled, trimAl will label output sequences using only the accession number. Please use the [Fasta_Relabel_Seqs.py](#FRS) module for this task.
+**It is essential that you relabel your sequences prior to trimming.** If sequences have not been relabeled, trimAl will label output sequences using only their accession number. Please use the [Fasta_Relabel_Seqs.py](#FRS) module for this task.
 
 ### Basic Usage:
 
@@ -536,11 +536,11 @@ python Trim_Alignments.py -i /bin/Trim/input -o /bin/Trim/output -f fasta -a gap
 
 Outputs are created in the output directory specified, and depend on the output file format selected. The output directories can include:
 
-+ **Directory** `/Trimmed-fasta-Files` - A directory containing a fasta-formatted trimmed alignment in for each input alignment, labeled as `NAME_trimmed.fasta`.
++ **Directory** `/Trimmed-fasta-Files` - A directory containing a fasta-formatted trimmed alignment for each input alignment, labeled as `NAME_trimmed.fasta`.
 
-+ **Directory** `/Trimmed-nexus-Files` - A directory containing a nexus-formatted trimmed alignment in for each input alignment, labeled as `NAME_trimmed.nex`.
++ **Directory** `/Trimmed-nexus-Files` - A directory containing a nexus-formatted trimmed alignment for each input alignment, labeled as `NAME_trimmed.nex`.
 
-+ **Directory** `/Trimmed-phylip-Files` - A directory containing a phylip-formatted trimmed alignment in for each input alignment, labeled as `NAME_trimmed.phy`.
++ **Directory** `/Trimmed-phylip-Files` - A directory containing a phylip-formatted trimmed alignment for each input alignment, labeled as `NAME_trimmed.phy`.
 
 ---------------
 
@@ -570,7 +570,7 @@ These optional flags have set default values, but they can be changed by using t
 
 The output format must be specified using the required `-f ` flag, and includes fasta, nexus, and phylip). 
 	
-In general, this trimming function is very aggressive in removing columns, particularly when sequence length heterogeneity is relatively high. An output file called `Trimming_Summary.txt` is created, which has information about the starting lengths and trimmed lengths for every input alignment. If too many columns are being removed, you can adjust the optional arguments and inspect this output file to see the effect on the number of columns removed, and further adjust parameters accordingly.
+In general, this trimming function is very aggressive in removing columns, particularly when sequence length heterogeneity is relatively high. An output file called `Trimming_Summary.txt` is created, which has information about the starting lengths and trimmed lengths for every input alignment. If too many columns are being removed, you can try adjusting the optional arguments and inspect this output file to see the effect on the number of columns removed, and further adjust parameters accordingly. If changing parameter settings still results in the removal of too many columns, you should consider using the [Trim_Alignments_Trimal.py](#TAT) module instead.
  
 `Trim_Alignments_Custom.py` is designed to work with a directory of fasta-formatted alignment files. To be recognized, the input fasta files should be labeled as `NAME.fasta` or `NAME.fa`. The `NAME` portion should not contain any periods or spaces, but can contain underscores. 
 
@@ -683,7 +683,7 @@ CXCR4_MACSE_Aligned_relabeled.fasta	720	529	191
 CYTB_CLUSTALO_Aligned_relabeled.fasta	1183	**FAILED**	**NA**
 ```
 
-Note that any alignment with a `**Failed**` tag in the Trimmed_Length column failed the minimum length filter. In the above example, the 1,829 base pair 16S alignment was reduced to less than 100 bp. Similarly, the 1,602 bp CO1 and the 1,183 bp CYTB alignments were also reduced to less than 100 bp. This is what I mean when I say that this trimming function is rather aggressive in removing columns, especially for divergent or hard to align sequences (such as the mtDNA loci here). Many of the nuclear loci alignments were also reduced to half of their starting length. This is the built-in, default trimming routine for UCE loci processed using phyluce. I strongly recommend manipulating the optional parameter values to see their effects, and also comparing the results of `Trim_Alignments_Custom.py` to `Trim_Alignments_Trimal.py` - the trimAl methods are likely to be far less aggressive in removing useful data. 
+Note that any alignment with a `**Failed**` tag in the Trimmed_Length column failed the minimum length filter. In the above example, the 1,829 base pair 16S alignment was reduced to less than 100 bp. Similarly, the 1,602 bp CO1 and the 1,183 bp CYTB alignments were also reduced to less than 100 bp. This is what I mean when I say that this trimming function is rather aggressive in removing columns, especially for divergent or hard to align sequences (such as the mtDNA loci here). Many of the nuclear loci alignments were also reduced to half of their starting length. This is the built-in, default trimming routine for UCE loci processed using phyluce. I strongly recommend manipulating the optional parameter values to see their effects, and also comparing the results of `Trim_Alignments_Custom.py` to [Trim_Alignments_Trimal.py](#TAT) - the trimAl methods are likely to be far less aggressive in removing columns. 
 
 ---------------
 
