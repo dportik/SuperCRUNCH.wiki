@@ -135,7 +135,25 @@ AAAGCATGCAAGATGGACTTATCTGCAGAATCACCTGTATTTCCTGGCAACGGGCACATGCAGCCCCT...
 CACAATGAGAAAGCCTTGATAAACCGTGATCGGACTTTGCCACTCGTTGAAGAAATAGATCAGAGGTA...
 ```
 
-This labeling scheme (`Sample.Locus`) will make it clear that all sequences are derived from MVZ249370, and also ensure the accessions to be unique. The accessions can contain a mix of letters, numbers, underscores, and periods.
+This labeling scheme (`Sample.Locus`) will make it clear that all sequences are derived from MVZ249370, and also ensure the accessions to be unique. The accessions can contain a mix of letters, numbers, underscores, and periods. 
+
+Although the voucher information is part of the accession number, it won't be recognized in these sequences as they are written. To use the voucher features across various steps, an additional component needs to be added. The keywords `voucher`, `isolate`, and `strain` can be used, followed by the voucher code. Examples of how the voucher codes are embedded into sequences are provided at the bottom of the description for the [**Parse_Loci.py**](https://github.com/dportik/SuperCRUNCH/wiki/4:-Parsing-Loci#PL) module. We can ammend the records above as follows:
+
+```
+>MVZ249370.RAG1 Hyperolius nitidulus recombination activating protein 1 (RAG-1) gene voucher MVZ249370
+TTGATAGCTGAAAGAGAAGCCATGAAGTCCAGTGAGCTCATGCTTGAAATCGGCGGAATTCTCAGAAG...
+
+>MVZ249370.TYR Hyperolius nitidulus tyrosinase (TYR) gene voucher MVZ249370
+GGGGAAGCCTCAGCTAGAGGAACGTGCCAAGATGTAGTCCTCTCCACTGCTCCTGTAGGTGCTCAATT...
+
+>MVZ249370.POMC Hyperolius nitidulus proopiomelanocortin (POMC) gene voucher MVZ249370
+AAAGCATGCAAGATGGACTTATCTGCAGAATCACCTGTATTTCCTGGCAACGGGCACATGCAGCCCCT...
+
+>MVZ249370.FICD Hyperolius nitidulus FIC domain-containing protein (FICD) gene voucher MVZ249370
+CACAATGAGAAAGCCTTGATAAACCGTGATCGGACTTTGCCACTCGTTGAAGAAATAGATCAGAGGTA...
+```
+
+This will allow the voucher codes to be detected in these records. We could also have used `isolate` or `strain` instead of `voucher`, with the same effect. 
 
 ### Combinations of local sequences and GenBank sequences
 
@@ -230,6 +248,6 @@ A filtered fasta file (free of any duplicate accessions) is written to the outpu
 
 -----------
 
-Last updated: August, 2019
+Last updated: October, 2019
 
 For SuperCRUNCH v1.2
