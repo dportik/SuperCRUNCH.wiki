@@ -6,6 +6,7 @@
     + [Fasta_Get_Taxa.py](#FGT)
 + [Identifying Taxonomy Conflicts](#ITC)
     + [Taxa_Assessment.py](#TA)
+    + [Taxonomy searches using other types of names](#TSON)
     + [Taxonomy searches with and without subspecies](#TSS)
 + [Resolving Taxonomy Conflicts](#RTC)
     + [Rename_Merge.py](#RM)
@@ -205,6 +206,81 @@ The `Unmatched_Taxon_Names.log` file can be used to create the replacement names
 
 The searches are conducted using SQL (via sqlite3), and a database is constructed from the sequence records. This file is called `Taxa-Assessment.sql.db`, and is also written to the output directory. If this module needs to be re-run using the same fasta file, this database can be used instead of building it again. The path to this database can be specified using the `--sql_db` flag.
 
+### Taxonomy searches using other types of names <a name="TSON"></a>
+
+The taxon names do not need to be strictly scientific, as in *Genus species* or *Genus species subspecies*. They can really be any combination of a two-part name or a three-part name. Therefore, you can run SuperCRUNCH for a set of sequences that are labeled as follows:
+
+```
+>XX4534 Sample L4657 exon-capture locus RAG-1
+...
+>XX4535 Sample L4657 exon-capture locus POMC
+...
+>XX4536 Sample L4658 exon-capture locus RAG-1
+...
+>XX4537 Sample L4658 exon-capture locus POMC
+...
+```
+
+The taxon list in this case would contain the above names (`Sample L4657`), rather than a scientific name. 
+
+Furthermore, if your sequences contain a species name and some type of identifier code following it, you can include these components in a three-part name. For example, take the following locally-generated sequences:
+
+```
+>CUMV15205.KIAA2013 Hyperolius ocellatus CUMV15205 KIAA2013 gene, partial cds
+...
+>FMNH274349.KIAA2013 Hyperolius reesi FMNH274349 KIAA2013 gene, partial cds
+...
+>FMNH274348.KIAA2013 Hyperolius reesi FMNH274348 KIAA2013 gene, partial cds 
+...
+>CUMV14908.KIAA2013 Hyperolius tuberculatus CUMV14908 KIAA2013 gene, partial cds
+...
+```
+
+If the taxon list provided included the following:
+
+
+```
+Hyperolius ocellatus
+Hyperolius reesi
+Hyperolius tuberculatus
+```
+
+Then the records would be detected as typical species:
+```
+>CUMV15205.KIAA2013 Hyperolius ocellatus 
+...
+>FMNH274349.KIAA2013 Hyperolius reesi 
+...
+>FMNH274348.KIAA2013 Hyperolius reesi 
+...
+>CUMV14908.KIAA2013 Hyperolius tuberculatus 
+...
+```
+
+However, if the taxon list provided included the following:
+
+```
+Hyperolius ocellatus CUMV15205
+Hyperolius reesi FMNH274349
+Hyperolius reesi FMNH274348
+Hyperolius tuberculatus CUMV14908
+```
+
+Then the records would be detected as a species + identifier three-part name:
+```
+>CUMV15205.KIAA2013 Hyperolius ocellatus CUMV15205
+...
+>FMNH274349.KIAA2013 Hyperolius reesi FMNH274349
+...
+>FMNH274348.KIAA2013 Hyperolius reesi FMNH274348
+...
+>CUMV14908.KIAA2013 Hyperolius tuberculatus CUMV14908
+...
+```
+
+Why is this important? In the first example, `Hyperolius reesi` contains two sequences for this gene. For downstream steps, these sequences are considered part of the same taxon, and one would ultimately be selected (for a final supermatrix). If the taxon name + identifier is used instead, `Hyperolius reesi FMNH274349` and `Hyperolius reesi FMNH274348` are considered to be two distinct 'taxa'. It will ensure that only sequences coming from that specific sample are labeled as such and selected during downstream steps. **In other words, this particular usage can be used as an alternative to the voucher feature to create a vouchered dataset. It is most useful for locally-generated datasets, which are more likely to be labeled in this fashion.**
+
+
 ### Taxonomy searches with and without subspecies <a name="TSS"></a>
 
 To understand how the `--no_subspecies` flag can impact analyses, it is important to demonstrate how the taxon list is being parsed. Regardless of the type of names present in this file (species or subspecies), two lists are constructed. One is filled with species (two-part) names, and the other with subspecies (three-part) names.
@@ -334,7 +410,7 @@ And the following record description lines:
 >KP297498.1 Linnaea borealis longiflora isolate BOP022790 internal transcribed spacer 1, partial sequence; 5.8S ribosomal RNA gene, complete sequence; and internal transcribed spacer 2, partial sequence
 ```
 
-The following taxa would be detected and included from each record if the `--no_subspecies` flag is not used (e.g., a species-only search):
+The following taxa would be detected and included from each record if the `--no_subspecies` flag is not used (e.g., subspecies are allowed):
 
 ```
 KJ593010.1 -> Linnaea borealis
@@ -526,6 +602,6 @@ In other cases, taxon names may have been updated and now represent synonymies, 
 
 -----------
 
-Last updated: September, 2019
+Last updated: October, 2019
 
 For SuperCRUNCH v1.2
