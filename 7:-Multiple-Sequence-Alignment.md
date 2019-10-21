@@ -24,7 +24,7 @@ If ultra-large alignments (>5,000 sequences) need to be made then other alignmen
 
 ## Ensuring Sequences are in Correct Orientation <a name="ESCO"></a>
 
-To build a multiple sequence alignment, all sequences should be written in the same direction. Given the nature of GenBank, it should never be assumed all sequences were uploaded in the same direction. Even a single reversed sequence can cause many problems for sequence alignment. To avoid these issues, the `Adjust_Direction.py` module can be used prior to alignment to ensure all sequences are written in the same direction.
+To build a multiple sequence alignment, all sequences should be written in the same direction. Given the nature of GenBank, it should never be assumed all sequences were uploaded in the same direction. Even a single reversed sequence can cause many problems for sequence alignment. To avoid these issues, the `Adjust_Direction.py` module can be used prior to alignment to ensure all sequences are written in the same direction. 
 
 [Back to top](#TOP)
 
@@ -32,7 +32,9 @@ To build a multiple sequence alignment, all sequences should be written in the s
 
 ## Adjust_Direction.py <a name="AD"></a>
 
-The purpose of the `Adjust_Direction.py` module is to ensure sequences are all written in the same direction before performing alignments. The input is an unaligned fasta file and the output is an unaligned fasta file with all sequences in the 'correct' orientation. This module relies on the --adjustdirection feature of **MAFFT** to identify sequences in the incorrect direction and subsequently reverse them. If the optional `--accurate` flag is included, it will use the --adjustdirectionaccurately option in **MAFFT**, which is slower but more accurate. The number of threads can be specified using the `--threads` flag (the more, the better!). The output from mafft is an interleaved fasta with sequences in all lowercase, and sequences that have been reversed are flagged with an `_R_` at the beginning of the record ID. This module takes that file and converts it to a cleaner format. Sequences are written in uppercase, are ungapped (thereby stripping the alignment), and the `_R_` is removed from sequence records that were reversed. 
+The purpose of the `Adjust_Direction.py` module is to ensure sequences are all written in the same direction before performing alignments. The input is an unaligned fasta file and the output is an unaligned fasta file with all sequences in the 'correct' orientation. This module relies on the adjust feature of MAFFT (`mafft --adjustdirection`) to identify sequences in the incorrect direction and subsequently reverse them. If the optional `--accurate` flag is included, it will use the accurate adjust option in MAFFT (`mafft --adjustdirectionaccurately`), which is slower but more accurate. The number of threads can be specified using the `--threads` flag (the more, the better!).
+
+The output from MAFFT is an interleaved fasta with sequences in all lowercase, and sequences that have been reversed are flagged with an `_R_` at the beginning of the record ID. This module takes that file and converts it to a cleaner format. Sequences are written in uppercase, are ungapped (thereby stripping the alignment), and the `_R_` is removed from sequence records that were reversed. 
 
 `Adjust_Direction.py` is designed to work with a directory of locus-specific fasta files. To be recognized, the input fasta files should be labeled as `NAME.fasta` or `NAME.fa`. The `NAME` portion should not contain any periods or spaces, but can contain underscores. 
 
