@@ -529,16 +529,16 @@ Coding-tests
 │	├── Translation-All-Seqs
 │	│ 
 │	├── Translation-Failed-Seqs
-│	│	├── BDNF_extracted_oneseq_Adjusted_Failed.fasta
-│	│	├── EXPH5_extracted_oneseq_Adjusted_Failed.fasta
-│	│	└── FSTL5_extracted_oneseq_Adjusted_Failed.fasta
+│	│	├── BDNF_extracted_Failed.fasta
+│	│	├── EXPH5_extracted_Failed.fasta
+│	│	└── FSTL5_extracted__Failed.fasta
 │	│ 
 │	└─ Translation-Passed-Seqs
-│		├── ADNP_extracted_oneseq_Adjusted_Passed.fasta
-│		├── BDNF_extracted_oneseq_Adjusted_Passed.fasta
-│		├── EXPH5_extracted_oneseq_Adjusted_Passed.fasta
-│		├── FSTL5_extracted_oneseq_Adjusted_Passed.fasta
-│		└── KIF24_extracted_oneseq_Adjusted_Passed.fasta
+│		├── ADNP_extracted_Passed.fasta
+│		├── BDNF_extracted_Passed.fasta
+│		├── EXPH5_extracted_Passed.fasta
+│		├── FSTL5_extracted_Passed.fasta
+│		└── KIF24_extracted_Passed.fasta
 ```
 
 In the above example, there were five loci used to perform translation tests. Of those five, two of the loci (ADNP, KIF24) did not have any sequences that failed translation. These two loci have a `NAME_Passed.fasta` file in the `Translation-Passed-Seqs` directory, but do not have a `NAME_Failed.fasta` file in the `Translation-Failed-Seqs` directory. Three of the loci (BDNF, EXPH5, FSTL5) had some sequences that failed translation, and therefore each of these loci has a `NAME_Passed.fasta` and a `NAME_Failed.fasta` file in the relevant directories.
@@ -548,14 +548,14 @@ You can copy all of the files from the `Translation-Passed-Seqs` directory and t
 ```
 Align
 ├── macse-input
-│	├── ADNP_extracted_oneseq_Adjusted_Passed.fasta   <- Pass only!
-│	├── BDNF_extracted_oneseq_Adjusted_Failed.fasta	  <- Pass/Fail combo
-│	├── BDNF_extracted_oneseq_Adjusted_Passed.fasta   <- Pass/Fail combo
-│	├── EXPH5_extracted_oneseq_Adjusted_Failed.fasta  <- Pass/Fail combo
-│	├── EXPH5_extracted_oneseq_Adjusted_Passed.fasta  <- Pass/Fail combo
-│	├── FSTL5_extracted_oneseq_Adjusted_Failed.fasta  <- Pass/Fail combo
-│	├── FSTL5_extracted_oneseq_Adjusted_Passed.fasta  <- Pass/Fail combo
-│	└── KIF24_extracted_oneseq_Adjusted_Passed.fasta  <- Pass only!
+│	├── ADNP_extracted_Passed.fasta   <- Pass only!
+│	├── BDNF_extracted_Failed.fasta	  <- Pass/Fail combo
+│	├── BDNF_extracted_Passed.fasta   <- Pass/Fail combo
+│	├── EXPH5_extracted_Failed.fasta  <- Pass/Fail combo
+│	├── EXPH5_extracted_Passed.fasta  <- Pass/Fail combo
+│	├── FSTL5_extracted_Failed.fasta  <- Pass/Fail combo
+│	├── FSTL5_extracted_Passed.fasta  <- Pass/Fail combo
+│	└── KIF24_extracted_Passed.fasta  <- Pass only!
 ```
 
 The `NAME_Passed.fasta` and `NAME_Failed.fasta` file naming scheme must be used for the automatic detection feature to work. Then the following command can be used:
@@ -584,6 +584,6 @@ The combination of the `Coding_Translation_Tests.py` module and the MACSE implem
 
 -----------
 
-Last updated: September, 2019
+Last updated: October, 2019
 
 For SuperCRUNCH v1.2
