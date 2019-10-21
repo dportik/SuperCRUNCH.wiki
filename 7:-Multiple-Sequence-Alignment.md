@@ -531,7 +531,7 @@ Coding-tests
 │	├── Translation-Failed-Seqs
 │	│	├── BDNF_extracted_Failed.fasta
 │	│	├── EXPH5_extracted_Failed.fasta
-│	│	└── FSTL5_extracted__Failed.fasta
+│	│	└── FSTL5_extracted_Failed.fasta
 │	│ 
 │	└─ Translation-Passed-Seqs
 │		├── ADNP_extracted_Passed.fasta
