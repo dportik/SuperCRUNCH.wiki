@@ -329,7 +329,7 @@ Unless changed, the aligment methods will either run under the default settings 
 python Align.py -i bin/Align/Input -o bin/Align/Output -a muscle
 ```
 
-When the `-a muscle` option is used as above, MAFFT is executed using the following command-line equivalent:
+When the `-a muscle` option is used as above, Muscle is executed using the following command-line equivalent:
 
 ```
 muscle -in [input fasta] -out [output alignment]
@@ -383,13 +383,13 @@ And that's it for MAFFT options (so far!).
 
 ### Clustal-O Usage <a name="CL"></a>
 
-#### The simplest execution of MAFFT results from the following usage:
+#### The simplest execution of Clustal-O results from the following usage:
 
 ```
 python Align.py -i bin/Align/Input -o bin/Align/Output -a clustalo
 ```
 
-When the `-a clustalo` option is used as above, MAFFT is executed using the following command-line equivalent:
+When the `-a clustalo` option is used as above, Clustal-O is executed using the following command-line equivalent:
 
 ```
 clustalo -i [input fasta] -o [output alignment] --auto -v --threads=1 --output-order=tree-order --force
