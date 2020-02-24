@@ -903,7 +903,7 @@ A traditional supermatrix is created by combining the sequence alignments from a
 
 The `Concatenation.py` module can be used to combine multiple sequence alignments into a single concatenated alignment. The input file format can be fasta or phylip, and is selected using the `--informat` flag. The input alignment files must be labeled with one of the following extensions to be read: `NAME.fasta`, `NAME.fa`, `NAME.phylip`, or `NAME.phy`. The `NAME` portion should not contain any periods or spaces, but can contain underscores. 
 
-The complete set of sequence names (generally corresponding to taxon or taxon + voucher labels) that will be used to create the final alignment is gathered from all alignments. All sequence labels must be unique within each alignment (no duplicate names) or an error will be thrown. If a sequence label is absent from an alignment, a missing sequence is generated using the symbol selected with the `-s` flag (`N`, `-`, or `?`). The output format can be fasta or phylip and must be specified as fasta or phylip using the `--outformat` flag. Output files are written to the specified output directory specified with the `-o`.
+The complete set of sequence names (generally corresponding to taxon or taxon + voucher labels) that will be used to create the final alignment is gathered from all alignments. All sequence labels must be unique within each alignment (no duplicate names) or an error will be thrown. If a sequence label is absent from an alignment, a missing sequence is generated using the symbol selected with the `-s` flag (`N`, `-`, or `?`). The output format can be fasta or phylip and must be specified as fasta, phylip, or nexus using the `--outformat` flag. Output files are written to the specified output directory specified with the `-o`.
 
 Concatenation will only work properly if samples have names that are consistent across loci. This includes species-level supermatrix datasets, where sequences are labeled using a taxon name, and vouchered population-level datasets, where sequences are labeled using a taxon name + voucher code. For more details about how this works, please read through the [Relabel Sequence Records](#RSR) and [Fasta_Relabel_Seqs.py](#FRS) sections.
 
@@ -929,7 +929,7 @@ python Concatenation.py i <input directory> -o <output directory> --informat <fo
 
 ##### `--outformat <choice>`
 
-> **Required**: The file format for the OUTPUT concatenated alignment. Choices = *fasta, phylip*.
+> **Required**: The file format for the OUTPUT concatenated alignment. Choices = *fasta, phylip, nexus*.
 
 ##### `-s <choice>` or `--symbol <choice>`
 
@@ -952,7 +952,7 @@ python Concatenation.py -i /bin/Concat/Input -o /bin/Concat/output --in_format p
 
 Several outputs are created in the output directory specified. 
 
-+ **File** `Concatenated_Alignment.fasta` or `Concatenated_Alignment.phylip` - The final concatenated alignment in the output format specified.
++ **File** `Concatenated_Alignment.fasta`, `Concatenated_Alignment.phylip`, or `Concatenated_Alignment.nex` - The final concatenated alignment in the output format specified.
 
 + **File** `Data_Partitions.txt` - A text file displaying the order in which loci were concatenated and their corresponding base pairs within the alignment. These are the data partitions or charsets, and can be used for model testing or partitioning in analyses. Here is an example of the contents:
 
