@@ -929,11 +929,15 @@ python Concatenation.py i <input directory> -o <output directory> --informat <fo
 
 ##### `--outformat <choice>`
 
-> **Required**: The file format for the OUTPUT concatenated alignment. Choices = *fasta, phylip, nexus*.
+> **Required**: The file format for the OUTPUT concatenated alignment. Choices = *fasta, phylip, nexus, interleaved_nexus*.
 
 ##### `-s <choice>` or `--symbol <choice>`
 
 > **Required**: A base pair symbol used to represent missing data when sequences are not available for a taxon. Choices = *dash, N, ?*.
+
+##### `--seqwrap <integer>`
+
+> **Optional**: For use with interleaved_nexus format option. The number of bp characters to include per line before splitting to an additional line. Default = 100.
 
 ### Example Usage:
 
@@ -952,9 +956,9 @@ python Concatenation.py -i /bin/Concat/Input -o /bin/Concat/output --in_format p
 
 Several outputs are created in the output directory specified. 
 
-+ **File** `Concatenated_Alignment.fasta`, `Concatenated_Alignment.phylip`, or `Concatenated_Alignment.nex` - The final concatenated alignment in the output format specified.
++ **File** `Concatenated_Alignment.fasta`, `Concatenated_Alignment.phylip`, `Concatenated_Alignment.nex`, or `Concatenated_Alignment_Interleaved.nex` - The final concatenated alignment in the output format specified.
 
-+ **File** `Data_Partitions.txt` - A text file displaying the order in which loci were concatenated and their corresponding base pairs within the alignment. These are the data partitions or charsets, and can be used for model testing or partitioning in analyses. Here is an example of the contents:
++ **File** `Data_Partitions.txt` - A text file displaying the order in which loci were concatenated and their corresponding base pairs within the alignment. These are the data partitions or charsets, and can be used for model testing or partitioning in analyses. You could copy/past these contents to a corresponding nexus file as charset blocks for programs such as MrBayes or RevBayes. Here is an example of the contents:
 
 ```
 [data_blocks]
@@ -1024,6 +1028,6 @@ Trachylepis_sulcata_AMB6839	4
 
 -----------
 
-Last updated: September, 2019
+Last updated: February, 2020
 
 For SuperCRUNCH v1.2
