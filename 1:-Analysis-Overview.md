@@ -8,7 +8,11 @@
 
 ## Summary of SuperCRUNCH Components
 
-Below, a summary of the main topics and modules is provided in the approximate order in which they would be used. Complete instructions for performing each step are provided in the individual wiki pages for each topic. These can be reached by clicking on the relevant link below or to the right on the wiki toolbar. 
+SuperCRUNCH is a modular workflow that contains several major steps. These are depicted in the figure below:
+
+![SuperCrunch workflow](https://github.com/dportik/SuperCRUNCH/blob/master/docs/Figure-1.jpg)
+
+In the list below, a summary of the main topics and modules is provided in the approximate order in which they would be used. Complete instructions for performing each step are provided in the individual wiki pages for each topic. These can be reached by clicking on the relevant link below or to the right on the wiki toolbar. 
 
 **Remember, helpful information can always be displayed on the command line by running any module using the -h flag.** 
 
