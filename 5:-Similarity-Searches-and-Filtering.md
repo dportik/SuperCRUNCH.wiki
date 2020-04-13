@@ -151,7 +151,10 @@ The huge gap between these coordinates is a strong signal that duplicate genes a
 
 ##### Merging strategies
 
-Given these different scenarios, I designed three options to handle instances of non-overlapping coordinates. These are implemented using the `-m ` flag, and include `span`, `nospan`, and `all`. 
+Given these different scenarios, I designed three options to handle instances of non-overlapping coordinates. These are implemented using the `-m ` flag, and include `span`, `nospan`, and `all`. A visual depiction of these strategies, and their effect on the above scenarios is shown in the figure below:
+
+![SuperCrunch coords](https://github.com/dportik/SuperCRUNCH/blob/master/docs/Figure-3.jpg)
+
 
 ##### `span` 
 
@@ -442,7 +445,10 @@ The huge gap between these coordinates is a strong signal that duplicate genes a
 
 ##### Merging strategies
 
-Given these different scenarios, I designed three options to handle instances of non-overlapping coordinates. These are implemented using the `-m ` flag, and include `span`, `nospan`, and `all`. 
+Given these different scenarios, I designed three options to handle instances of non-overlapping coordinates. These are implemented using the `-m ` flag, and include `span`, `nospan`, and `all`. A visual depiction of these strategies, and their effect on the above scenarios is shown in the figure below:
+
+![SuperCrunch coords](https://github.com/dportik/SuperCRUNCH/blob/master/docs/Figure-3.jpg)
+
 
 ##### `span` 
 
