@@ -25,17 +25,13 @@ An overview of the components of SuperCRUNCH can be found on the [Analysis Overv
 
 ## Tutorials and Examples
 
-New tutorials corresponding to the updated version of SuperCRUNCH (v1.2+) are being built and will be available soon. Please check back! 
+There are currently nine tutorials, which cover the full range of analyses run in the SuperCRUNCH publication. These tutorials can be found on the [OSF SuperCRUNCH project page](https://osf.io/bpt94/). Each tutorial includes all data and instructions necessary to replicate the analysis. An overview of the available tutorials can be found on the [**Tutorials**](https://github.com/dportik/SuperCRUNCH/wiki/Tutorials) wiki. 
 
 ## Citation
 
-SuperCRUNCH is currently described in a pre-print available on BioRxiv:
+SuperCRUNCH was published as:
 
-+ Portik, D.M., and J.J. Wiens. (2019) SuperCRUNCH: A toolkit for creating and manipulating supermatrices and other large phylogenetic datasets. BioRxiv, https://www.biorxiv.org/content/10.1101/538728v2.
-
-SuperCRUNCH is also in peer-review, and we hope to have a formal publication soon. 
-
-If you use SuperCRUNCH for your research, please cite the above BioRxiv publication (for now).
++ Portik, D.M., and J.J. Wiens. (2020) SuperCRUNCH: A bioinformatics toolkit for creating and manipulating supermatrices and other large phylogenetic datasets. Methods in Ecology and Evolution, *Early View*. https://doi.org/10.1111/2041-210X.13392
 
 ## License
 
