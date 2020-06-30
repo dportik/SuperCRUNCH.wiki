@@ -75,7 +75,7 @@ Regardless of the relabeling scheme selected, an output key (tab-delimited table
 ### Basic Usage:
 
 ```
-python <input directory> -o <output directory> -r <relabeling option>
+python Fasta_Relabel_Seqs.py -i <input directory> -o <output directory> -r <relabeling option>
 ```
 
 ### Argument Explanations:
@@ -819,7 +819,7 @@ The `Fasta_Convert.py` module converts a directory of aligned fasta files into b
 ### Basic Usage:
 
 ```
-python -i <input directory> -o <output directory> 
+python Fasta_Convert.py -i <input directory> -o <output directory> 
 ```
 
 ### Argument Explanations:
@@ -1028,6 +1028,6 @@ Trachylepis_sulcata_AMB6839	4
 
 -----------
 
-Last updated: February, 2020
+Last updated: June, 2020
 
 For SuperCRUNCH v1.2
