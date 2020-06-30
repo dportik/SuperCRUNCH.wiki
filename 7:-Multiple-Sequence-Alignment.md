@@ -44,7 +44,7 @@ The output from MAFFT is an interleaved fasta with sequences in all lowercase, a
 ### Basic Usage:
 
 ```
-python -i <input directory> -o <output directory>
+python Adjust_Direction.py -i <input directory> -o <output directory>
 ```
 
 ### Argument Explanations:
@@ -257,7 +257,7 @@ The `-a ` flag determines which alignment method(s) are used:
 ### Basic Usage:
 
 ```
-python -i <input directory> -o <output directory> -a <alignment method>
+python Align.py -i <input directory> -o <output directory> -a <alignment method>
 ```
 
 ### Argument Explanations:
@@ -588,6 +588,6 @@ The combination of the `Coding_Translation_Tests.py` module and the MACSE implem
 
 -----------
 
-Last updated: October, 2019
+Last updated: June, 2020
 
 For SuperCRUNCH v1.2
