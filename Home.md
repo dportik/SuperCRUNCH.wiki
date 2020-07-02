@@ -31,7 +31,7 @@ There are currently nine tutorials, which cover the full range of analyses run i
 
 SuperCRUNCH was published as:
 
-+ Portik, D.M., and J.J. Wiens. (2020) SuperCRUNCH: A bioinformatics toolkit for creating and manipulating supermatrices and other large phylogenetic datasets. Methods in Ecology and Evolution, *Early View*. https://doi.org/10.1111/2041-210X.13392
++ Portik, D.M., and J.J. Wiens. (2020) SuperCRUNCH: A bioinformatics toolkit for creating and manipulating supermatrices and other large phylogenetic datasets. Methods in Ecology and Evolution, 11: 763-772. https://doi.org/10.1111/2041-210X.13392
 
 ## License
 
