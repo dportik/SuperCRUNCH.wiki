@@ -1,8 +1,8 @@
 # Parsing Loci <a name="TOP"></a>
 
 + [Overview](#O)
-+ [Obtaining Loci Search Terms](#OLST)
-    + [How do loci searches work?](#HDLSW)
++ [Obtaining Locus Search Terms](#OLST)
+    + [How do locus searches work?](#HDLSW)
     + [How do I know how well my search terms are performing?](#HSTP)
     + [What's the best strategy for recovering mitochondrial genes?](#RMG)
     + [How do I search for UCE loci?](#SFUL)
@@ -17,7 +17,7 @@ SuperCRUNCH can be used to find sequences based on a list of taxon names and a l
 
 ---------------
 
-## Obtaining Loci Search Terms <a name="OLST"></a>
+## Obtaining Locus Search Terms <a name="OLST"></a>
 
 
 SuperCRUNCH requires a list of loci and associated search terms to initially identify the contents of sequence records. For each locus included in the list, SuperCRUNCH will search for associated gene abbreviation and description in the sequence record. The choice of loci to include will inherently be group-specific, and surveys of phylogenetic and phylogeographic papers may help to identify an appropriate marker set. There is no limit to the number of loci, and SuperCRUNCH can also be used to search for large genomic data sets available on the NCBI nucleotide database, such as those obtained through sequence capture experiments (UCEs, anchored enrichment, etc.). For detailed instructions on searching for UCEs, see the section below.
@@ -55,7 +55,7 @@ The above example is a subset of loci from a locus search terms file I used for 
 
 [Back to top](#TOP)
 
-### How do loci searches work?  <a name="HDLSW"></a>
+### How do locus searches work?  <a name="HDLSW"></a>
 
 Searches for loci are conducted using the `Parse_Loci.py` module. The sequence records are parsed to obtain metadata that is entered into an SQL database. Among other information, the description line (minus accession and taxon name) is entered as one column in the database. Before it is entered, the description line is converted to uppercase and stripped of the following characters: `,`, `;`, `:`, `(`, and `)`. Here is an example of how the descriptions of four sequence records are transformed before they are entered into the SQL database.
 
