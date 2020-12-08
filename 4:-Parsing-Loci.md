@@ -28,7 +28,7 @@ The format of the locus text file involves three tab-delimited columns.
 
 + Column Two: The second column contains the known abbreviation(s) for the gene or marker. Abbreviations should not include any spaces, but can contain numbers and other characters (like dashes). The second column can contain multiple abbreviations, which should be separated by a semi-colon, with no extra spaces between abbreviations. 
 
-+ Column Three: The third column contains a longer label of the gene or marker, such as its full name or description. This third column can also contain multiple search entries, which also should be separated by a semi-colon with no extra spaces between label entries. Because of the way searching works, the locus description terms should not contain any of the following characters: `,`, `;`, `:`, `(`, or `)`. 
++ Column Three: The third column contains a longer label of the gene or marker, such as its full name or description. This third column can also contain multiple search entries, which also should be separated by a semi-colon with no extra spaces between label entries. Because of the way searching works, the locus description terms should not be distinguished by any of the following characters: `,`, `;`, `:`, `(`, or `)`. They can contain them, but these characters will be automatically removed from the descriptions when they are read by the program. This character removal also happens to the sequence description lines.
 
 The abbreviations and labels are not case-specific, as they are converted to uppercase during actual searches, along with the description lines of the sequences. 
 
