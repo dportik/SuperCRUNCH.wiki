@@ -101,7 +101,7 @@ There are many ways to perform analyses using SuperCRUNCH, and you may find your
 
 + **Organization.** Consider how you will organize your starting input files, and how you will manage files generated across steps. 
 
-+ **File Management.** SuperCRUNCH requires that you specify the output directory to write new files for every step. It is good practice to create a new output directory for each step, and to direct the output from the corresponding module to that folder. It is best to number these folders so that the progression across steps is easy to follow. For example, one might use this folder structure for an analysis:
++ **File Management.** In general, SuperCRUNCH requires specifying an input directory of files and an output directory of files, with some exceptions. To organize your analysis, it is best to create a new directory for each step with input and output subdirectories. For new users, it might be best to copy/paste relevant output files from a previous step into the inputs folder for the next step. For advanced users, this may not be as efficient. It is best to number the folders so that the progression across steps is easy to follow. For example, one might use this folder structure for an analysis:
 
 ```
 Analysis-Hyperoliids
@@ -109,37 +109,48 @@ Analysis-Hyperoliids
 ├── 00-Starting-seqs/
 │   ├── input
 │   └── output
+│
 ├── 01-Taxon-assess/
 │   ├── input
 │   └── output
+│
 ├── 02-Rename-merge/
 │   ├── input
 │   └── output
+│
 ├── 03-Starting-materials/
 │   ├── Fasta file of GenBank/local sequences (with or without updated taxon names)
 │   ├── Locus search terms file
 │   └── Taxon names list
+│
 ├── 04-Cluster-blast/
 │   ├── input
 │   └── output
+│
 ├── 05-Filter-seqs/
 │   ├── input
 │   └── output
+│
 ├── 06-Min-taxa/
 │   ├── input
 │   └── output
+│
 ├── 07-Adjust/
 │   ├── input
 │   └── output
+│
 ├── 08-Align/
 │   ├── input
 │   └── output
+│
 ├── 09-Trim/
 │   ├── input
 │   └── output
+│
 ├── 10-Convert/
 │   ├── input
 │   └── output
+│
 ├── 11-Concatenate/
 │   ├── input
 │   └── output
