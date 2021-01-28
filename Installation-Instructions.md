@@ -25,7 +25,7 @@ conda activate supercrunch
 
 You can then run all SuperCRUNCH modules in this environment. 
 
-NOTE - this will install all requirements except for `MACSE`, which is a jar file that must be downloaded from [**here**](https://bioweb.supagro.inra.fr/macse/index.php?menu=releases) (get V2.05).
+NOTE - this will install all requirements except for `MACSE`, which is a jar file that must be downloaded from [**here**](https://bioweb.supagro.inra.fr/macse/index.php?menu=releases) (get V2.05). The location of this jar file must be specified if running the `Align.py` with the macse option.
 
 
 ### Manual Installation
