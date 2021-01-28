@@ -3,74 +3,48 @@
 **SuperCRUNCH** requires installing several dependencies for full functionality, including Python packages and external dependencies. Instructions for installing all dependencies are provided below. 
 
 
-### Python Packages
+### Required Packages
 
-SuperCRUNCH uses several Python packages, including: 
+SuperCRUNCH uses several Python packages, including [**BioPython**](https://biopython.org/), numpy, and sqlite3. 
 
-+ [**BioPython**](https://biopython.org/)
+It also requires several external dependencies, including [**Biopython**](https://biopython.org/), [**NCBI-BLAST+**](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=Download), [**CD-HIT-EST**](http://weizhongli-lab.org/cd-hit/), [**MAFFT**](https://mafft.cbrc.jp/alignment/software/), [**Muscle**](https://www.drive5.com/muscle/), [**Clustal-O**](http://www.clustal.org/omega/), [**MACSE**](https://bioweb.supagro.inra.fr/macse/), and [**trimAl**](http://trimal.cgenomics.org/). 
 
-+ numpy
+### Installation with conda
 
-+ sqlite3 
-
-SuperCRUNCH is written in Python (for 2.7 and 3.7). It requires having the [BioPython]((https://biopython.org/)), numpy, and sqlite3 python packages installed. Depending on your system, you may already have several of the Python packages. Numpy is a package for scientific computing, and it is generally included with the Python library in newer platforms. Numpy can also be installed as part of the SciPy package collection and instructions for doing so can be found [here](http://www.numpy.org/). The sqlite3 package is generally shipped with most versions of Python, and is used to conduct SQL tasks. BioPython is used to read and write sequence data files and perform various functions. It does not come standard with Python, and must be installed. BioPython can be installed using pip or installed from source, and instructions for doing so can be found [here](https://biopython.org/wiki/Download). SuperCRUNCH has been tested for BioPython v1.7.2 and 1.7.3.
-
-### External Dependencies
-
-SuperCRUNCH also relies on several external dependencies, including: 
-
-+ [**NCBI-BLAST+**](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=Download)
-
-+ [**CD-HIT-EST**](http://weizhongli-lab.org/cd-hit/) 
-
-+ [**MAFFT**](https://mafft.cbrc.jp/alignment/software/) 
-
-+ [**Muscle**](https://www.drive5.com/muscle/) 
-
-+ [**Clustal-O**](http://www.clustal.org/omega/) 
-
-+ [**MACSE v2**](https://bioweb.supagro.inra.fr/macse/)
-
-+ [**trimAl**](http://trimal.cgenomics.org/) 
-
-Download and installation instructions can be found using the above links for each program. With the exception of MACSE, which is a jar file (java executable), all other programs need to be in PATH to work properly for SuperCRUNCH. This can be accomplished by putting all the executables in a directory and setting it in PATH (quick guide [here](http://osxdaily.com/2014/08/14/add-new-path-to-path-command-line/)). 
-
-**NOTE:** I encountered problems when I installed the openmp version of cd-hit-est from source, which is used for automated clustering in `Cluster_Blast_Extract.py`. The clusters created were inconsistent and I could not replicate results across identical runs. This issue was resolved using the regular version of cd-hit-est, which was compiled using 'make openmp=no'. If you install from source I *strongly* recommend doing the same.
-
-After installation, please check to make sure that the relevant executables are in PATH (type their name on the command line and they should run) and that they have the following names which are case-sensitive (if not, relabel them accordingly). That is, you should be able to type the name in italics on the command line and this action should run the corresponding program. Running the -h option for each program should also reveal the version number.
-
-+ **NCBI-BLAST+**: *blastn*, *makeblastdb*; tested for version 2.7.1+
-
-+ **CD-HIT-EST**: *cd-hit-est*; tested for version 4.7 (non-openmp)
-
-+ **MAFFT**: *mafft*; tested for version 7.407
-
-+ **Muscle**: *muscle*; tested for version 3.8.31
-
-+ **Clustal-O**: *clustalo*; tested for version 1.2.3
-
-+ **trimAl**: *trimal*; tested for version 1.4.22
-
-For example, try running:
+Installation of these requirements is easy and fast using `conda`. The [supercrunch-conda-env.yml](https://github.com/dportik/SuperCRUNCH/blob/master/supercrunch-conda-env.yml) file can be used to create the correct conda environment:
 
 ```
-user$ blastn -h
-user$ makeblastdb -h
-user$ cd-hit-est -h
-user$ mafft -h
-user$ muscle -h
-user$ clustalo -h
-user$ trimal -h
+conda create -f supercrunch-conda-env.yml
 ```
 
-After each of the above commands, the program should run and display the help menu.
+The resulting conda environment can then be activated using:
+
+```
+conda activate supercrunch
+```
+
+You can then run all SuperCRUNCH modules in this environment. 
+
+NOTE - this will install all requirements except for `MACSE`, which is a jar file that must be downloaded from [**here**](https://bioweb.supagro.inra.fr/macse/index.php?menu=releases) (get V2.05).
+
+
+### Manual Installation
+
+#### Python packages
+
+You can install BioPython and numpy using tools like `pip` or `brew`:
+
+```
+pip install biopython
+pip install numpy
+```
 
 You can test that BioPython is installed correctly by first opening python on the command line, and then importing BioPython (the actual Python package is called Bio):
 
 ```
 user$ python
-Python 2.7.15 (default, Nov 27 2018, 21:24:58) 
-[GCC 4.2.1 Compatible Apple LLVM 10.0.0 (clang-1000.11.45.5)] on darwin
+Python 3.7.3 (default, Jun 19 2019, 07:38:49) 
+[Clang 10.0.1 (clang-1001.0.46.4)] on darwin
 Type "help", "copyright", "credits" or "license" for more information.
 >>> import Bio
 >>>
@@ -101,88 +75,56 @@ Type "help", "copyright", "credits" or "license" for more information.
 
 If these checks are passed then everything should run properly. 
 
-### Module Dependencies List
+#### External Dependencies
 
-For quick reference, here is a list of the currently available **SuperCRUNCH** modules and their dependencies:
+SuperCRUNCH also relies on several external dependencies, including: 
 
-#### Adjust_Direction.py 
-+ *BioPython*
-+ *mafft*
++ [**NCBI-BLAST+**](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=Download)
 
-#### Align.py
-+ *BioPython* 
-+ *mafft* 
-+ *muscle* 
-+ *clustalo* 
-+ *macse*
++ [**CD-HIT-EST**](http://weizhongli-lab.org/cd-hit/) 
 
-#### Cluster_Blast_Extract.py 
-+ *BioPython* 
-+ *cd-hit-est* 
-+ *blastn* 
-+ *makeblastdb*
++ [**MAFFT**](https://mafft.cbrc.jp/alignment/software/) 
 
-#### Coding_Translation_Tests.py
-+ *BioPython*
++ [**Muscle**](https://www.drive5.com/muscle/) 
 
-#### Concatenation.py 
-+ **None!**
++ [**Clustal-O**](http://www.clustal.org/omega/) 
 
-#### Contamination_Filter.py
-+ *BioPython* 
-+ *blastn* 
-+ *makeblastdb*
++ [**MACSE v2**](https://bioweb.supagro.inra.fr/macse/)
 
-#### Fasta_Convert.py 
-+ *BioPython*
++ [**trimAl**](http://trimal.cgenomics.org/) 
 
-#### Fasta_Filter_by_Min_Seqs.py
-+ **None!**
+Download and installation instructions can be found using the above links for each program. With the exception of MACSE, which is a jar file (java executable), all other programs need to be in PATH to work properly for SuperCRUNCH. This can be accomplished by putting all the executables in a directory and setting it in PATH (quick guide [here](http://osxdaily.com/2014/08/14/add-new-path-to-path-command-line/)). 
 
-#### Fasta_Get_Taxa.py
-+ **None!**
+**NOTE:** I encountered problems when I installed the openmp version of cd-hit-est from source, which is used for automated clustering in `Cluster_Blast_Extract.py`. The clusters created were inconsistent and I could not replicate results across identical runs. This issue was resolved using the regular version of cd-hit-est, which was compiled using 'make openmp=no'. If you install from source I *strongly* recommend doing the same.
 
-#### Fasta_Relabel_Seqs.py 
-+ **None!**
+After installation, please check to make sure that the relevant executables are in PATH (type their name on the command line and they should run) and that they have the following names which are case-sensitive (if not, relabel them accordingly). That is, you should be able to type the name in italics on the command line and this action should run the corresponding program. Running the -h option for each program should also reveal the version number.
 
-#### Filter_Seqs_and_Species.py 
-+ *BioPython*
++ **NCBI-BLAST+**: *blastn*, *makeblastdb*; tested for version 2.10.1
 
-#### Infer_Supermatrix_Combinations.py
-+ **None!**
++ **CD-HIT-EST**: *cd-hit-est*; tested for version 4.8.1
 
-#### Make_Acc_Table.py 
-+ **None!**
++ **MAFFT**: *mafft*; tested for version 7.475
 
-#### Parse_Loci.py 
-+ *BioPython* 
++ **Muscle**: *muscle*; tested for version 3.8.31
 
-#### Reference_Blast_Extract.py 
-+ *BioPython* 
-+ *blastn* 
-+ *makeblastdb*
++ **Clustal-O**: *clustalo*; tested for version 1.2.4
 
-#### Remove_Duplicate_Accessions.py 
-+ *BioPython*
++ **trimAl**: *trimal*; tested for version 1.4.1 - 1.4.22
 
-#### Rename_Merge.py 
-+ *BioPython* 
+For example, try running:
 
-#### Seq_Length_Heterogeneity.py 
-+ **None!**
+```
+user$ blastn -h
+user$ makeblastdb -h
+user$ cd-hit-est -h
+user$ mafft -h
+user$ muscle -h
+user$ clustalo -h
+user$ trimal -h
+```
 
-#### Taxa_Assessment.py 
-+ *BioPython* 
-
-#### Trim_Alignments_Custom.py
-+ *BioPython* 
-+ *trimal*
-
-#### Trim_Alignments_Trimal.py 
-+ *trimal*
+After each of the above commands, the program should run and display the help menu.
 
 -----------
 
-Last updated: September, 2019
-
-For SuperCRUNCH v1.2
+Last updated: January, 2021
