@@ -63,6 +63,7 @@ In this example:
 
 
 ------------------------------
+
 ### How do locus searches work?  <a name="HDLSW"></a>
 
 Searches for loci are conducted using the `Parse_Loci.py` module. The sequence records are parsed to obtain metadata that is entered into an SQL database. Among other information, the description line (minus accession and taxon name) is entered as one column in the database. Before it is entered, the description line is converted to uppercase and stripped of the following characters: `,`, `;`, `:`, `(`, and `)`. Here is an example of how the descriptions of four sequence records are transformed before they are entered into the SQL database.
@@ -94,25 +95,33 @@ Note the `,`, `;`, `:`, `(`, and `)` have been removed, and the lines are in upp
 For each locus, a search is conducted for every abbreviation and gene description included. Let's take one gene as an example, and assume this is the contents of the locus file:
 
 ```
-Label	Abbreviation	Description
-CMOS	CMOS;C-MOS	oocyte maturation factor
+Label	Abbreviation	Description	Negative
+```
+Terms:
+```
+CMOS	CMOS;C-MOS	oocyte maturation factor	N/A
 ```
 
-This would result in a search for the following three terms:
+This would result in a search for the following:
 
+Abbreviations:
 `' CMOS '`
 
 `' C-MOS '`
 
+Description:
 `'OOCYTE MATURATION FACTOR'`
+
+Negative:
+`N/A`
 
 Note that the search terms are also converted to uppercase, and that the abbreviations receive an extra space character on both sides. 
 
 For those familiar with SQL, the actual search query is like so:
 
-`SELECT * FROM records WHERE description LIKE '%term%'"`
+`SELECT * FROM records WHERE description LIKE '%searchterm%' AND description NOT LIKE '%negative%'"`
 
-In this instance, the term refers to one of the three search terms we found for locus CMOS. The `%` characters allow any characters to be present outside of the term itself. 
+In this instance, the searchterm refers to one of the three search terms (abbreviations and descriptions) we found for locus CMOS. The `%` characters allow any characters to be present outside of the term itself. The negative refers to the negative search term. In this case, the null value is being used (`N/A`), which should not match anything in the record. If a different value was provided (e.g., `pseudogene`), then this could match some records and exclude them from the SQL results returned.
 
 For abbreviations, this will allow matches to:
 
@@ -161,52 +170,6 @@ In the above example, the search term `kinase anchor protein 9` would be matched
 
 [Back to top](#TOP)
 
-### How do I know how well my search terms are performing? <a name="HSTP"></a>
-
-Given the variation in gene abbreviations and descriptions, it is best to use a combination of search terms to obtain the best results. I recommend searching for the gene on GenBank and inspecting several records to identify the best set of search terms, and start there. When the `Parse_Loci.py` module is run, the number of record matches for every search term is displayed on-screen. For example:
-
-```
-
-Searching for CMOS:
-
-	683 records found using term: ' CMOS '
-	554 records found using term: ' C-MOS '
-	1,002 records found using term: 'OOCYTE MATURATION FACTOR'
-
-	1,304 total unique records found for CMOS.
-	Writing 1,304 records to CMOS.fasta
-
-	Elapsed time: 0:00:00.347526 (H:M:S).
-	
-```
-
-This way, you'll know exactly how many records were found for each search term. In this case, 683, 554, and 1,002 records were found using each of the three search terms for CMOS (`' CMOS '`, `' C-MOS '`, and `'OOCYTE MATURATION FACTOR'`). When this record pool was combined and redundant matches removed, it resulted in a total of 1,304 unique records matched. 
-
-The `Parse_Loci.py` module is trivial to run multiple times after the SQL database is constructed from the records. If you think there are some records not being recovered, you can add search terms to a locus and re-run the search. If the total changes, you'll know you recovered additional records or not. If you choose to re-run this step multiple times, just make sure you specify a different output directory each time!
-
-[Back to top](#TOP)
-
-### What's the best strategy for recovering mitochondrial genes? <a name="RMG"></a>
-
-SuperCRUNCH has the ability to slice out sequences from larger records - included whole mitochondrial genomes. If your starting sequence set contains complex mtDNA records (long stretches of mtDNA composed of multiple loci) or whole mitogenomes, you'll want to target these in your searches for any mitochondrial gene. Let's say we want to find all ND2 sequences. 
-
-We can include the following abbreviation:
-
-```
-ND2
-```
-
-And we can include the following locus description terms:
-
-```
-dehydrogenase subunit 2
-mitochondrion complete genome
-mitochondrial DNA complete genome
-mitochondrion partial genome
-```
-
-This will include ND2-specific records as well as larger mtDNA fragments that may contain partial or full ND2 sequence. We can easily extract the ND2 region from all these record types in a downstream step (see [Similarity Searches and Filtering](https://github.com/dportik/SuperCRUNCH/wiki/5:-Similarity-Searches-and-Filtering)).
-
 
 ------------------------------
 
@@ -239,22 +202,108 @@ If no negative search term should be used, the null value of `N/A` should be use
 
 [Back to top](#TOP)
 
+-------------------------------
+
+### How do I know how well my search terms are performing? <a name="HSTP"></a>
+
+Given the variation in gene abbreviations and descriptions, it is best to use a combination of search terms to obtain the best results. I recommend searching for the gene on GenBank and inspecting several records to identify the best set of search terms, and start there. When the `Parse_Loci.py` module is run, the number of record matches for every search term is displayed on-screen. For example:
+
+```
+
+Searching for CMOS:
+
+	There are 3 total search terms to use.
+	No negative search terms included for sequence descriptions.
+
+	683 records found using term: ' CMOS '
+	554 records found using term: ' C-MOS '
+	1,002 records found using term: 'OOCYTE MATURATION FACTOR'
+
+	1,304 total unique records found for CMOS.
+	Writing 1,304 records to CMOS.fasta
+
+	Elapsed time: 0:00:00.347526 (H:M:S).
+	
+```
+
+This way, you'll know exactly how many records were found for each search term. In this case, 683, 554, and 1,002 records were found using each of the three search terms for CMOS (`' CMOS '`, `' C-MOS '`, and `'OOCYTE MATURATION FACTOR'`). When this record pool was combined and redundant matches removed, it resulted in a total of 1,304 unique records matched. 
+
+For a more complex search, in which 16S is being targeted as well as whole mitogenomes, this is particularly helpful:
+
+```
+Searching for MTDNA_16S:
+
+	There are 9 total search terms to use.
+	Excluding records with these terms in sequence description: PSEUDOGENE
+
+	45,288 records found using term: ' 16S '
+	43,875 records found using term: '16S RIBOSOMAL RNA'
+	7,241 records found using term: 'LARGE SUBUNIT RIBOSOMAL'
+	1,886 records found using term: '16S RRNA'
+	360 records found using term: 'MITOCHONDRION COMPLETE GENOME'
+	31 records found using term: 'MITOCHONDRIAL DNA COMPLETE GENOME'
+	217 records found using term: 'MITOCHONDRION PARTIAL GENOME'
+	2 records found using term: 'PARTIAL MITOCHONDRIAL GENOME'
+	1 records found using term: 'COMPLETE MITOCHONDRIAL GENOME'
+
+	54,001 total unique records found for MTDNA_16S.
+	Writing 54,001 records to MTDNA_16S.fasta
+
+	Elapsed time: 0:00:04.728652 (H:M:S).
+```
+
+The `Parse_Loci.py` module is trivial to run multiple times after the SQL database is constructed from the records. If you think there are some records not being recovered, you can add search terms to a locus and re-run the search. If the total changes, you'll know you recovered additional records or not. If you choose to re-run this step multiple times, just make sure you specify a different output directory each time!
+
+[Back to top](#TOP)
+
+### What's the best strategy for recovering mitochondrial genes? <a name="RMG"></a>
+
+SuperCRUNCH has the ability to slice out sequences from larger records - included whole mitochondrial genomes. If your starting sequence set contains complex mtDNA records (long stretches of mtDNA composed of multiple loci) or whole mitogenomes, you'll want to target these in your searches for any mitochondrial gene. Let's say we want to find all ND2 sequences. 
+
+We can include the following abbreviation:
+
+```
+ND2
+```
+
+And we can include the following locus description terms:
+
+```
+dehydrogenase subunit 2
+mitochondrion complete genome
+mitochondrial DNA complete genome
+mitochondrion partial genome
+```
+
+And it would be a good idea to include the following negative search term:
+```
+pseudogene
+```
+
+So the search terms file would look like this:
+```
+ND2	ND2	dehydrogenase subunit 2;mitochondrion complete genome;mitochondrial DNA complete genome;mitochondrion partial genome
+	pseudogene
+```
+
+This will include ND2-specific records as well as larger mtDNA fragments that may contain partial or full ND2 sequence. It will also exclude any ND2 pseudogenes from being selected. We can easily extract the ND2 region from all these record types (ND2 records and whole mtdna genomes) in a downstream step (see [Similarity Searches and Filtering](https://github.com/dportik/SuperCRUNCH/wiki/5:-Similarity-Searches-and-Filtering)).
+
 -----------------------------------
 
 ### How do I search for UCE loci? <a name="SFUL"></a> 
 
 The strategy for obtaining sets of UCE sequences is a little different from the smaller locus sets. To generate a locus search terms file, I retrieved the uce names from the ***uce-5k-probes.fasta*** file located [here](https://github.com/faircloth-lab/uce-probe-sets/tree/master/uce-5k-probe-set). Unfortunately, there does not appear to be a standard naming convention for the UCE loci on GenBank. If the sequences have been properly curated, then the description lines *should* contain the uce name somewhere (uce-10, uce-453, uce-5810, etc). If so, they will be compatible with the the 5k UCE locus search terms file (`Locus-Search-Terms_UCE_5k_set.txt`) I've made available in the data folder [here](https://github.com/dportik/SuperCRUNCH/tree/master/data/locus-search-terms).
 
-Here are partial contents from the UCE locus search term file:
+Here are partial contents from a UCE locus search term file:
 
 ```
-uce-5805	uce-5805	xxxxxxxxxxxx
-uce-5806	uce-5806	xxxxxxxxxxxx
-uce-5808	uce-5808	xxxxxxxxxxxx
-uce-5810	uce-5810	xxxxxxxxxxxx
+uce-5805	uce-5805	xxxxxxxxxxxx	N/A
+uce-5806	uce-5806	xxxxxxxxxxxx	N/A
+uce-5808	uce-5808	xxxxxxxxxxxx	N/A
+uce-5810	uce-5810	xxxxxxxxxxxx	N/A
 ```
 
-Notice that the third column always contains a junk term. Unfortunately, UCE loci have been numbered in a suboptimal way. For example, the label `uce-1` is used instead of `uce-0001`. This causes problems when searching for locus descriptions, because the term `uce-1` is a substring that will be found inside many other uce terms (`uce-10`, `uce-104`, `uce-1638`, etc). Because of this, the locus description search will not work properly, and we have to rely exclusively on the abbreviation to find the correct sequences.
+Notice that the third column always contains a junk term. Unfortunately, UCE loci have been numbered in a suboptimal way. For example, the label `uce-1` is used instead of `uce-0001`. This causes problems when searching for locus descriptions, because the term `uce-1` is a substring that will be found inside many other uce terms (`uce-10`, `uce-104`, `uce-1638`, etc). Because of this, the locus description search will not work properly, and we have to rely exclusively on the abbreviation to find the correct sequences. A negative search term is not used here either, so the fourth column is filled with `N/A`.
 
 
 Here are some properly labeled GenBank records for UCE sequences:
@@ -285,7 +334,7 @@ The locus abbreviation search terms successfully retrieved the corresponding loc
 
 ## Building Fasta Files for Loci Available <a name="BFF"></a>
 
-To implement the locus search terms to find sequences and build fasta files, the `Parse_Loci.py` module can be used. The details of this module are provided below.
+To implement the locus search terms to find sequences and write the gene-specific fasta files, the `Parse_Loci.py` module can be used. The details of this module are provided below.
 
 [Back to top](#TOP)
 
