@@ -5,12 +5,18 @@
 + [Using Local Sequences](#ULS)
 + [Resolving Duplicate Records](#RDR)
     + [Remove_Duplicate_Accessions.py](#RDA)
++ [Decreasing GenBank File Size](#DGFS)
+    + [Remove_Long_Accessions.py](#RML)
 
 ---------------
 
 ## **Overview** <a name="O"></a>
 
 To run **SuperCRUNCH**, you will need to provide a fasta file of nucleotide sequence records. This fasta file can contain records downloaded directly from GenBank, local (unpublished) sequence records, or a combination of GenBank and local sequences. 
+
+The naming conventions for records is described for both GenBank and local sequence data in the [Obtaining GenBank Sequence Data](#OGSD) and [Using Local Sequences](#ULS) sections.
+
+Sometimes, there are problems with downloaded data. For example, duplicate accessions will cause errors in the pipeline. In other cases, large shotgun genome sequences have resulted in a massive file size. These can be filtered out with a cleaning step, as they are not used in the analysis anyways. Both pre-cleaning steps are described in the [Resolving Duplicate Records](#RDR) and [Decreasing GenBank File Size](#RDR) sections.
 
 ---------------
 
@@ -246,8 +252,58 @@ A filtered fasta file (free of any duplicate accessions) is written to the outpu
 
 [Back to top](#TOP)
 
+---------------
+
+## Decreasing GenBank File Size <a name="DGFS"></a>
+
+Sometimes very large sequence records are downloaded as part of a GenBank search and retrieval. Most represent shotgun genome sequences, which are not useful for SuperCRUNCH. These can be easily removed using the `Remove_Long_Accessions.py` module, which 
+
+For large files, this is not easily performed without an automated method. The module below, `Remove_Long_Accessions.py`, can be used to easily accomplish this.
+
+[Back to top](#TOP)
+
+---------------
+
+## Remove_Long_Accessions.py <a name="RML"></a>
+
+The purpose of this module is to search through a fasta file and remove any records that exceed the maximum sequence length specified by the `-s`/`--seqlength` argument. 
+
+
+### Basic Usage:
+
+```
+python Remove_Long_Accessions.py -i <fasta file> -o <output directory> -s <max sequence length>
+```
+
+### Argument Explanations:
+
+##### `-i <full-path-to-file>` or `--input <full-path-to-file>`
+ 
+> **Required**:  The full path to a fasta file of sequence data to filter.
+
+##### `-o <path-to-directory>` or `--outdir <path-to-directory>`  
+
+> **Required**: The full path to an existing directory to write the output fasta file.
+
+##### `-s <integer>` or `--seqlength <integer>`  
+
+> **Required**: The maximum sequence length to retain.
+
+
+### Example Usage:
+
+```
+python Remove_Long_Accessions.py -i /bin/starting_material/Iguania_GenBank.fasta -o /bin/starting_material/lengthfiltered/ -s 50000
+```
+> The above command will remove all sequences longer than 50,000 bp in `Iguania_GenBank.fasta` and write the output file (called `Iguania_GenBank-LengthFiltered.fasta`) to the existing directory `/bin/starting_material/lengthfiltered/`.
+
+### Outputs
+
+A filtered fasta file (free of sequences longer than `-s` value) is written to the output directory specified using the `-o ` flag. The output file is named based on the input file. If the input file is called `Hyperoliid-seqs.fasta`, the output will be called `Hyperoliid-seqs-LengthFiltered.fasta`. That is, the `NAME` component of `NAME.fasta` is used to create an output file called `NAME-LengthFiltered.fasta`.
+
+[Back to top](#TOP)
+
 -----------
 
-Last updated: October, 2019
+Last updated: January, 2021
 
-For SuperCRUNCH v1.2
