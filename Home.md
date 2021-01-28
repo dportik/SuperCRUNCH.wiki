@@ -6,18 +6,9 @@ Welcome to the **SuperCRUNCH** wiki! These pages are intended to help you get Su
 
 ## Installation
 
-SuperCRUNCH consists of a set of modules written in Python that function as stand-alone command-line scripts. These modules are compatible with Python 2 and Python 3. These modules are available in the [supercrunch-scripts](https://github.com/dportik/SuperCRUNCH/tree/master/supercrunch-scripts) folder. They can be downloaded and executed independently without the need to install SuperCRUNCH as a Python package or library, making them easy to use and edit. The scripts function independently, and do not require being contained or used from the same directory. There are several external dependencies that should be installed prior to use of SuperCRUNCH, including:
+There are several dependencies required to run SuperCRUNCH, including Python packages ([**BioPython**](https://biopython.org/) and [numpy](https://numpy.org/)), as well as external tools ([**NCBI-BLAST+**](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=Download), [**CD-HIT-EST**](http://weizhongli-lab.org/cd-hit/), [**MAFFT**](https://mafft.cbrc.jp/alignment/software/), [**Muscle**](https://www.drive5.com/muscle/), [**Clustal-O**](http://www.clustal.org/omega/), [**MACSE**](https://bioweb.supagro.inra.fr/macse/), and [**trimAl**](http://trimal.cgenomics.org/)). 
 
-+ [Biopython](https://biopython.org/)
-+ [NCBI-BLAST+](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=Download)
-+ [CD-HIT-EST](http://weizhongli-lab.org/cd-hit/)
-+ [MAFFT](https://mafft.cbrc.jp/alignment/software/)
-+ [Muscle](https://www.drive5.com/muscle/)
-+ [Clustal-O](http://www.clustal.org/omega/)
-+ [MACSE](https://bioweb.supagro.inra.fr/macse/)
-+ [trimAl](http://trimal.cgenomics.org/)
-
-Helpful installation instructions for these dependencies can be found on the [wiki installation page](https://github.com/dportik/SuperCRUNCH/wiki/Installation-Instructions).
+Installation of these requirements is fast and easy using `conda`, but they can also be installed manually. Instructions for both can be found on the [**Installation Instructions**](https://github.com/dportik/SuperCRUNCH/wiki/Installation-Instructions) wiki.
 
 ## Complete Instructions for Analyses
 
@@ -25,7 +16,7 @@ An overview of the components of SuperCRUNCH can be found on the [Analysis Overv
 
 ## Tutorials and Examples
 
-There are currently nine tutorials, which cover the full range of analyses run in the SuperCRUNCH publication. These tutorials can be found on the [OSF SuperCRUNCH project page](https://osf.io/bpt94/). Each tutorial includes all data and instructions necessary to replicate the analysis. An overview of the available tutorials can be found on the [**Tutorials**](https://github.com/dportik/SuperCRUNCH/wiki/Tutorials) wiki. 
+There are several available tutorials, which cover the full range of analyses run in the SuperCRUNCH publication. These tutorials can be found on the [OSF SuperCRUNCH project page](https://osf.io/bpt94/). Each tutorial includes all data and instructions necessary to replicate the analysis. An overview of the available tutorials can be found on the [**Tutorials**](https://github.com/dportik/SuperCRUNCH/wiki/Tutorials) wiki. 
 
 ## Citation
 
