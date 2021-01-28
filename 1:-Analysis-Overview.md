@@ -8,6 +8,23 @@
 
 ## Summary of SuperCRUNCH Components
 
+**SuperCRUNCH** can be used to:
++ Construct de novo supermatrices from GenBank and/or local sequence data.
++ Construct phylogeographic datasets from GenBank and/or local sequence data, with the ability to detect voucher codes.
++ Parse a large fasta file of GenBank and/or local sequences into gene-specific fasta files, based on a list of genes and list of species names.
++ Perform similarity filtering for all sequences of a gene to remove mis-identified or highly divergent sequences.
++ Extract specific genes from a set of mitochondrial genomes.
++ Use a set of reference sequences to trim all input sequences to match the reference region. 
++ Adjust reading frames for coding sequences, and identify problematic coding sequences.
++ Adjust sequence directions to prepare for alignment.
++ Automate multiple sequence alignment using Clustal-O, MAFFT, Muscle, and MACSE.
++ Generate accession tables for supermatrices, for all genes and species included.
++ Relabel GenBank sequences using species names, accession numbers, and/or voucher codes.
++ Trim alignments using trimAl or a custom trimming routine.
++ Convert fasta format to phylip and nexus.
++ Concatenate any number of fasta or phylip alignment files. Outputs a concatenated alignment, data partitions, and counts of loci for all species included. 
++ And many other tasks!
+
 SuperCRUNCH is a modular workflow that contains several major steps. These are depicted in the figure below:
 
 ![SuperCrunch workflow](https://github.com/dportik/SuperCRUNCH/blob/master/docs/Figure-1.jpg)
