@@ -12,11 +12,11 @@ Installation of these requirements is fast and easy using `conda`, but they can 
 
 ## Complete Instructions for Analyses
 
-An overview of the components of SuperCRUNCH can be found on the [Analysis Overview wiki](https://github.com/dportik/SuperCRUNCH/wiki/1:-Analysis-Overview). This page outlines all major topics and navigates to detailed instructions including usage for all modules, proposed workflows, and common issues.
+An overview of the components of SuperCRUNCH can be found on the [**Analysis Overview**](https://github.com/dportik/SuperCRUNCH/wiki/1:-Analysis-Overview) wiki. This page outlines all major topics and navigates to detailed instructions including usage for all modules, proposed workflows, and common issues.
 
 ## Tutorials and Examples
 
-There are several available tutorials, which cover the full range of analyses run in the SuperCRUNCH publication. These tutorials can be found on the [OSF SuperCRUNCH project page](https://osf.io/bpt94/). Each tutorial includes all data and instructions necessary to replicate the analysis. An overview of the available tutorials can be found on the [**Tutorials**](https://github.com/dportik/SuperCRUNCH/wiki/Tutorials) wiki. 
+There are several available tutorials, which cover the full range of analyses run in the SuperCRUNCH publication. These tutorials can be found on the [**OSF SuperCRUNCH project page**](https://osf.io/bpt94/). Each tutorial includes all data and instructions necessary to replicate the analysis. An overview of the available tutorials can be found on the [**Tutorials**](https://github.com/dportik/SuperCRUNCH/wiki/Tutorials) wiki. 
 
 ## Citation
 
