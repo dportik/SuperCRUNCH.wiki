@@ -3,6 +3,7 @@
 + [Overview](#O)
 + [Obtaining Locus Search Terms](#OLST)
     + [How do locus searches work?](#HDLSW)
+    + **NEW:** [Including a negative search term](#NST)
     + [How do I know how well my search terms are performing?](#HSTP)
     + [What's the best strategy for recovering mitochondrial genes?](#RMG)
     + [How do I search for UCE loci?](#SFUL)
@@ -15,6 +16,8 @@
 
 SuperCRUNCH can be used to find sequences based on a list of taxon names and a list of locus search terms, and build individual fasta files for each locus included. These fasta files are the targets for all downstream steps, including similarity searches, sequence selection, and alignment. The taxon list is covered in great detail in the [Assessing Taxonomy](https://github.com/dportik/SuperCRUNCH/wiki/3:-Assessing-Taxonomy) section, including [how searches work with and without subspecies](https://github.com/dportik/SuperCRUNCH/wiki/3:-Assessing-Taxonomy#TSS), whereas the locus search terms are covered on this page. Recommendations for best practices to find loci are provided here, and complete instructions for parsing loci using the `Parse_Loci.py` module can also be found here.
 
+**New in v1.3.0: A negative search term can now be included in the search terms file, in addition to the typical abbreviation and description terms.**
+
 ---------------
 
 ## Obtaining Locus Search Terms <a name="OLST"></a>
@@ -22,7 +25,7 @@ SuperCRUNCH can be used to find sequences based on a list of taxon names and a l
 
 SuperCRUNCH requires a list of loci and associated search terms to initially identify the contents of sequence records. For each locus included in the list, SuperCRUNCH will search for associated gene abbreviation and description in the sequence record. The choice of loci to include will inherently be group-specific, and surveys of phylogenetic and phylogeographic papers may help to identify an appropriate marker set. There is no limit to the number of loci, and SuperCRUNCH can also be used to search for large genomic data sets available on the NCBI nucleotide database, such as those obtained through sequence capture experiments (UCEs, anchored enrichment, etc.). For detailed instructions on searching for UCEs, see the section below.
 
-The format of the locus text file involves three tab-delimited columns. 
+The format of the locus text file is tab-delimited. **Prior to v1.3.0, this was a three-column text file. With v.1.3+, a fourth column can be included that represents negative search terms. This new feature is backwards compatible, so three-column and four-column search terms files can be used. If a fourth column is not provided, the default null value for the negative search term (`N/A`) is automatically generated for each gene included.** 
 
 + Column One: The first column contains the locus name that will be used to label output files. It must not contain any spaces or special characters (including underscores and dashes), and should be kept short and simple. 
 
@@ -30,31 +33,36 @@ The format of the locus text file involves three tab-delimited columns.
 
 + Column Three: The third column contains a longer label of the gene or marker, such as its full name or description. This third column can also contain multiple search entries, which also should be separated by a semi-colon with no extra spaces between label entries. Because of the way searching works, the locus description terms should not be distinguished by any of the following characters: `,`, `;`, `:`, `(`, or `)`. They can contain them, but these characters will be automatically removed from the descriptions when they are read by the program. This character removal also happens to the sequence description lines.
 
++ Column Four: The fourth column contains any negative search terms. If these terms are found in any record, they will be excluded, regardless of whether they match the abbreviation and description terms provided in columns two and three. If no negative term is desired, the null value of `N/A` should be provided in this column.
+
 The abbreviations and labels are not case-specific, as they are converted to uppercase during actual searches, along with the description lines of the sequences. 
 
 The success of finding loci depends on defining appropriate locus abbreviations and labels. Examples of how searches operate can be found below, which should help guide how to select good search terms. For any locus, it is a good idea to search for the locus on  on GenBank and examine several records to identify the common ways it is labeled.
 
-Here is an example of the formatting for a locus file containing three genes to search for:
-
+Here is an example of the formatting for a locus search terms file containing three genes to search for.
+The columns are as follows (a header should not be included in the actual file). 
 ```
-Label	Abbreviation	Description
-CMOS	CMOS;C-MOS	oocyte maturation factor
-EXPH5	EXPH5	exophilin;exophilin 5;exophilin-5;exophilin protein 5
-PTPN	PTPN;PTPN12	protein tyrosine phosphatase;tyrosine phosphatase non-receptor type 12
+Label	Abbreviation	Description	Negative
+```
+Terms:
+```
+CMOS	CMOS;C-MOS	oocyte maturation factor	pseudogene
+EXPH5	EXPH5	exophilin;exophilin 5;exophilin-5;exophilin protein 5	N/A
+PTPN	PTPN;PTPN12	protein tyrosine phosphatase;tyrosine phosphatase non-receptor type 12	N/A
 ```
 
 In this example:
 
-+ CMOS contains two abbreviations and one description search term. 
++ CMOS contains two abbreviations, one description search term, and one negative search term. 
 
-+ EXPH5 contains one abbreviation and four description search terms.
++ EXPH5 contains one abbreviation, four description search terms, and a null value for the negative search term (no negative term is used).
 
-+ PTPN contains two abbreviations and two description search terms. 
-
-The above example is a subset of loci from a locus search terms file I used for squamate reptiles. The complete locus search terms file (`Locus-Search-Terms_Squamate_Markers.txt`) is provided in the example data folder [here](https://github.com/dportik/SuperCRUNCH/tree/master/data/locus-search-terms).
++ PTPN contains two abbreviations, two description search terms. and a null value for the negative search term (no negative term is used).
 
 [Back to top](#TOP)
 
+
+------------------------------
 ### How do locus searches work?  <a name="HDLSW"></a>
 
 Searches for loci are conducted using the `Parse_Loci.py` module. The sequence records are parsed to obtain metadata that is entered into an SQL database. Among other information, the description line (minus accession and taxon name) is entered as one column in the database. Before it is entered, the description line is converted to uppercase and stripped of the following characters: `,`, `;`, `:`, `(`, and `)`. Here is an example of how the descriptions of four sequence records are transformed before they are entered into the SQL database.
@@ -199,7 +207,39 @@ mitochondrion partial genome
 
 This will include ND2-specific records as well as larger mtDNA fragments that may contain partial or full ND2 sequence. We can easily extract the ND2 region from all these record types in a downstream step (see [Similarity Searches and Filtering](https://github.com/dportik/SuperCRUNCH/wiki/5:-Similarity-Searches-and-Filtering)).
 
+
+------------------------------
+
+### Including a negative search term  <a name="NST"></a>
+
+This is a new feature starting in SuperCRUNCH v1.3.0. For the record searches, if the negative search term is found in the record description, it will be excluded regardless of whether it matches the gene abbreviation and other description terms. 
+
+Using the example search terms file below, I will quickly demonstrate how this works:
+Terms:
+```
+CMOS	CMOS;C-MOS	oocyte maturation factor	pseudogene
+```
+
+Here, CMOS contains two abbreviations, one description search term, and one negative search term. 
+
+Below is a made-up example of two records, one which we want (it is the gene), and one we don't want (it is labeled as a pseudogene, and likely paralogous).
+
+``` 
+>JX969518.1 Phymaturus dorsimaculatus isolate LJAMM-CNP 983 oocyte maturation factor (c-mos) gene, partial cds
+
+>JX96951XXX Phymaturus dorsimaculatus isolate LJAMM-CNP 983 oocyte maturation factor (c-mos) pseudogene, partial cds
+```
+
+Here both records will match the `C-MOS` abbreviation and the `oocyte maturation factor` description. However, fake record `JX96951XXX` contains the negative search term `pseudogene`. As a result, it will be discarded. The result is that only `JX969518.1` will be selected from this set of two records. 
+
+Given the powerful nature of the negative search term, it is important to consider what is appropriate to include. So far, I have only used the negative search term of `pseudogene`, which has been helpful. By contrast, if you use a widespread term such as `gene`, you will probably exclude every single record. 
+
+If no negative search term should be used, the null value of `N/A` should be used in the fourth column.
+
+
 [Back to top](#TOP)
+
+-----------------------------------
 
 ### How do I search for UCE loci? <a name="SFUL"></a> 
 
@@ -380,6 +420,4 @@ It is not necessary to understand the exact details of how the record labels are
 
 -----------
 
-Last updated: September, 2019
-
-For SuperCRUNCH v1.2
+Last updated: January, 2021
