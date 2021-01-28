@@ -106,29 +106,43 @@ There are many ways to perform analyses using SuperCRUNCH, and you may find your
 ```
 Analysis-Hyperoliids
 │
-├──00-Starting-seqs
-│
-├──01-Taxon-assess
-│
-├──02-Rename-merge
-│
-├──03-Starting-materials
-│
-├──04-Cluster-blast
-│
-├──05-Filter-seqs
-│
-├──06-Min-taxa
-│
-├──07-Adjust
-│
-├──08-Align
-│
-├──09-Trim
-│
-├──10-Convert
-│
-├──11-Concatenate
+├── 00-Starting-seqs/
+│   ├── input
+│   └── output
+├── 01-Taxon-assess/
+│   ├── input
+│   └── output
+├── 02-Rename-merge/
+│   ├── input
+│   └── output
+├── 03-Starting-materials/
+│   ├── Fasta file of GenBank/local sequences (with or without updated taxon names)
+│   ├── Locus search terms file
+│   └── Taxon names list
+├── 04-Cluster-blast/
+│   ├── input
+│   └── output
+├── 05-Filter-seqs/
+│   ├── input
+│   └── output
+├── 06-Min-taxa/
+│   ├── input
+│   └── output
+├── 07-Adjust/
+│   ├── input
+│   └── output
+├── 08-Align/
+│   ├── input
+│   └── output
+├── 09-Trim/
+│   ├── input
+│   └── output
+├── 10-Convert/
+│   ├── input
+│   └── output
+├── 11-Concatenate/
+│   ├── input
+│   └── output
 
 ```
 
