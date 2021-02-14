@@ -39,6 +39,8 @@ In the list below, a summary of the main topics and modules is provided in the a
 + Using Local Sequence Data
 + Resolving Duplicate Records
     + `Remove_Duplicate_Accessions.py`
++ Decreasing GenBank File Size **NEW**
+    + `Remove_Long_Accessions.py`
 
 ### [Assessing Taxonomy](https://github.com/dportik/SuperCRUNCH/wiki/3:-Assessing-Taxonomy)
 + Creating a Taxon List
@@ -50,7 +52,12 @@ In the list below, a summary of the main topics and modules is provided in the a
     + `Rename_Merge.py`
 
 ### [Parsing Loci](https://github.com/dportik/SuperCRUNCH/wiki/4:-Parsing-Loci)
-+ Obtaining Loci Search Terms
++ Obtaining Locus Search Terms
+    + How do locus searches work?
+    + **NEW:** Including a negative search term
+    + How do I know how well my search terms are performing?
+    + What's the best strategy for recovering mitochondrial genes?
+    + How do I search for UCE loci?
 + Building Fasta Files for Loci Available
     + `Parse_Loci.py`
 
@@ -168,7 +175,3 @@ This directory structure makes it clear which step is being run, and where all t
 [Back to top](#TOP)
 
 -----------
-
-Last updated: September, 2019
-
-For SuperCRUNCH v1.2
