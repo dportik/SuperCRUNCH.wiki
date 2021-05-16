@@ -18,6 +18,8 @@ An overview of the components of SuperCRUNCH can be found on the [**Analysis Ove
 
 There are several available tutorials, which cover the full range of analyses run in the SuperCRUNCH publication. These tutorials can be found on the [**OSF SuperCRUNCH project page**](https://osf.io/bpt94/). Each tutorial includes all data and instructions necessary to replicate the analysis. An overview of the available tutorials can be found on the [**Tutorials**](https://github.com/dportik/SuperCRUNCH/wiki/Tutorials) wiki. 
 
+A new set of tutorials is available as part of a study testing alignment and trimming combinations (Portik & Wiens, 2021 - Do Alignment and Trimming Methods Matter for Phylogenomic (UCE) Analyses?). The complete set of data and instructions are available at https://osf.io/qa9r8/. 
+
 ## Citation
 
 SuperCRUNCH was published as:
