@@ -256,9 +256,8 @@ A filtered fasta file (free of any duplicate accessions) is written to the outpu
 
 ## Decreasing GenBank File Size <a name="DGFS"></a>
 
-Sometimes very large sequence records are downloaded as part of a GenBank search and retrieval. Most represent shotgun genome sequences, which are not useful for SuperCRUNCH. These can be easily removed using the `Remove_Long_Accessions.py` module, which 
+Sometimes very large sequence records are downloaded as part of a GenBank search and retrieval. Most represent shotgun genome sequences, which are not useful for SuperCRUNCH. These can be easily removed using the `Remove_Long_Accessions.py` module.
 
-For large files, this is not easily performed without an automated method. The module below, `Remove_Long_Accessions.py`, can be used to easily accomplish this.
 
 [Back to top](#TOP)
 
